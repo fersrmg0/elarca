@@ -41,30 +41,70 @@ service cloud.firestore {
     function cambios() {
       return request.resource.data.diff(resource.data).affectedKeys();
     }
+    // El cambio solo agrega o quita a la propia persona de una lista
+    function soloYoEn(campo) {
+      return cambios().hasOnly([campo])
+        && request.resource.data[campo].size() <= 5000
+        && request.resource.data[campo].toSet().difference(resource.data.get(campo, []).toSet()).hasOnly([request.auth.uid])
+        && resource.data.get(campo, []).toSet().difference(request.resource.data[campo].toSet()).hasOnly([request.auth.uid]);
+    }
     function textoValido(valor, maximo) {
       return valor is string && valor.size() > 0 && valor.size() <= maximo;
     }
 
-    function personaValida() {
+    function personaValida(uid) {
       return textoValido(request.resource.data.nombre, 80)
         && textoValido(request.resource.data.telefono, 30)
         && request.resource.data.email is string
-        && request.resource.data.email.size() <= 120;
+        && request.resource.data.email.size() <= 120
+        && clavesValidas(request.resource.data.claves, request.resource.data.email, uid);
+    }
+    // Un número y un correo pertenecen a una sola cuenta
+    function esDe(clave, uid) {
+      return getAfter(/databases/$(database)/documents/unicos/$(clave)).data.uid == uid;
+    }
+    function clavesDespues(uid) {
+      return getAfter(/databases/$(database)/documents/usuarios/$(uid)).data.claves;
+    }
+    function clavesValidas(claves, email, uid) {
+      return claves is list
+        && claves[0].matches('t_[0-9]{7,15}') && esDe(claves[0], uid)
+        && ((email == '' && claves.size() == 1)
+          || (claves.size() == 2 && claves[1] == 'c_' + email.lower() && esDe(claves[1], uid)));
     }
 
     // Datos públicos de la organización (nombre, logo, dirección): se ven en la pantalla de entrada
     match /config/{id} {
       allow get: if true;
+      allow list: if esLider();
       allow create: if esLider();
       allow update: if esLider()
         && request.resource.data.get('logo', '').size() <= 350000
-        && (perfil().rol == 'moderador' || !cambios().hasAny(['pastorTitle']));
+        && request.resource.data.get('portada', '').size() <= 500000
+        // El título del pastor y el diseño solo los cambia el moderador
+        && (perfil().rol == 'moderador' || !cambios().hasAny(['pastorTitle', 'tema', 'portada', 'ocultas', 'registro']));
     }
 
     // Comunidad: la ven todos los miembros, la cambian los líderes
     match /eventos/{id} {
       allow read: if activo();
       allow write: if esLider();
+      allow update: if activo() && soloYoEn('asisten');
+    }
+    // Reflexión del día: la deja un líder y la ven todos los miembros
+    match /reflexiones/{id} {
+      allow read: if activo();
+      allow create, update: if esLider()
+        && request.resource.data.keys().hasOnly(['texto', 'video', 'firma', 'hasta', 'creado', 'oculta', 'forma', 'enlace'])
+        && request.resource.data.texto.size() <= 3000
+        && request.resource.data.video.matches('([A-Za-z0-9_-]{11})?')
+        && request.resource.data.firma.size() <= 60
+        && request.resource.data.hasta.size() <= 10
+        && request.resource.data.oculta is bool
+        && request.resource.data.forma in ['horizontal', 'vertical', 'cuadrado']
+        && request.resource.data.enlace.size() <= 300
+        && (request.resource.data.enlace == '' || request.resource.data.enlace.matches('https:.*'));
+      allow delete: if esLider();
     }
     match /horarios/{id} {
       allow read: if activo();
@@ -88,18 +128,27 @@ service cloud.firestore {
       }
       allow read: if esLider() || esMio();
       allow create, delete: if esLider();
-      allow update: if esLider() || (esMio() && avanceValido());
+      // Al borrar su cuenta, un coordinador se quita de sus proyectos
+      function meQuito() {
+        return cambios().hasOnly(['coordinadores', 'coordNombres'])
+          && resource.data.coordinadores.toSet().difference(request.resource.data.coordinadores.toSet()) == [request.auth.uid].toSet()
+          && resource.data.coordinadores.toSet().hasAll(request.resource.data.coordinadores);
+      }
+      allow update: if esLider() || (esMio() && (avanceValido() || meQuito()));
     }
 
     // Mensajes de cada proyecto: líderes y coordinadores asignados
     match /proyectos/{proyecto}/mensajes/{id} {
       allow read: if esLider() || asignado(proyecto);
       allow create: if (esLider() || asignado(proyecto)) && mensajeValido();
+      allow delete: if esLider() || (asignado(proyecto) && resource.data.uid == request.auth.uid);
     }
 
     // Junta Directiva: líderes, Junta y coordinadores que también son de la Junta
     match /privados/{id} {
       allow read: if enJunta();
+      // Un líder puede recuperar asuntos desde una copia de seguridad
+      allow create: if esLider();
       allow create: if enJunta()
         && request.resource.data.agregadoPor == perfil().nombre
         && request.resource.data.creado == request.time;
@@ -109,6 +158,7 @@ service cloud.firestore {
     match /junta/{canal}/mensajes/{id} {
       allow read: if enJunta();
       allow create: if enJunta() && mensajeValido();
+      allow delete: if esLider() || (enJunta() && resource.data.uid == request.auth.uid);
     }
 
     // Preguntas: cada persona ve las suyas; los líderes ven y responden todas
@@ -123,8 +173,110 @@ service cloud.firestore {
         && request.resource.data.resolved == false
         && request.resource.data.reply == ''
         && request.resource.data.creado == request.time;
-      allow update: if esLider() && cambios().hasOnly(['reply', 'resolved']);
-      allow delete: if esLider();
+      allow update: if esLider() && cambios().hasOnly(['reply', 'resolved', 'uid']);
+      allow delete: if esLider() || (conectado() && resource.data.uid == request.auth.uid);
+    }
+
+    // Peticiones de oración: privadas para los líderes o para toda la iglesia
+    match /oraciones/{id} {
+      allow read: if esLider()
+        || (activo() && (resource.data.visible == 'todos' || resource.data.uid == request.auth.uid));
+      allow create: if activo()
+        && request.resource.data.keys().hasOnly(['uid', 'from', 'texto', 'visible', 'orando', 'respondida', 'creado'])
+        && request.resource.data.uid == request.auth.uid
+        && request.resource.data.from in [perfil().nombre, 'Anónimo']
+        && textoValido(request.resource.data.texto, 2000)
+        && request.resource.data.visible in ['todos', 'lideres']
+        && request.resource.data.orando == []
+        && request.resource.data.respondida == false
+        && request.resource.data.creado == request.time;
+      allow update: if activo()
+        && (esLider() || resource.data.visible == 'todos')
+        && soloYoEn('orando');
+      allow update: if activo()
+        && resource.data.uid == request.auth.uid
+        && cambios().hasOnly(['respondida'])
+        && request.resource.data.respondida == true;
+      // Al aprobar un cambio de teléfono, la petición pasa a la cuenta nueva
+      allow update: if esLider() && cambios().hasOnly(['uid']) && request.resource.data.uid is string;
+      allow delete: if esLider() || (conectado() && resource.data.uid == request.auth.uid);
+    }
+
+    // Registro personal de diezmos y ofrendas. Lo ven su dueño y los líderes; solo su dueño lo cambia
+    match /aportes/{id} {
+      function permitido() {
+        return activo()
+          && get(/databases/$(database)/documents/config/general).data.get('aportes', false) == true
+          && perfil().get('sinAportes', false) == false;
+      }
+      function aporteValido() {
+        return request.resource.data.keys().hasOnly(['uid', 'tipo', 'nombre', 'cantidad', 'fecha', 'forma', 'creado'])
+          && request.resource.data.uid == request.auth.uid
+          && request.resource.data.tipo in ['diezmo', 'ofrenda', 'donacion', 'otro']
+          && request.resource.data.nombre is string
+          && request.resource.data.nombre.size() <= 60
+          && request.resource.data.cantidad is int
+          && request.resource.data.cantidad > 0
+          && request.resource.data.cantidad <= 100000000
+          && request.resource.data.fecha.matches('[0-9]{4}-[0-9]{2}-[0-9]{2}')
+          && request.resource.data.forma in ['efectivo', 'transferencia'];
+      }
+      allow read: if esLider() || (activo() && resource.data.uid == request.auth.uid);
+      allow create: if permitido() && aporteValido() && request.resource.data.creado == request.time;
+      allow update: if permitido()
+        && resource.data.uid == request.auth.uid
+        && aporteValido()
+        && !cambios().hasAny(['creado']);
+      // Al aprobar un cambio de teléfono, el registro pasa a la cuenta nueva
+      allow update: if esLider() && cambios().hasOnly(['uid']) && request.resource.data.uid is string;
+      allow delete: if conectado() && resource.data.uid == request.auth.uid;
+    }
+
+    // Teléfonos que reciben avisos. Nadie los lee desde la app, solo el servidor de avisos
+    match /dispositivos/{token} {
+      allow create, update: if activo()
+        && request.resource.data.keys().hasOnly(['uid', 'plataforma', 'creado'])
+        && request.resource.data.uid == request.auth.uid
+        && request.resource.data.plataforma in ['android', 'web']
+        && request.resource.data.creado == request.time;
+      allow delete: if conectado() && resource.data.uid == request.auth.uid;
+    }
+
+    // Números y correos ya usados. Al existir el documento, nadie más puede ocuparlo
+    match /unicos/{clave} {
+      allow create: if conectado()
+        && request.resource.data.keys().hasOnly(['uid'])
+        && request.resource.data.uid == request.auth.uid
+        && clave in clavesDespues(request.auth.uid);
+      // Volver a guardar el número o correo propio no cambia nada
+      allow update: if conectado()
+        && resource.data.uid == request.auth.uid
+        && request.resource.data == resource.data;
+      // Un líder pasa el número a otra cuenta al aprobar una solicitud
+      allow create: if esLider()
+        && request.resource.data.keys().hasOnly(['uid'])
+        && clave in clavesDespues(request.resource.data.uid);
+      // Solo si la cuenta anterior desaparece: nadie le quita su número o correo a otro
+      allow update: if esLider()
+        && request.resource.data.keys().hasOnly(['uid'])
+        && clave in clavesDespues(request.resource.data.uid)
+        && !existsAfter(/databases/$(database)/documents/usuarios/$(resource.data.uid));
+      allow delete: if esLider() || (conectado() && resource.data.uid == request.auth.uid);
+    }
+
+    // Solicitudes de cambio de teléfono: cada persona crea la suya y un líder decide
+    match /solicitudes/{uid} {
+      allow get: if conectado() && (request.auth.uid == uid || esLider());
+      allow list: if esLider();
+      allow create: if conectado()
+        && request.auth.uid == uid
+        && !exists(/databases/$(database)/documents/usuarios/$(uid))
+        && request.resource.data.keys().hasOnly(['nombre', 'anterior', 'nuevo', 'creado'])
+        && textoValido(request.resource.data.nombre, 80)
+        && textoValido(request.resource.data.anterior, 30)
+        && textoValido(request.resource.data.nuevo, 30)
+        && request.resource.data.creado == request.time;
+      allow delete: if conectado() && (request.auth.uid == uid || esLider());
     }
 
     // Usuarios: todos empiezan como "miembro"; solo un líder cambia permisos
@@ -133,27 +285,54 @@ service cloud.firestore {
       allow list: if esLider();
       allow create: if conectado()
         && request.auth.uid == uid
-        && request.resource.data.keys().hasOnly(['nombre', 'telefono', 'email', 'rol', 'privada', 'creado'])
-        && personaValida()
+        && request.resource.data.keys().hasOnly(['nombre', 'telefono', 'email', 'claves', 'rol', 'privada', 'creado'])
+        && personaValida(uid)
         && request.resource.data.rol == 'miembro'
         && request.resource.data.privada == false
         && request.resource.data.creado == request.time;
+      // Aprobar una solicitud: la cuenta pasa al teléfono nuevo con su rol
+      allow create: if esLider()
+        && exists(/databases/$(database)/documents/solicitudes/$(uid))
+        && request.resource.data.keys().hasOnly(['nombre', 'telefono', 'email', 'claves', 'rol', 'privada', 'creado', 'sinAportes'])
+        && personaValida(uid)
+        && request.resource.data.rol in ['pastor', 'moderador', 'junta', 'coordinador', 'miembro', 'bloqueado']
+        && request.resource.data.privada is bool
+        && (perfil().rol == 'moderador' || request.resource.data.rol != 'moderador');
       // Cada persona corrige solo sus propios datos
       allow update: if activo()
         && request.auth.uid == uid
-        && cambios().hasOnly(['nombre', 'telefono', 'email'])
-        && personaValida();
+        && cambios().hasOnly(['nombre', 'telefono', 'email', 'claves'])
+        && personaValida(uid);
+      // ...elige qué avisos recibe...
+      allow update: if activo()
+        && request.auth.uid == uid
+        && cambios().hasOnly(['avisos'])
+        && request.resource.data.avisos is map
+        && request.resource.data.avisos.size() <= 10;
+      // ...marca las cláusulas que ya leyó...
+      allow update: if activo()
+        && request.auth.uid == uid
+        && cambios().hasOnly(['leidas'])
+        && request.resource.data.leidas is list
+        && request.resource.data.leidas.size() <= 200;
+      // ...y puede borrar su cuenta
+      allow delete: if conectado() && request.auth.uid == uid;
       allow delete: if esLider()
         && request.auth.uid != uid
-        && (perfil().rol == 'pastor' || resource.data.rol != 'pastor');
-      // Nadie cambia su propio rol, y solo un pastor puede nombrar o cambiar a otro pastor
+        && (perfil().rol == 'moderador' || resource.data.rol != 'moderador');
+      // Un líder decide quién puede usar el registro de ofrendas
+      allow update: if esLider()
+        && cambios().hasOnly(['sinAportes'])
+        && request.resource.data.sinAportes is bool;
+      // Nadie cambia su propio rol. El moderador puede cambiar a todos, también al pastor;
+      // solo un moderador puede nombrar o cambiar a otro moderador
       allow update: if esLider()
         && request.auth.uid != uid
-        && cambios().hasOnly(['rol', 'privada'])
+        && cambios().hasOnly(['rol', 'privada', 'rolDesde', 'juntaDesde'])
         && request.resource.data.rol in ['pastor', 'moderador', 'junta', 'coordinador', 'miembro', 'bloqueado']
         && request.resource.data.privada is bool
-        && (perfil().rol == 'pastor'
-          || (resource.data.rol != 'pastor' && request.resource.data.rol != 'pastor'));
+        && (perfil().rol == 'moderador'
+          || (resource.data.rol != 'moderador' && request.resource.data.rol != 'moderador'));
     }
   }
 }

@@ -4,6 +4,13 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
     <title>ELARCA</title>
+    <meta name="theme-color" content="#0b1f3a">
+    <meta name="robots" content="noindex">
+    <meta name="apple-mobile-web-app-capable" content="yes">
+    <meta name="apple-mobile-web-app-title" content="ELARCA">
+    <link rel="apple-touch-icon" href="icono-180.png">
+    <link rel="icon" href="icono-192.png">
+    <link rel="manifest" href="manifest.webmanifest">
     <style>
         :root {
             --bg: #f3f5f8;
@@ -15,6 +22,7 @@
             --navy: #0b1f3a;
             --navy-2: #1b3558;
             --hero-2: #1f4272;
+            --brillo: #fde68a;
             --accent: #8a5a00;
             --accent-hover: #6f4800;
             --accent-soft: #fdf3dc;
@@ -77,9 +85,9 @@
             width: 40px;
             height: 40px;
             border-radius: 11px;
-            background: rgba(251, 191, 36, 0.16);
-            border: 1px solid rgba(251, 191, 36, 0.45);
-            color: #fde68a;
+            background: rgba(255, 255, 255, 0.08);
+            border: 1px solid var(--brillo);
+            color: var(--brillo);
             display: grid;
             place-items: center;
             font-weight: 800;
@@ -286,7 +294,7 @@
         .featured-date {
             font-size: 12px;
             font-weight: 800;
-            color: #fde68a;
+            color: var(--brillo);
         }
 
         .featured-name {
@@ -388,7 +396,7 @@
                 background: var(--surface); border-top: 1px solid var(--border); overflow: visible;
                 padding: 6px 4px calc(6px + var(--safe-area-inset-bottom, env(safe-area-inset-bottom, 0px)));
             }
-            .nav-btn, .nav-btn:hover { flex-direction: column; justify-content: center; gap: 3px; min-height: 50px; padding: 5px 2px; border: 0; background: none; font-size: 12px; border-radius: 10px; }
+            .nav-btn, .nav-btn:hover { flex-direction: column; justify-content: center; gap: 3px; min-height: 50px; padding: 5px 0; border: 0; background: none; font-size: 11.5px; border-radius: 10px; }
             .nav-btn.active { background: var(--accent-soft); color: var(--accent); }
             .nav-btn .badge-count { position: absolute; top: 2px; left: calc(50% + 6px); }
             .toast { bottom: calc(82px + var(--safe-area-inset-bottom, env(safe-area-inset-bottom, 0px))); }
@@ -408,6 +416,21 @@
         .logo-campo input { max-width: 100%; font-size: 13px; }
         .logo-grande { width: 84px; height: 84px; font-size: 26px; background: var(--navy); }
 
+        /* Diseño */
+        .hero-box.con-portada { background-size: cover; background-position: center; min-height: 190px; display: flex; flex-direction: column; justify-content: flex-end; }
+        .muestras { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 8px; }
+        .muestra { border: 2px solid var(--border); border-radius: var(--radius-sm); background: #ffffff; padding: 6px; font: inherit; font-size: 12px; font-weight: 700; color: var(--ink); cursor: pointer; }
+        .muestra[aria-pressed="true"] { border-color: var(--ink); }
+        .muestra i { display: block; height: 30px; border-radius: 6px; margin-bottom: 5px; }
+        .input[type="color"] { height: 44px; padding: 4px; }
+        .vista-portada { height: 110px; border-radius: var(--radius-sm); background: var(--navy) center / cover; margin-bottom: 8px; }
+
+        /* Aviso de versión nueva y ayuda de iPhone */
+        .version-nueva { background: var(--gold-soft); color: #713f12; font-size: 14px; }
+        .version-nueva div { max-width: 1120px; margin: 0 auto; padding: 10px 18px; display: flex; align-items: center; justify-content: space-between; gap: 12px; }
+        a.btn { text-decoration: none; }
+        .ayuda-ios { background: var(--gold-soft); color: #713f12; border-radius: var(--radius-sm); padding: 11px 13px; font-size: 14px; margin-bottom: 14px; }
+
         /* Saludo */
         .role-banner { background: none; border: 0; box-shadow: none; padding: 2px 0 0; }
 
@@ -415,15 +438,15 @@
         .ev { display: grid; grid-template-columns: 58px minmax(0, 1fr); gap: 14px; }
         .ev + .ev { margin-top: 14px; padding-top: 14px; border-top: 1px solid var(--border); }
         .ev-date { align-self: start; text-align: center; border-radius: var(--radius-md); background: var(--navy); color: #ffffff; padding: 7px 0 8px; line-height: 1.1; }
-        .ev-date b { display: block; font-size: 24px; color: #fde68a; }
+        .ev-date b { display: block; font-size: 24px; color: var(--brillo); }
         .ev-date span { font-size: 12px; font-weight: 700; }
         .ev h3 { margin: 0; font-size: 17px; line-height: 1.25; overflow-wrap: anywhere; }
         .ev-meta { margin: 2px 0 6px; font-size: 13px; color: var(--muted); }
         .ev .btn-row { margin-top: 10px; }
         .ev.pasado { opacity: 0.65; }
         .hero-box .ev { grid-template-columns: 74px minmax(0, 1fr); }
-        .hero-box .ev-date { background: #fde68a; color: #0b1f3a; padding: 10px 0 11px; }
-        .hero-box .ev-date b { color: #0b1f3a; font-size: 32px; }
+        .hero-box .ev-date { background: var(--brillo); color: var(--navy); padding: 10px 0 11px; }
+        .hero-box .ev-date b { color: var(--navy); font-size: 32px; }
         .hero-box .ev h3 { font-size: 22px; }
         .hero-box .ev-meta, .hero-box .card-body { color: rgba(255, 255, 255, 0.9); }
         .hero-box .hero-kicker { background: none; padding: 0; margin-bottom: 12px; text-transform: none; letter-spacing: 0; font-size: 14px; }
@@ -449,6 +472,105 @@
         .plegado { margin-top: 18px; }
         .plegado summary { cursor: pointer; font-weight: 700; padding: 10px 0; }
         .dos .field { display: flex; flex-direction: column; justify-content: flex-end; }
+
+        .clausulas summary { display: flex; align-items: center; justify-content: space-between; gap: 10px; cursor: pointer; font-weight: 700; font-size: 1.05rem; list-style: none; }
+        .clausulas summary::-webkit-details-marker { display: none; }
+        .clausulas summary::after { content: '▾'; color: var(--muted); }
+        .clausulas[open] summary::after { content: '▴'; }
+        .clausulas summary span:first-child { flex: 1; min-width: 0; }
+        .clausulas[open] summary { margin-bottom: 12px; }
+        .clausula { padding: 14px; margin-top: 10px; border: 1px solid #e2e8f0; border-radius: 12px; }
+        .clausula.leida { border-color: var(--success); background: var(--success-soft); }
+        .clausula h3 { margin: 0 0 6px; font-size: 1rem; }
+        .clausula p { margin: 0 0 8px; white-space: pre-line; overflow-wrap: anywhere; }
+        .clausula blockquote { margin: 0; font-style: italic; }
+        .clausula small { display: block; margin-top: 4px; font-weight: 700; color: var(--muted); }
+        .marca { display: flex; align-items: center; gap: 10px; margin-top: 12px; min-height: 44px; font-weight: 700; cursor: pointer; }
+        .marca input { width: 28px; height: 28px; margin: 0; accent-color: var(--success); }
+        .leida .marca { color: var(--success); cursor: default; }
+        .leida .marca input { appearance: none; border-radius: 6px; background: var(--success); display: grid; place-content: center; }
+        .leida .marca input::after { content: '✓'; color: #fff; font-size: 18px; font-weight: 800; }
+        .nuevo-rol .section-title { margin: 10px 0 6px; }
+        .nuevo-rol .aceptar { width: 100%; margin-top: 16px; padding: 14px; font-size: 1rem; }
+        .nuevo-rol .aceptar:disabled { opacity: .55; }
+        .lectores small { display: block; color: var(--muted); }
+        .lectores { list-style: none; margin: 0; padding: 0; }
+        .lectores li { display: flex; justify-content: space-between; gap: 10px; padding: 7px 0; border-bottom: 1px solid #e2e8f0; overflow-wrap: anywhere; }
+        .una-clausula > label { display: block; margin-bottom: 10px; }
+        .una-clausula .input, .una-clausula .textarea { margin-top: 4px; font-weight: 400; }
+        .mensaje { text-align: center; padding: 24px 20px; }
+        .mensaje h2 { margin: 0 0 10px; font-size: 1.35rem; line-height: 1.25; color: var(--accent); text-wrap: balance; }
+        .mensaje p { margin: 0; line-height: 1.6; white-space: pre-line; overflow-wrap: anywhere; text-wrap: pretty; }
+        .mensaje .btn-row { justify-content: center; margin-top: 16px; }
+        .versiculo { margin-left: 0; margin-right: 0; background: var(--accent-soft); border-color: transparent; }
+        .versiculo figcaption { font-size: 0.8rem; font-weight: 700; color: var(--accent); }
+        .versiculo blockquote { margin: 8px 0; font-size: 1.08rem; line-height: 1.5; font-weight: 600; text-wrap: pretty; }
+        .registro { text-align: center; }
+        .en-enlaces, .en-entrada { margin-top: 18px; padding-top: 16px; border-top: 1px solid var(--border, #e2e8f0); }
+        .en-arriba, .en-final { margin: 4px 0 20px; }
+        .registro p { margin: 4px 0 0; white-space: pre-line; overflow-wrap: anywhere; }
+        .versiculo .btn-row { margin-top: 10px; }
+        .versiculo .btn.btn-link { color: var(--accent); text-decoration: underline; }
+        .versiculo p { margin: 0; font-size: 0.82rem; }
+        .video-cuadro { position: relative; display: block; width: 100%; max-width: 420px; aspect-ratio: 1; margin: 14px auto; padding: 0; border: 0; border-radius: 14px; overflow: hidden; background: var(--navy) center / cover no-repeat; cursor: pointer; }
+        .video-cuadro.horizontal { aspect-ratio: 16 / 9; max-width: none; }
+        .video-cuadro.vertical { aspect-ratio: 9 / 16; max-width: min(100%, 270px); }
+        .video-cuadro.instagram { aspect-ratio: auto; max-width: 400px; height: min(74vh, 640px); background: #fff; }
+        .video-cuadro small { position: absolute; left: 12px; right: 12px; bottom: 16px; color: #fff; font-size: .82rem; font-weight: 600; }
+        .video-cuadro iframe { position: absolute; inset: 0; width: 100%; height: 100%; border: 0; }
+        .video-cuadro span { position: absolute; inset: 0; margin: auto; width: 68px; height: 68px; border-radius: 50%; background: rgba(0,0,0,.72); }
+        .video-cuadro span::after { content: ''; position: absolute; inset: 0; margin: auto; transform: translateX(3px); width: 0; height: 0; border: 13px solid transparent; border-left: 21px solid #fff; border-right: 0; }
+.dar { margin-top: 12px; padding: 14px; border-radius: 12px; background: var(--accent-soft); }
+        .dar h3 { margin: 0 0 6px; font-size: 1rem; color: var(--accent); }
+        .dar p { margin: 0 0 10px; white-space: pre-line; overflow-wrap: anywhere; }
+        .dar blockquote { margin: 0; font-style: italic; }
+        .dar small { display: block; margin-top: 4px; font-weight: 700; }
+        .modos { display: grid; grid-template-columns: repeat(5, 1fr); gap: 4px; margin-bottom: 14px; }
+        .modos button { padding: 9px 2px; border: 1px solid #cbd5e1; border-radius: 8px; background: #fff; color: var(--ink); font: 600 .78rem inherit; font-family: inherit; cursor: pointer; }
+        .modos button[aria-pressed="true"] { background: var(--navy); border-color: var(--navy); color: #fff; }
+        .periodo { display: flex; align-items: center; justify-content: space-between; gap: 8px; margin-bottom: 14px; text-align: center; }
+        .periodo button:disabled { opacity: .35; }
+        .sumas { width: 100%; border-collapse: collapse; margin-bottom: 8px; font-variant-numeric: tabular-nums; }
+        .sumas th { text-align: left; font-weight: 500; overflow-wrap: anywhere; }
+        .sumas td { text-align: right; white-space: nowrap; }
+        .sumas th, .sumas td { padding: 8px 0; border-bottom: 1px solid #e2e8f0; }
+        .sumas tfoot th, .sumas tfoot td { font-weight: 800; font-size: 1.12rem; border-bottom: 0; }
+        .sumas.chica { font-size: .9rem; }
+        .aporte { display: grid; grid-template-columns: 1fr auto; gap: 2px 10px; padding: 10px 0; border-top: 1px solid #e2e8f0; font-variant-numeric: tabular-nums; }
+        .aporte strong, .aporte small { display: block; overflow-wrap: anywhere; }
+        .aporte small { color: var(--muted); }
+        .aporte-botones { display: flex; gap: 16px; }
+        .reflexion-botones { margin: 0 0 16px; }
+        .reflexion .card-body { margin-top: 12px; }
+        .reflexion-firma { margin: 10px 0 0; font-weight: 700; }
+        .tarjeta-avisos { border-color: var(--accent); }
+        .tarjeta-avisos .btn-row { margin-top: 10px; }
+
+        /* Oración, enlaces y cuenta */
+        .topbar-inner { flex-wrap: nowrap; }
+        .brand { min-width: 0; }
+        #cuentaBtn { flex: none; }
+        .auth-wrap .btn.btn-link { width: auto; padding: 0; display: inline; font-size: 14px; }
+        .acepta { display: flex; align-items: flex-start; gap: 10px; padding: 0 0 12px; font-size: 14px; }
+        .acepta input { width: 20px; height: 20px; margin: 0; flex: none; accent-color: var(--accent); }
+        .acepta .btn.btn-link { color: var(--accent); text-decoration: underline; }
+        .oracion-texto { margin: 0 0 8px; font-size: 16px; white-space: pre-line; overflow-wrap: anywhere; }
+        .enlaces { display: grid; grid-template-columns: repeat(auto-fit, minmax(130px, 1fr)); gap: 8px; }
+        .enlaces .btn, .opciones-cuenta .btn { padding: 11px 12px; }
+        .opciones-cuenta { display: grid; gap: 8px; padding-top: 6px; }
+        .ev-lugar { margin: 0 0 6px; font-size: 14px; }
+        .ev-lugar a { color: var(--accent); font-weight: 600; }
+        .hero-box .ev-lugar a { color: #ffffff; }
+        .ev-van { margin: 8px 0 0; font-size: 13px; font-weight: 700; }
+        .ev-van .btn.btn-link { color: inherit; text-decoration: underline; }
+        .privacidad h3 { margin: 14px 0 2px; font-size: 14px; }
+        .privacidad h3:first-child { margin-top: 0; }
+        .privacidad p { margin: 0; font-size: 14px; color: #334155; }
+        .lista-nombres { margin: 0; padding-left: 26px; }
+        .lista-nombres li { padding: 4px 0; }
+        .msg-borrar { display: block; margin: 4px 0 0; padding: 4px 0; background: none; border: 0; color: inherit; opacity: 0.75; font: inherit; font-size: 12px; text-decoration: underline; cursor: pointer; }
+        .tarea input[type="radio"] { border-radius: 50%; }
+        .tarea .btn-link { padding: 0; color: var(--accent); text-decoration: underline; }
 
         /* Mensajes */
         .chat { display: grid; gap: 10px; min-height: 160px; align-content: start; }
@@ -832,6 +954,8 @@
         </div>
     </header>
 
+    <div id="versionNueva" class="version-nueva" hidden></div>
+
     <main class="container">
         <div id="roleBanner" class="role-banner" hidden></div>
         <nav id="navTabs" class="nav-tabs" aria-label="Secciones" hidden></nav>
@@ -852,21 +976,27 @@
     <div id="toast" class="toast" role="status"></div>
 
     <script src="firebase-config.js"></script>
+    <script src="versiculos.js"></script>
     <script type="module">
         import {
             initializeApp, initializeAuth, indexedDBLocalPersistence, browserLocalPersistence,
             onAuthStateChanged, signInAnonymously, signInWithEmailAndPassword,
-            linkWithCredential, EmailAuthProvider,
+            linkWithCredential, EmailAuthProvider, deleteUser, updatePassword,
             sendPasswordResetEmail, signOut,
             initializeFirestore, persistentLocalCache, persistentMultipleTabManager,
-            collection, doc, onSnapshot, setDoc, addDoc, updateDoc, deleteDoc, runTransaction,
-            query, where, orderBy, limit, serverTimestamp, arrayUnion, arrayRemove, terminate, clearIndexedDbPersistence
+            collection, doc, getDocs, Timestamp, onSnapshot, setDoc, addDoc, updateDoc, deleteDoc, runTransaction,
+            query, where, orderBy, limit, serverTimestamp, arrayUnion, arrayRemove, terminate, clearIndexedDbPersistence,
+            getMessaging, getToken, isSupported
         } from './firebase.js';
 
         /* ============================================================
            UTILIDADES
            ============================================================ */
         const APP = 'ELARCA'; // nombre de la app
+        const ES_APK = Boolean(window.Capacitor?.isNativePlatform?.());
+        const ES_ANDROID = /Android/i.test(navigator.userAgent);
+        const ES_IPHONE = /iPhone|iPad|iPod/.test(navigator.userAgent) || (navigator.platform === 'MacIntel' && navigator.maxTouchPoints > 1);
+        const INSTALADA = navigator.standalone === true || matchMedia('(display-mode: standalone)').matches;
         const $ = id => document.getElementById(id);
 
         function escapeHtml(value) {
@@ -885,6 +1015,10 @@
 
         const valor = id => ($(id)?.value || '').trim();
         const PREGUNTAR = 'Preguntar / Pedir más información';
+        const FORMAS = [['horizontal', 'Horizontal (16:9)'], ['vertical', 'Vertical, como un reel (9:16)'], ['cuadrado', 'Cuadrado (1:1)']];
+        const DURACIONES = [['1', '1 día'], ['3', '3 días'], ['7', '1 semana'], ['', 'Hasta que la quite']];
+        const MOTIVO_FALLO = 'Problema con la app';
+        const MOTIVOS = ['Pregunta', 'Mensaje', MOTIVO_FALLO];
 
         /* ============================================================
            ESTADO (todo llega de Firebase en tiempo real)
@@ -899,13 +1033,16 @@
         };
 
         const estadoVacio = () => ({
-            config: { pastorTitle: 'Pastor', churchAddress: '', orgName: '', logo: '', logoFondo: '' },
+            config: { pastorTitle: 'Pastor', churchAddress: '', orgName: '', logo: '', logoFondo: '', tema: null, portada: '', ocultas: [], enlaces: null },
             eventos: [],
             horarios: [],
             proyectos: [],
             privados: [],
+            reflexion: null,
             preguntas: [],
             usuarios: [],
+            solicitudes: [],
+            oraciones: [],
             ultimos: {}   // último mensaje de cada conversación
         });
 
@@ -913,14 +1050,27 @@
         let perfil = null;          // datos del usuario conectado
         let uid = null;
         let activeTab = 'comunidad';
-        let vistaAcceso = 'registro'; // registro | entrar | olvido
+        const yaTuvoCuenta = () => { try { return localStorage.getItem('tieneCuenta') === '1'; } catch { return false; } };
+        const anotarCuenta = si => { try { si ? localStorage.setItem('tieneCuenta', '1') : localStorage.removeItem('tieneCuenta'); } catch { /* sin copia local */ } };
+        let vistaAcceso = yaTuvoCuenta() ? 'entrar' : 'registro'; // registro | entrar | olvido | cambio
+        let avisoAcceso = ''; // mensaje sobre el formulario de entrada
+        let guardandoClave = false;
         let datosRegistro = null;   // nombre, teléfono y correo mientras se registra
         let auth = null;
         let db = null;
+        let app = null;
 
         /* ============================================================
            CONTENIDO INICIAL (se carga una sola vez, cuando entra el primer pastor)
            ============================================================ */
+        const ENLACES_INICIALES = {
+            whatsapp: 'https://wa.me/447586487028',
+            youtube: 'https://www.youtube.com/@churchjesuschrististheway',
+            facebook: 'https://www.facebook.com/share/1DkNerarsm/',
+            instagram: 'https://www.instagram.com/churchjesuschrististheway',
+            web: 'https://www.jesuschrististheway.co.uk',
+            correo: ''
+        };
         const PROYECTO_VACIO = {
             fecha: '', hora: '', lugar: '', limite: '', presupuesto: '',
             tareas: [], hechas: [], coordinadores: [], coordNombres: [],
@@ -929,23 +1079,13 @@
 
         const CONTENIDO_INICIAL = {
             config: {
-                general: { pastorTitle: 'Pastor', churchAddress: '221 High Street, NE8 1AS', orgName: 'Jesucristo es el Camino' }
-            },
-            eventos: {
-                aniversario: { orden: 1, fecha: '2026-12-27', hora: '', tipo: 'Evento', title: '6to Aniversario', description: 'Celebración especial de nuestro 6to aniversario congregacional.' },
-                santacena: { orden: 2, fecha: '2026-12-27', hora: '', tipo: 'Evento', title: 'Santa Cena', description: 'Servicio especial de comunión y participación en la Santa Cena.' }
+                general: { pastorTitle: 'Pastor', churchAddress: '221 High Street, NE8 1AS', orgName: 'Jesucristo es el Camino', enlaces: ENLACES_INICIALES }
             },
             horarios: {
                 viernes: { orden: 1, day: 'Viernes', service: 'Oración', time: '7pm – 9pm' },
                 sabados: { orden: 2, day: 'Sábados', service: 'Alabanza y Predicación', time: '6pm – 8pm' },
                 domingos: { orden: 3, day: 'Domingos', service: 'Alabanza y Predicación', time: '10am – 12pm' },
                 ninos: { orden: 4, day: 'Domingos', service: 'Enseñanza para niños (3 a 8 años)', time: '11am – 12pm' }
-            },
-            proyectos: {
-                hombres: { ...PROYECTO_VACIO, orden: 1, name: 'Hombres', descripcion: 'Encuentro de hombres: oración, enseñanza bíblica y compañerismo.' },
-                mujeres: { ...PROYECTO_VACIO, orden: 2, name: 'Mujeres', descripcion: 'Desarrollo del ministerio de mujeres: oración, edificación y servicio.' },
-                matrimonios: { ...PROYECTO_VACIO, orden: 3, name: 'Matrimonios', descripcion: 'Fortalecer la vida en pareja y el hogar.' },
-                jovenes: { ...PROYECTO_VACIO, orden: 4, name: 'Jóvenes', descripcion: 'Programa juvenil: alabanza, palabra práctica y desarrollo de actividades.' }
             }
         };
 
@@ -961,6 +1101,52 @@
             });
         }
 
+        /* --- Diseño: dos colores elegidos por el moderador generan todos los demás --- */
+        const TEMAS = {
+            'Marino y dorado': ['#0b1f3a', '#8a5a00'],
+            'Azul': ['#102a43', '#0b6bcb'],
+            'Vino': ['#4a1024', '#a3224a'],
+            'Verde': ['#0d3b2e', '#0f766e'],
+            'Morado': ['#2a1a52', '#6d3fc4'],
+            'Gris y rojo': ['#23272f', '#b3261e']
+        };
+        const TEMA_BASE = { principal: '#0b1f3a', acento: '#8a5a00' };
+        const esColor = c => /^#[0-9a-f]{6}$/i.test(c || '');
+        const aRgb = c => [1, 3, 5].map(i => parseInt(c.slice(i, i + 2), 16));
+        const mezclar = (a, b, parte) => {
+            const [x, y] = [aRgb(a), aRgb(b)];
+            return '#' + x.map((v, i) => Math.round(v + (y[i] - v) * parte).toString(16).padStart(2, '0')).join('');
+        };
+        const luminancia = c => {
+            const [R, G, B] = aRgb(c).map(v => v / 255).map(v => v <= 0.03928 ? v / 12.92 : ((v + 0.055) / 1.055) ** 2.4);
+            return 0.2126 * R + 0.7152 * G + 0.0722 * B;
+        };
+        // Oscurece un color hasta que el texto blanco se lea bien encima
+        function legible(c, minimo) {
+            for (let i = 0; i < 40 && 1.05 / (luminancia(c) + 0.05) < minimo; i++) c = mezclar(c, '#000000', 0.08);
+            return c;
+        }
+
+        function aplicarTema(tema = state.config.tema) {
+            const principal = legible(esColor(tema?.principal) ? tema.principal : TEMA_BASE.principal, 9);
+            const acento = legible(esColor(tema?.acento) ? tema.acento : TEMA_BASE.acento, 5.2);
+            const esBase = principal === TEMA_BASE.principal && acento === TEMA_BASE.acento;
+            const valores = {
+                '--navy': principal,
+                '--navy-2': mezclar(principal, '#ffffff', 0.12),
+                '--hero-2': mezclar(principal, '#ffffff', 0.18),
+                '--accent': acento,
+                '--accent-hover': mezclar(acento, '#000000', 0.2),
+                '--accent-soft': mezclar(acento, '#ffffff', 0.89),
+                '--brillo': esBase ? '#fde68a' : mezclar(acento, '#ffffff', 0.72)
+            };
+            for (const [k, v] of Object.entries(valores)) document.documentElement.style.setProperty(k, v);
+            document.querySelector('meta[name="theme-color"]')?.setAttribute('content', principal);
+        }
+
+        const oculta = seccion => (state.config.ocultas || []).includes(seccion);
+        const imagenValida = d => /^data:image\/(png|webp|jpeg);base64,[A-Za-z0-9+/=]+$/.test(d || '');
+
         // Nombre y logo de la organización: se muestran también en la pantalla de entrada
         let configExiste = null;
 
@@ -969,6 +1155,8 @@
                 if (snap.exists()) {
                     configExiste = true;
                     state.config = { ...state.config, ...snap.data() };
+                    if (!$('temaPrincipal')) aplicarTema();
+                    try { localStorage.setItem('tema', JSON.stringify(state.config.tema || null)); } catch { /* sin copia local */ }
                 } else if (!snap.metadata.fromCache) {
                     configExiste = false;
                     revisarInicio();
@@ -979,7 +1167,7 @@
         }
 
         function revisarInicio() {
-            if (perfil?.rol !== 'pastor' || configExiste !== false) return;
+            if (!isLeader() || configExiste !== false) return;
             configExiste = null;
             cargarContenidoInicial().catch(avisarError);
         }
@@ -988,6 +1176,8 @@
            ROLES Y PERMISOS (la seguridad real está en firestore.rules)
            ============================================================ */
         const getPastorTitle = () => String(state.config.pastorTitle || '').trim() || 'Pastor';
+        // Quien no tiene correo entra con su número. Por dentro la cuenta usa esta dirección, a la que nunca se escribe
+        const correoInterno = () => `${uid.toLowerCase()}@sin-correo.jesuschrististheway.co.uk`;
         const sinClave = () => auth.currentUser?.isAnonymous === true;
         const nombreRol = rol => rol === 'pastor' ? getPastorTitle() : (ROLES[rol] || ROLES.miembro);
         const isLeader = () => perfil?.rol === 'pastor' || perfil?.rol === 'moderador';
@@ -995,7 +1185,8 @@
         const isCoordinator = () => perfil?.rol === 'coordinador';
 
         function canAccessTab(tab) {
-            if (tab === 'comunidad' || tab === 'preguntas') return true;
+            if (oculta(tab)) return false;
+            if (tab === 'comunidad' || tab === 'preguntas' || tab === 'oracion') return true;
             if (tab === 'proyectos') return isLeader() || isCoordinator();
             if (tab === 'privada') return isLeader() || perfil?.rol === 'junta' || (isCoordinator() && perfil.privada === true);
             if (tab === 'permisos') return isLeader();
@@ -1025,7 +1216,16 @@
         // Fechas guardadas como 2026-12-27 y horas como 18:30
         const aFecha = f => { const [a, m, d] = String(f).split('-').map(Number); return new Date(a, m - 1, d); };
         const fechaTexto = (f, opciones) => { const d = aFecha(f); return isNaN(d) ? '' : d.toLocaleDateString('es', opciones); };
-        const hoy = () => { const d = new Date(); return [d.getFullYear(), String(d.getMonth() + 1).padStart(2, '0'), String(d.getDate()).padStart(2, '0')].join('-'); };
+        const diaTexto = d => [d.getFullYear(), String(d.getMonth() + 1).padStart(2, '0'), String(d.getDate()).padStart(2, '0')].join('-');
+        const hoy = () => diaTexto(new Date());
+
+        // Si la app quedó abierta de un día para otro, cambia el versículo al volver
+        let diaVisto = hoy();
+        document.addEventListener('visibilitychange', () => {
+            if (document.hidden || diaVisto === hoy()) return;
+            diaVisto = hoy();
+            if (perfil) render();
+        });
         const horaTexto = h => { const [H, M] = String(h).split(':').map(Number); return h ? `${H % 12 || 12}${M ? ':' + String(M).padStart(2, '0') : ''}${H < 12 ? 'am' : 'pm'}` : ''; };
         const fechaLarga = f => f ? fechaTexto(f, { weekday: 'long', day: 'numeric', month: 'long', year: 'numeric' }) : '';
         const fechaDe = marca => marca?.toMillis ? new Date(marca.toMillis()).toLocaleDateString('es', { day: 'numeric', month: 'long', year: 'numeric' }) : '';
@@ -1102,7 +1302,7 @@
             const caja = $('chatLista');
             if (!caja) return;
             caja.innerHTML = lista.sort((a, b) => ms(a) - ms(b)).map(m => `
-                <div class="msg ${m.uid === uid ? 'mio' : ''}"><small>${m.uid === uid ? '' : escapeHtml(m.nombre) + ' · '}${new Date(ms(m)).toLocaleString('es', { day: 'numeric', month: 'short', hour: 'numeric', minute: '2-digit' })}</small>${escapeHtml(m.texto)}</div>`).join('') || '<p class="role-desc">Todavía no hay mensajes. Escribe el primero.</p>';
+                <div class="msg ${m.uid === uid ? 'mio' : ''}"><small>${m.uid === uid ? '' : escapeHtml(m.nombre) + ' · '}${new Date(ms(m)).toLocaleString('es', { day: 'numeric', month: 'short', hour: 'numeric', minute: '2-digit' })}</small>${escapeHtml(m.texto)}${m.uid === uid || isLeader() ? `<button type="button" class="msg-borrar" data-accion="borrarMensaje" data-args="${escapeHtml(JSON.stringify([canal, m.id]))}">Borrar</button>` : ''}</div>`).join('') || '<p class="role-desc">Todavía no hay mensajes. Escribe el primero.</p>';
             $('modalBody').scrollTop = $('modalBody').scrollHeight;
             if (lista.length) marcarVisto(canal, ms(lista[lista.length - 1]));
             renderTabs();
@@ -1121,15 +1321,26 @@
             revisarInicio();
             escucharColeccion('eventos', porFecha);
             escucharColeccion('horarios', porOrden);
+            escuchar(doc(db, 'reflexiones', 'actual'), snap => { state.reflexion = snap.exists() ? snap.data() : null; });
 
             if (isLeader()) {
                 escucharProyectos(collection(db, 'proyectos'));
+                escucharColeccion('solicitudes', masNuevo);
+                escucharColeccion('oraciones', masNuevo, query(collection(db, 'oraciones'), orderBy('creado', 'desc'), limit(200)));
                 escucharColeccion('usuarios', (a, b) => String(a.nombre).localeCompare(String(b.nombre), 'es'));
                 escucharColeccion('preguntas', masNuevo, query(collection(db, 'preguntas'), orderBy('creado', 'desc'), limit(200)));
             } else {
                 if (isCoordinator()) {
                     escucharProyectos(query(collection(db, 'proyectos'), where('coordinadores', 'array-contains', uid)));
                 }
+                // Oraciones: las propias y las que son para toda la iglesia
+                const partes = { mias: [], todas: [] };
+                const juntar = (parte, consulta) => escuchar(query(collection(db, 'oraciones'), consulta), snap => {
+                    partes[parte] = snap.docs.map(leer);
+                    state.oraciones = [...new Map([...partes.todas, ...partes.mias].map(o => [o.id, o])).values()].sort(masNuevo);
+                });
+                juntar('mias', where('uid', '==', uid));
+                juntar('todas', where('visible', '==', 'todos'));
                 escucharColeccion('preguntas', masNuevo, query(collection(db, 'preguntas'), where('uid', '==', uid)));
             }
             if (canAccessTab('privada')) {
@@ -1138,41 +1349,205 @@
             }
         }
 
-        // Todo el que se registra entra como miembro
-        function crearPerfil() {
-            const datos = datosRegistro;
-            datosRegistro = null;
-            return setDoc(doc(db, 'usuarios', uid), {
-                ...datos,
-                rol: 'miembro',
-                privada: false,
-                creado: serverTimestamp()
-            }).catch(err => {
-                avisarError(err);
-                renderAcceso();
+        /* --- Un número (y un correo) = una sola cuenta ---
+           Cada dato ocupa un documento en "unicos"; si ya existe, el servidor rechaza el registro */
+        const PAIS = '44'; // prefijo para números que empiezan por 0
+
+        function claveTelefono(telefono) {
+            let n = String(telefono).replace(/\D/g, '').replace(/^00/, '');
+            if (/^0/.test(n)) n = PAIS + n.slice(1);
+            else if (PAIS === '44' && /^7\d{9}$/.test(n) && !String(telefono).trim().startsWith('+')) n = PAIS + n;
+            return 't_' + n.replace(/^440/, '44'); // +44 (0)7700... = 07700...
+        }
+
+        const clavesDe = p => [claveTelefono(p.telefono), ...(p.email ? ['c_' + p.email.toLowerCase()] : [])];
+
+        // Guarda los datos de la persona y ocupa su número y correo, todo a la vez
+        function guardarPersona(datos, nuevo) {
+            const claves = clavesDe(datos);
+            const antes = perfil?.claves || [];
+            return runTransaction(db, async tx => {
+                const ref = doc(db, 'usuarios', uid);
+                if (nuevo) tx.set(ref, { ...datos, claves, ...nuevo });
+                else tx.update(ref, { ...datos, claves });
+                claves.filter(c => !antes.includes(c)).forEach(c => tx.set(doc(db, 'unicos', c), { uid }));
+                antes.filter(c => !claves.includes(c)).forEach(c => tx.delete(doc(db, 'unicos', c)));
             });
         }
 
+        const REPETIDO = 'Este número o correo ya está registrado. Si es tuyo, pulsa "Ya tengo cuenta" u "Olvidé mi contraseña".';
+        const errorPersona = err => String(err?.code).includes('permission-denied') ? REPETIDO : textoError(err);
+
+        // Todo el que se registra entra como miembro
+        async function crearPerfil() {
+            const { clave, ...datos } = datosRegistro;
+            datosRegistro = null;
+            guardandoClave = true;
+            try {
+                await guardarPersona(datos, { rol: 'miembro', privada: false, creado: serverTimestamp() });
+            } catch (err) {
+                console.error(err);
+                guardandoClave = false;
+                if ($('authError')) $('authError').textContent = errorPersona(err);
+                if ($('authSubmit')) $('authSubmit').disabled = false;
+                return;
+            }
+            let fallo = '';
+            if (sinClave()) {
+                try {
+                    await linkWithCredential(auth.currentUser, EmailAuthProvider.credential(datos.email || correoInterno(), clave));
+                } catch (err) {
+                    console.error(err);
+                    fallo = errorClave(err);
+                }
+            }
+            guardandoClave = false;
+            render();
+            if (fallo && $('claveError')) $('claveError').textContent = fallo;
+        }
+
+        const errorClave = err => String(err?.code).includes('email-already-in-use') || String(err?.code).includes('permission-denied')
+            ? 'Ese correo ya tiene otra cuenta. Usa otro o déjalo vacío.'
+            : textoError(err);
+
+        // Nadie usa la app sin contraseña: cuentas antiguas y cuentas recuperadas pasan por aquí
+        function pantallaClave() {
+            if ($('claveForm')) return;
+            mostrarMarco(false);
+            $('appContent').innerHTML = `
+                <form id="claveForm" class="card auth-wrap" novalidate>
+                    <h2 class="section-title">Crea tu contraseña</h2>
+                    <p class="section-sub" style="margin-bottom:14px;">Hola, ${escapeHtml(perfil.nombre)}. Con tu número (o tu correo) y tu contraseña entrarás desde cualquier teléfono u ordenador.</p>
+                    ${campo('claveEmail', 'Correo electrónico (opcional)', '', 'maxlength="120" inputmode="email" autocomplete="email" autocapitalize="none"')}
+                    ${campoClave('claveNueva', 'new-password')}
+                    <p id="claveError" class="auth-error" role="alert"></p>
+                    <button id="claveSubmit" type="submit" class="btn btn-primary">Guardar y entrar</button>
+                    <div class="auth-links">${boton('Salir', 'btn-outline', 'pedirSalir')}</div>
+                </form>`;
+        }
+
+        async function guardarClave() {
+            const email = valor('claveEmail');
+            const pass = $('claveNueva').value;
+            const falta = (email && faltaCorreo(email)) || faltaClave(pass);
+            $('claveError').textContent = falta;
+            if (falta) return;
+            $('claveSubmit').disabled = true;
+            guardandoClave = true;
+            try {
+                // Primero reserva el correo y después crea la contraseña
+                await guardarPersona({ nombre: perfil.nombre, telefono: perfil.telefono, email });
+                await linkWithCredential(auth.currentUser, EmailAuthProvider.credential(email || correoInterno(), pass));
+                showToast('Contraseña guardada');
+            } catch (err) {
+                console.error(err);
+                if ($('claveError')) $('claveError').textContent = errorClave(err);
+                if ($('claveSubmit')) $('claveSubmit').disabled = false;
+            }
+            guardandoClave = false;
+            render();
+        }
+
+        /* --- Cambio de teléfono o de número: la persona lo pide y un líder lo aprueba --- */
+        let datosSolicitud = null;
+        let cortarSolicitud = null;
+        let canceladaPorMi = false;
+
+        function soltarSolicitud() {
+            if (cortarSolicitud) cortarSolicitud();
+            cortarSolicitud = null;
+        }
+
+        async function enviarSolicitud() {
+            const datos = datosSolicitud;
+            datosSolicitud = null;
+            try {
+                await setDoc(doc(db, 'solicitudes', uid), { ...datos, creado: serverTimestamp() });
+                avisar('solicitud', { id: uid });
+                escucharSolicitud();
+            } catch (err) {
+                console.error(err);
+                if ($('authError')) $('authError').textContent = textoError(err);
+                if ($('authSubmit')) $('authSubmit').disabled = false;
+            }
+        }
+
+        // Espera la respuesta. Si la aprueban, aparece su perfil y entra sola
+        function escucharSolicitud() {
+            if (cortarSolicitud) return;
+            let enviada = false;
+            cortarSolicitud = onSnapshot(doc(db, 'solicitudes', uid), snap => {
+                if (perfil) return;
+                if (snap.exists()) {
+                    enviada = true;
+                    renderEspera(snap.data());
+                    return;
+                }
+                if (snap.metadata.fromCache) return;
+                if (enviada && !canceladaPorMi) {
+                    // Al aprobarla también desaparece: espera un momento por si llega el perfil
+                    setTimeout(() => {
+                        if (perfil || !uid) return;
+                        soltarSolicitud();
+                        vistaAcceso = 'registro';
+                        renderAcceso();
+                        showToast('Tu solicitud no fue aprobada. Habla con un líder.');
+                    }, 2500);
+                    return;
+                }
+                canceladaPorMi = false;
+                soltarSolicitud();
+                vistaAcceso = 'registro';
+                renderAcceso();
+            }, console.error);
+        }
+
+        function renderEspera(datos) {
+            mostrarMarco(false);
+            $('appContent').innerHTML = `
+                <div class="card auth-wrap">
+                    <span class="pill pill-gold">Esperando aprobación</span>
+                    <h2 class="section-title" style="margin:10px 0 6px;">Solicitud enviada</h2>
+                    <p class="card-body">Un líder tiene que confirmar que eres tú. Cuando la apruebe, entrarás aquí sin hacer nada más.</p>
+                    ${listaDatos([['Nombre', datos.nombre], ['Número anterior', datos.anterior], ['Número nuevo', datos.nuevo]])}
+                    <div style="margin-top:16px;">${boton('Cancelar solicitud', 'btn-outline', 'cancelarSolicitud')}</div>
+                </div>`;
+        }
+
         function iniciarSesion(user) {
+            if (cortarPerfil) cortarPerfil();
             uid = user.uid;
             const ref = doc(db, 'usuarios', uid);
             cortarPerfil = onSnapshot(ref, snap => {
                 if (!snap.exists()) {
                     if (snap.metadata.fromCache) return;
                     if (datosRegistro) return crearPerfil();
+                    if (datosSolicitud) return enviarSolicitud();
                     // Sin datos todavía, o un líder eliminó a esta persona
                     soltarEscuchas();
                     closeModal();
                     perfil = null;
-                    vistaAcceso = 'registro';
-                    renderAcceso();
+                    escucharSolicitud();
                     return;
                 }
-                datosRegistro = null;
                 if (snap.metadata.hasPendingWrites && !perfil) return;
                 const antes = perfil;
                 perfil = snap.data();
+                soltarSolicitud();
                 conectarDatos();
+                if (!antes && !perfil.claves) {
+                    // Cuentas creadas antes de esta versión
+                    guardarPersona({ nombre: perfil.nombre, telefono: perfil.telefono, email: perfil.email }).catch(console.warn);
+                }
+                const correoCuenta = conCuenta() ? auth.currentUser.email : '';
+                if (!antes && correoCuenta && correoCuenta !== correoInterno() && correoCuenta.toLowerCase() !== String(perfil.email).toLowerCase()) {
+                    // Cambió el correo pero la ficha no llegó a guardarse
+                    guardarPersona({ nombre: perfil.nombre, telefono: perfil.telefono, email: correoCuenta }).catch(console.warn);
+                }
+                if (!antes) {
+                    revisarAvisos(false);
+                    if (tabPendiente) setTimeout(() => irA(tabPendiente), 0);
+                }
                 if (antes && antes.rol !== perfil.rol) {
                     closeModal();
                     showToast('Tu acceso cambió a: ' + nombreRol(perfil.rol));
@@ -1193,7 +1568,9 @@
             perfil = null;
             uid = null;
             datosRegistro = null;
-            vistaAcceso = 'registro';
+            datosSolicitud = null;
+            soltarSolicitud();
+            vistaAcceso = yaTuvoCuenta() ? 'entrar' : 'registro';
             activeTab = 'comunidad';
         }
 
@@ -1204,7 +1581,8 @@
             const code = String(err?.code || '');
             if (code.includes('permission-denied')) return 'No tienes permiso para esto. Si acabas de instalar la app, revisa que publicaste las reglas de Firestore.';
             if (code.includes('unavailable') || code.includes('network')) return 'Sin conexión a internet. Inténtalo de nuevo.';
-            if (code.includes('invalid-credential') || code.includes('wrong-password') || code.includes('user-not-found')) return 'Correo o contraseña incorrectos.';
+            if (code.includes('sin-servidor')) return 'No se pudo comprobar tu número. Revisa tu internet e inténtalo otra vez, o entra con tu correo.';
+            if (code.includes('invalid-credential') || code.includes('wrong-password') || code.includes('user-not-found')) return 'Los datos o la contraseña no son correctos.';
             if (code.includes('email-already-in-use')) return 'Ese correo ya tiene cuenta. Entra con tu contraseña.';
             if (code.includes('invalid-email')) return 'Escribe un correo válido.';
             if (code.includes('weak-password') || code.includes('password-does-not-meet')) return 'La contraseña es muy débil. Usa al menos 8 caracteres.';
@@ -1221,10 +1599,13 @@
         }
 
         // Sin internet, Firestore guarda el cambio en el teléfono y lo envía al reconectar
-        function guardar(promesa, mensaje) {
+        function guardar(promesa, mensaje, alGuardar) {
             closeModal();
             if (!navigator.onLine) showToast('Sin conexión: se enviará cuando vuelva internet');
-            promesa.then(() => showToast(mensaje), avisarError);
+            promesa.then(ref => {
+                showToast(mensaje);
+                alGuardar?.(ref);
+            }, avisarError);
         }
 
         let toastTimer = null;
@@ -1245,16 +1626,18 @@
 
         function closeModal() {
             const habiaChat = Boolean(cortarChat);
+            const editabaTema = Boolean($('temaPrincipal'));
             if (cortarChat) cortarChat();
             cortarChat = null;
             $('modalBackdrop').classList.remove('open');
             $('modalBody').innerHTML = '';
             $('modalFooter').innerHTML = '';
+            if (editabaTema) aplicarTema(); // descarta los colores que no se guardaron
             if (habiaChat) render(); // quita el punto de mensajes nuevos
         }
 
         function confirmar(titulo, texto, textoBoton, accion, ...args) {
-            openModal(titulo, `<p class="card-body">${escapeHtml(texto)}</p>`, boton(textoBoton, 'btn-danger btn-sm', accion, ...args));
+            openModal(titulo, `<p class="card-body">${escapeHtml(texto)}</p>`, boton(textoBoton, accion === 'aprobarSolicitud' ? 'btn-dark btn-sm' : 'btn-danger btn-sm', accion, ...args));
         }
 
         const campo = (id, etiqueta, texto = '', extra = '') => `
@@ -1284,11 +1667,6 @@
                     <span class="pill ${isLeader() ? 'pill-gold' : ''}">${escapeHtml(nombreRol(perfil.rol))}</span>
                     <strong class="break">Hola, ${escapeHtml(perfil.nombre)}</strong>
                 </div>
-                ${perfil.rol !== 'miembro' && sinClave() ? `
-                    <div class="aviso">
-                        <span>Si pierdes este teléfono, pierdes tu rol. Protégelo con una contraseña.</span>
-                        ${boton('Proteger', 'btn-dark btn-sm', 'openProtectModal')}
-                    </div>` : ''}
             `;
         }
 
@@ -1297,10 +1675,11 @@
             const nuevosEn = canales => canales.some(hayNuevos);
             const tabs = [
                 { id: 'comunidad', label: 'Inicio', icono: '<path d="M4 11l8-7 8 7v8a1 1 0 0 1-1 1h-5v-6h-4v6H5a1 1 0 0 1-1-1z"/>' },
+                { id: 'oracion', label: 'Oración', icono: '<path d="M12 20s-7-4.500-7-10a4 4 0 0 1 7-2.600A4 4 0 0 1 19 10c0 5.500-7 10-7 10z"/>', count: isLeader() ? state.oraciones.filter(o => !o.respondida && o.uid !== uid && ms(o) > vistoHasta('oraciones')).length : 0 },
                 { id: 'proyectos', label: 'Proyectos', icono: '<rect x="4" y="5" width="16" height="15" rx="2"/><path d="M9 3h6v4H9zM8 13l3 3 5-5"/>', punto: nuevosEn(state.proyectos.map(p => canalProyecto(p.id))), count: isLeader() ? state.proyectos.filter(p => p.estado === 'revision').length : 0 },
                 { id: 'privada', label: 'Junta', icono: '<rect x="5" y="11" width="14" height="9" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/>', punto: nuevosEn([CANAL_JUNTA]) },
                 { id: 'preguntas', label: 'Preguntas', icono: '<path d="M5 5h14a1 1 0 0 1 1 1v10a1 1 0 0 1-1 1h-7l-5 4v-4H5a1 1 0 0 1-1-1V6a1 1 0 0 1 1-1z"/><path d="M8 10h8M8 13h5"/>', count: pendientes },
-                { id: 'permisos', label: 'Permisos', icono: '<circle cx="9" cy="8" r="4"/><path d="M2 20c0-4 3-6 7-6s7 2 7 6M17 5a3.5 3.5 0 0 1 0 6M19 14.500c2 .8 3 2.600 3 5.500"/>' }
+                { id: 'permisos', label: 'Permisos', icono: '<circle cx="9" cy="8" r="4"/><path d="M2 20c0-4 3-6 7-6s7 2 7 6M17 5a3.5 3.5 0 0 1 0 6M19 14.500c2 .8 3 2.600 3 5.500"/>', count: isLeader() ? state.solicitudes.length : 0 }
             ];
             const nav = $('navTabs');
             const desplazado = nav.scrollLeft;
@@ -1318,8 +1697,146 @@
         /* ============================================================
            SECCIÓN 1: COMUNIDAD GENERAL
            ============================================================ */
+        /* --- Mensaje fijo de arriba: el mismo para toda la iglesia. Un líder lo cambia o lo oculta --- */
+        const MENSAJE_INICIAL = {
+            titulo: 'Eres un hijo amado de Dios',
+            texto: 'Tu valor no está en lo que haces para Dios, sino en lo que Jesús hizo por ti. Por medio de Él, Dios te hizo su hijo. No tienes que ganarte su amor: ya es tuyo.\n\nDios te ama. Jesús te ama. Y tu pastor y esta iglesia también te aman.'
+        };
+        const mensajeFijo = () => ({ ...MENSAJE_INICIAL, ...state.config.mensaje });
+
+        function renderMensaje() {
+            const m = mensajeFijo();
+            const leader = isLeader();
+            if (m.oculto) return leader ? `<div class="btn-row reflexion-botones">${boton('Mostrar el mensaje de arriba', 'btn-outline btn-sm', 'verMensaje', true)}</div>` : '';
+            return `
+                <section class="card mensaje">
+                    ${m.titulo ? `<h2>${escapeHtml(m.titulo)}</h2>` : ''}
+                    <p>${escapeHtml(m.texto)}</p>
+                    ${leader ? `<div class="btn-row">${boton('Ocultar', 'btn-outline btn-sm', 'verMensaje', false)}${boton('Editar', 'btn-outline btn-sm', 'openMensajeModal')}</div>` : ''}
+                </section>`;
+        }
+
+        /* --- Versículo del día: siempre visible, el mismo para todos --- */
+        function versiculoDeHoy() {
+            const dia = Math.floor(Date.parse(hoy() + 'T00:00:00Z') / 86400000);
+            const ocultos = state.config.versiculosOcultos || [];
+            const n = VERSICULOS.length;
+            // Si un líder ocultó el de hoy, sale otro de medio año después
+            for (let i = 0; i < n; i++) {
+                const v = VERSICULOS[(dia + i * 182) % n];
+                if (!ocultos.includes(v[0])) return { v, original: VERSICULOS[dia % n], cambiado: i > 0 };
+            }
+            return null;
+        }
+
+        function renderVersiculo() {
+            const elegido = versiculoDeHoy();
+            if (!elegido) return '';
+            const [cita, texto] = elegido.v;
+            return `
+                <figure class="card versiculo">
+                    <figcaption>Versículo del día</figcaption>
+                    <blockquote>${escapeHtml(texto)}</blockquote>
+                    <p><strong>${escapeHtml(cita)}</strong> · Versión Biblia Libre</p>
+                    ${isLeader() ? `<div class="btn-row">${boton('Ocultar este versículo', 'btn-link', 'pedirOcultarVersiculo', cita)}${elegido.cambiado ? boton(`Volver a ${elegido.original[0]}`, 'btn-link', 'mostrarVersiculo', elegido.original[0]) : ''}</div>` : ''}
+                </figure>`;
+        }
+
+        /* --- Reflexión: solo aparece cuando un líder deja una --- */
+        // Saca el código del video de cualquier enlace de YouTube
+        function videoYoutube(enlace) {
+            try {
+                const u = new URL(enlaceSeguro(enlace));
+                const sitio = u.hostname.replace(/^(www|m|music)\./, '');
+                const partes = u.pathname.split('/').filter(Boolean);
+                let id = '';
+                if (sitio === 'youtu.be') id = partes[0];
+                else if (sitio === 'youtube.com') id = u.searchParams.get('v') || (['shorts', 'live', 'embed'].includes(partes[0]) ? partes[1] : '');
+                return codigoVideo(id);
+            } catch {
+                return '';
+            }
+        }
+
+        const PLATAFORMAS = [
+            [/(^|\.)zoom\.(us|com)$/, 'Entrar por Zoom'], [/^meet\.google\.com$/, 'Entrar por Google Meet'],
+            [/(^|\.)whatsapp\.com$|^wa\.me$/, 'Entrar por WhatsApp'], [/(^|\.)teams\.(microsoft|live)\.com$/, 'Entrar por Teams'],
+            [/(^|\.)facebook\.com$|^fb\.watch$/, 'Ver en Facebook'], [/(^|\.)instagram\.com$/, 'Ver en Instagram'], [/(^|\.)tiktok\.com$/, 'Ver en TikTok']
+        ];
+        const plataforma = enlace => PLATAFORMAS.find(([sitio]) => sitio.test(new URL(enlace).hostname))?.[1] || 'Abrir enlace';
+
+        const codigoVideo = id => /^[\w-]{11}$/.test(id || '') ? id : '';
+
+        /* Videos de otras plataformas: se ven dentro de la app si son públicos */
+        const ENLACE_CORTO = /^https:\/\/((vm|vt)\.tiktok\.com|(www\.)?tiktok\.com\/t|fb\.watch|((www|m|web)\.)?facebook\.com\/share|(www\.)?instagram\.com\/share)\//;
+
+        function incrustar(enlace) {
+            const youtube = videoYoutube(enlace);
+            if (youtube) return { sitio: 'YouTube', src: `https://www.youtube-nocookie.com/embed/${youtube}?autoplay=1&playsinline=1&rel=0`, forma: /\/shorts\//.test(enlace) ? 'vertical' : 'horizontal' };
+            let u;
+            try { u = new URL(enlaceSeguro(enlace)); } catch { return null; }
+            const sitio = u.hostname.replace(/^(www|m|web)\./, '');
+            let id;
+            if (sitio === 'tiktok.com' && (id = u.pathname.match(/\/(?:video|v1|v)\/(\d{8,25})/))) {
+                return { sitio: 'TikTok', src: `https://www.tiktok.com/player/v1/${id[1]}?autoplay=1&rel=0`, forma: 'vertical' };
+            }
+            if (sitio === 'instagram.com' && (id = u.pathname.match(/\/(p|reel|reels|tv)\/([\w-]{5,40})/))) {
+                return { sitio: 'Instagram', src: `https://www.instagram.com/${id[1] === 'reels' ? 'reel' : id[1]}/${id[2]}/embed/`, forma: 'vertical' };
+            }
+            if (sitio === 'facebook.com' && /\/(reel|videos)\/|\/watch|video\.php/.test(u.pathname)) {
+                return { sitio: 'Facebook', src: `https://www.facebook.com/plugins/video.php?href=${encodeURIComponent(u.href)}&show_text=false&autoplay=true`, forma: /\/reel\//.test(u.pathname) ? 'vertical' : 'horizontal' };
+            }
+            if (sitio === 'vimeo.com' && (id = u.pathname.match(/^\/(\d{5,12})/))) {
+                return { sitio: 'Vimeo', src: `https://player.vimeo.com/video/${id[1]}?autoplay=1`, forma: 'horizontal' };
+            }
+            return null;
+        }
+
+        const enlaceDe = r => codigoVideo(r?.video) ? `https://youtu.be/${r.video}` : r?.enlace || '';
+
+        const formaVideo = r => FORMAS.some(([k]) => k === r?.forma) ? r.forma : 'horizontal';
+
+        const reflexionVigente = () => {
+            const r = state.reflexion;
+            return r && (!r.hasta || r.hasta >= hoy()) ? r : null;
+        };
+        const reflexionActiva = () => reflexionVigente()?.oculta ? null : reflexionVigente();
+
+        function renderReflexion() {
+            const r = reflexionActiva();
+            const leader = isLeader();
+            // Sin reflexión no hay cuadro: los líderes solo ven los botones
+            if (!r) return leader ? `
+                <div class="btn-row reflexion-botones">
+                    ${boton('+ Dejar reflexión', 'btn-outline btn-sm', 'openReflexionModal')}
+                    ${reflexionVigente() ? boton('Mostrar la reflexión oculta', 'btn-soft btn-sm', 'mostrarReflexion') : ''}
+                </div>` : '';
+            const video = codigoVideo(r.video);
+            const ver = incrustar(enlaceDe(r));
+            return `
+                <div class="card reflexion" data-video="${escapeHtml(enlaceDe(r) + formaVideo(r))}">
+                    <div class="sch-head">
+                        <h2 class="section-title">Reflexión del día</h2>
+                        ${leader ? `<div class="btn-row">${boton('Ocultar', 'btn-outline btn-sm', 'ocultarReflexion')}${boton('Editar', 'btn-outline btn-sm', 'openReflexionModal')}</div>` : ''}
+                    </div>
+                    ${ver ? `<button type="button" class="video-cuadro ${formaVideo(r)}" data-accion="verReflexion" aria-label="Ver el video" ${video ? `style="background-image:url('https://i.ytimg.com/vi/${video}/hqdefault.jpg')"` : ''}><span aria-hidden="true"></span>${video ? '' : `<small>Toca para ver el video de ${ver.sitio}</small>`}</button>` : ''}
+                    ${r.texto ? `<p class="card-body">${escapeHtml(r.texto)}</p>` : ''}
+                    ${r.firma ? `<p class="reflexion-firma">${escapeHtml(r.firma)}</p>` : ''}
+                    ${leader ? `<p class="role-desc" style="margin:10px 0 0;">${r.hasta ? `Se ve hasta el ${escapeHtml(fechaTexto(r.hasta, { day: 'numeric', month: 'long' }))}.` : 'Se ve hasta que la quites.'}</p>` : ''}
+                </div>`;
+        }
+
         function renderComunidad() {
             const leader = isLeader();
+
+            // En línea: YouTube se ve aquí; lo demás abre su propia app
+            const botonEnLinea = ev => {
+                const enlace = enlaceSeguro(ev.enlace);
+                const pasado = ev.fecha < hoy();
+                if (!enlace) return '';
+                if (videoYoutube(enlace)) return boton(pasado ? '▶ Ver la grabación' : '▶ Ver en línea', 'btn-primary btn-sm', 'verEvento', ev.id);
+                return pasado ? '' : `<a class="btn btn-primary btn-sm" href="${escapeHtml(enlace)}" target="_blank" rel="noopener">${escapeHtml(plataforma(enlace))}</a>`;
+            };
 
             const tarjetaEvento = ev => {
                 const larga = fechaTexto(ev.fecha, { weekday: 'long', day: 'numeric', month: 'long' });
@@ -1328,10 +1845,18 @@
                         <div class="ev-date"><b>${fechaTexto(ev.fecha, { day: 'numeric' })}</b><span>${escapeHtml(fechaTexto(ev.fecha, { month: 'short' }))}</span></div>
                         <div>
                             <h3>${escapeHtml(ev.title)}</h3>
-                            <p class="ev-meta">${escapeHtml([ev.tipo, larga.split(',')[0], horaTexto(ev.hora)].filter(Boolean).join(' · '))}</p>
+                            <p class="ev-meta">${escapeHtml([ev.tipo, larga.split(',')[0], horaTexto(ev.hora), enlaceSeguro(ev.enlace) ? 'En línea' : ''].filter(Boolean).join(' · '))}</p>
+                            ${ev.lugar ? `<p class="ev-lugar"><a href="https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(ev.lugar)}" target="_blank" rel="noopener">${escapeHtml(ev.lugar)}</a></p>` : ''}
                             <p class="card-body">${escapeHtml(ev.description)}</p>
+                            ${(ev.asisten || []).length ? `<p class="ev-van">${leader
+                                ? boton(`${ev.asisten.length} van a asistir: ver quiénes`, 'btn-link', 'verAsistentes', ev.id)
+                                : `${ev.asisten.length} van a asistir`}</p>` : ''}
                             <div class="btn-row">
-                                ${boton('Preguntar', 'btn-soft btn-sm', 'openQuestionModal', `${ev.title}, ${larga}`)}
+                                ${botonEnLinea(ev)}
+                                ${ev.fecha >= hoy() ? ((ev.asisten || []).includes(uid)
+                                    ? boton('✓ Voy a asistir', 'btn-success btn-sm', 'asistir', ev.id, false)
+                                    : boton('Voy a asistir', ev.enlace ? 'btn-soft btn-sm' : 'btn-primary btn-sm', 'asistir', ev.id, true)) : ''}
+                                ${oculta('preguntas') ? '' : boton('Preguntar', 'btn-soft btn-sm', 'openQuestionModal', `${ev.title}, ${larga}`)}
                                 ${leader ? boton('Editar', 'btn-outline btn-sm', 'openEventModal', ev.id) : ''}
                             </div>
                         </div>
@@ -1340,6 +1865,7 @@
             const proximos = state.eventos.filter(ev => ev.fecha >= hoy());
             const pasados = state.eventos.filter(ev => ev.fecha < hoy()).reverse().slice(0, 10);
             const [primero, ...resto] = proximos;
+            const portada = imagenValida(state.config.portada) ? state.config.portada : '';
 
             // Los servicios del mismo día se muestran juntos
             const dias = [...new Set(state.horarios.map(h => h.day))];
@@ -1357,7 +1883,17 @@
             `).join('') || '<p class="role-desc">No hay horarios todavía.</p>';
 
             return `
-                ${primero ? `<div class="hero-box"><span class="hero-kicker">Lo más próximo</span>${tarjetaEvento(primero)}</div>` : ''}
+                ${renderMensaje()}
+                ${tarjetaAvisos()}
+                ${registroEn('arriba')}
+                ${renderVersiculo()}
+                ${renderReflexion()}
+                ${primero || portada ? `
+                    <div class="hero-box ${portada ? 'con-portada' : ''}" ${portada ? `style="background-image:linear-gradient(rgba(0,0,0,.35), rgba(0,0,0,.78)), url('${portada}')"` : ''}>
+                        ${primero
+                            ? `<span class="hero-kicker">Lo más próximo</span>${tarjetaEvento(primero)}`
+                            : `<h2 class="hero-title">${escapeHtml(state.config.orgName || 'Bienvenidos')}</h2>`}
+                    </div>` : ''}
 
                 <div class="card">
                     <div class="sch-head" style="margin-bottom:14px;">
@@ -1367,7 +1903,13 @@
                     ${resto.map(tarjetaEvento).join('') || `<p class="role-desc" style="margin:0;">${primero ? 'No hay más eventos por ahora.' : 'No hay eventos próximos por ahora.'}</p>`}
                 </div>
 
-                <div class="card">
+                ${leader || oculta('preguntas') ? '' : `<div class="card">
+                    <h2 class="section-title">Escribe al ${escapeHtml(getPastorTitle())} y su equipo</h2>
+                    <p class="card-body" style="margin:8px 0 12px;">Haz una pregunta, envía un mensaje o cuéntanos si algo de la app falla.</p>
+                    <div class="btn-row">${boton('Escribir mensaje', 'btn-primary btn-sm', 'openContactModal', MOTIVOS[0])}${boton('Algo falla en la app', 'btn-outline btn-sm', 'openContactModal', MOTIVO_FALLO)}</div>
+                </div>`}
+
+                ${oculta('horarios') ? '' : `<div class="card">
                     <div class="sch-head">
                         <h2 class="section-title">Horarios de Servicios</h2>
                         ${leader ? boton('Editar', 'btn-outline btn-sm', 'openScheduleList') : ''}
@@ -1375,11 +1917,115 @@
                     ${scheduleRows}
                     <div class="sch-foot">
                         <span>${escapeHtml(state.config.churchAddress)}</span>
-                        ${boton('Hacer una pregunta', 'btn-soft btn-sm', 'openQuestionModal', 'Horarios de Servicios')}
+                        ${oculta('preguntas') ? '' : boton('Hacer una pregunta', 'btn-soft btn-sm', 'openQuestionModal', 'Horarios de Servicios')}
                     </div>
-                </div>
+                </div>`}
+
+                ${renderAportes()}
+
+                ${oculta('enlaces') ? '' : renderEnlaces()}
 
                 ${leader && pasados.length ? `<div class="card"><h2 class="section-title" style="margin-bottom:14px;">Eventos pasados</h2>${pasados.map(tarjetaEvento).join('')}</div>` : ''}
+                ${registroEn('final')}
+            `;
+        }
+
+        /* --- Enlaces y registro de la iglesia: los cambia un líder desde la app --- */
+        const TIPOS_ENLACE = [
+            ['whatsapp', 'WhatsApp'], ['youtube', 'YouTube'], ['facebook', 'Facebook'],
+            ['instagram', 'Instagram'], ['web', 'Página web']
+        ];
+
+        // Solo acepta direcciones web seguras. En WhatsApp también vale un número
+        function enlaceSeguro(texto, tipo) {
+            let t = String(texto || '').trim();
+            if (!t) return '';
+            if (tipo === 'whatsapp' && /^[+\d\s().-]{7,}$/.test(t)) return 'https://wa.me/' + claveTelefono(t).slice(2);
+            if (!/^[a-z][a-z0-9+.-]*:/i.test(t)) t = 'https://' + t;
+            try {
+                const u = new URL(t);
+                return u.protocol === 'https:' && u.hostname.includes('.') ? u.href : '';
+            } catch {
+                return '';
+            }
+        }
+
+        // Registro de la iglesia: solo el moderador lo escribe y elige dónde sale
+        const LUGARES_REGISTRO = [
+            ['', 'No mostrarlo'], ['arriba', 'Arriba, en Inicio'], ['enlaces', 'Debajo de los enlaces'],
+            ['final', 'Al final de Inicio'], ['entrada', 'En la pantalla de entrada']
+        ];
+        function registroEn(lugar) {
+            const r = state.config.registro;
+            const editar = isModerator() && lugar !== 'entrada';
+            if (!r?.texto || r.lugar !== lugar) {
+                // El moderador siempre tiene el botón a mano, aunque no se muestre
+                const seVe = r?.texto && ['arriba', 'enlaces', 'final'].includes(r.lugar);
+                return editar && lugar === 'enlaces' && !seVe
+                    ? `<div class="registro en-enlaces"><p class="role-desc" style="margin-bottom:10px;">El registro de la iglesia no se ve en Inicio.</p>${boton('Poner registro de la iglesia', 'btn-outline btn-sm', 'openRegistroModal')}</div>`
+                    : '';
+            }
+            return `<div class="registro en-${lugar}"><strong>Registro de la iglesia</strong><p>${escapeHtml(r.texto)}</p>${editar ? `<div style="margin-top:10px;">${boton('Editar u ocultar', 'btn-outline btn-sm', 'openRegistroModal')}</div>` : ''}</div>`;
+        }
+
+        function renderEnlaces() {
+            const e = state.config.enlaces || ENLACES_INICIALES;
+            const redes = TIPOS_ENLACE.filter(([k]) => enlaceSeguro(e[k], k));
+            const leader = isLeader();
+            if (!redes.length && !leader && !registroEn('enlaces')) return '';
+            return `
+                <div class="card">
+                    <div class="sch-head" style="margin-bottom:12px;">
+                        <h2 class="section-title">Síguenos y contáctanos</h2>
+                        ${leader ? boton('Editar', 'btn-outline btn-sm', 'openLinksModal') : ''}
+                    </div>
+                    ${redes.length ? `<div class="enlaces">${redes.map(([k, n]) => `<a class="btn btn-outline" href="${escapeHtml(enlaceSeguro(e[k], k))}" target="_blank" rel="noopener">${n}</a>`).join('')}</div>` : '<p class="role-desc" style="margin:0;">Todavía no hay enlaces.</p>'}
+                    ${registroEn('enlaces')}
+                </div>`;
+        }
+
+        /* ============================================================
+           PETICIONES DE ORACIÓN
+           ============================================================ */
+        function tarjetaOracion(o) {
+            const mia = o.uid === uid;
+            const leader = isLeader();
+            const orando = o.orando || [];
+            const real = leader && o.from === 'Anónimo' ? state.usuarios.find(u => u.id === o.uid)?.nombre : '';
+            return `
+                <article class="card">
+                    <div class="btn-row" style="margin-bottom:8px;">
+                        <span class="pill ${o.visible === 'todos' ? '' : 'gris'}">${o.visible === 'todos' ? 'Para toda la iglesia' : 'Solo líderes'}</span>
+                        ${o.respondida ? '<span class="pill verde">Respondida</span>' : ''}
+                    </div>
+                    <p class="oracion-texto">${escapeHtml(o.texto)}</p>
+                    <p class="role-desc" style="margin:0;">${mia ? 'Tu petición' : escapeHtml(o.from) + (real ? ` (${escapeHtml(real)}, solo lo ven los líderes)` : '')} · ${fechaDe(o.creado)}</p>
+                    <div class="card-footer">
+                        <div class="btn-row">
+                            ${o.respondida ? '' : orando.includes(uid)
+                                ? boton('✓ Estoy orando', 'btn-success btn-sm', 'orar', o.id, false)
+                                : mia ? '' : boton('Voy a orar', 'btn-primary btn-sm', 'orar', o.id, true)}
+                            ${mia && !o.respondida ? boton('Dios respondió', 'btn-outline btn-sm', 'oracionRespondida', o.id) : ''}
+                            ${mia || leader ? boton('Eliminar', 'btn-danger btn-sm', 'pedirEliminar', 'oraciones', o.id, 'esta petición') : ''}
+                        </div>
+                        ${orando.length ? `<span class="role-desc">${orando.length} ${orando.length === 1 ? 'persona ora' : 'personas oran'}</span>` : ''}
+                    </div>
+                </article>`;
+        }
+
+        function renderOracion() {
+            const abiertas = state.oraciones.filter(o => !o.respondida);
+            const respondidas = state.oraciones.filter(o => o.respondida);
+            return `
+                <div class="section-header">
+                    <div>
+                        <h2 class="section-title">Peticiones de oración</h2>
+                        <p class="section-sub">Pide oración y ora por los demás.</p>
+                    </div>
+                    ${boton('Pedir oración', 'btn-primary', 'openPrayerModal')}
+                </div>
+                ${abiertas.map(tarjetaOracion).join('') || '<div class="card"><p class="card-body">No hay peticiones por ahora.</p></div>'}
+                ${plegado('Peticiones respondidas', respondidas, tarjetaOracion)}
             `;
         }
 
@@ -1463,7 +2109,117 @@
 
         const plegado = (titulo, lista, tarjeta) => lista.length ? `<details class="plegado" data-plegado="${titulo}" ${plegadosAbiertos.has(titulo) ? 'open' : ''}><summary>${titulo} (${lista.length})</summary>${lista.map(tarjeta).join('')}</details>` : '';
 
+        /* ============================================================
+           CLÁUSULAS para coordinadores y Junta Directiva
+           Cada persona marca las que leyó. Si un líder cambia el texto, hay que leerla de nuevo
+           ============================================================ */
+        const TITULO_CLAUSULAS = 'Recuerda a qué has sido llamado';
+        const clausulasIniciales = segunda => [
+            { titulo: 'Reconozco el llamado del Pastor', texto: 'Dios lo puso para guiar esta obra. Lo respeto, oro por él y cuido su nombre.', cita: 'Les pedimos que respeten a los que están con ustedes, a quienes los guían en el Señor y les enseñan.', lugar: '1 Tesalonicenses 5:12' },
+            { titulo: 'Sirvo con humildad y en orden', texto: segunda, cita: 'Cualquiera de ustedes que quiera ser gobernante, tendrá que ser siervo de todos.', lugar: 'Marcos 10:43' },
+            { titulo: 'Cuido la unidad', texto: 'No me levanto contra mis líderes ni hablo mal de ellos a escondidas. Si no estoy de acuerdo o veo algo que está mal, lo digo con respeto y con la verdad.', cita: 'Esfuércense por seguir siendo uno en el Espíritu mediante la paz que los une.', lugar: 'Efesios 4:3' }
+        ];
+        const CLAUSULAS = {
+            coordinador: clausulasIniciales('Mi cargo es para servir. Respeto a la Junta Directiva y al Pastor, y trabajo de acuerdo con ellos.'),
+            junta: clausulasIniciales('Mi cargo es para servir. Apoyo al Pastor y trato con respeto a los coordinadores.')
+        };
+        const MAX_CLAUSULAS = 12;
+        const clausulasDe = grupo => ({ titulo: TITULO_CLAUSULAS, lista: CLAUSULAS[grupo], oculto: false, ...state.config.clausulas?.[grupo] });
+
+        // Identifica la cláusula por su contenido: si cambia, la marca anterior deja de valer
+        function huella(grupo, c) {
+            let h = 5381;
+            for (const letra of [c.titulo, c.texto, c.cita, c.lugar].join('|')) h = (h * 33 + letra.codePointAt(0)) >>> 0;
+            return `${grupo}_${h.toString(36)}`;
+        }
+        const leLeen = (grupo, u) => grupo === 'junta' ? u.rol === 'junta' || (u.rol === 'coordinador' && u.privada === true) : u.rol === 'coordinador';
+
+        /* --- Aceptar el rol: antes de entrar por primera vez se leen las cláusulas --- */
+        const desdeRol = (grupo, u) => Number(grupo === 'junta' ? u.juntaDesde : u.rolDesde) || 0;
+        // Devuelve cuándo aceptó, o 0. La marca lleva la fecha en que le dieron el rol: si se lo dan otra vez, acepta otra vez
+        function aceptoRol(grupo, u) {
+            const inicio = `acepto_${grupo}_${desdeRol(grupo, u)}_`;
+            return Number((u.leidas || []).find(x => x.startsWith(inicio))?.slice(inicio.length)) || 0;
+        }
+        const rolPendiente = grupo => !isLeader() && leLeen(grupo, perfil) && !aceptoRol(grupo, perfil);
+        const nombreGrupo = grupo => grupo === 'junta' ? 'parte de la Junta Directiva' : 'Coordinador';
+        const diaDe = t => new Date(t).toLocaleDateString('es', { day: 'numeric', month: 'long', year: 'numeric' });
+
+        const tarjetaClausula = (grupo, c, i, marcable) => {
+            const h = huella(grupo, c);
+            const ya = (perfil.leidas || []).includes(h);
+            return `
+                <div class="clausula ${ya && marcable ? 'leida' : ''}">
+                    <h3>${i + 1}. ${escapeHtml(c.titulo)}</h3>
+                    <p>${escapeHtml(c.texto)}</p>
+                    ${c.cita ? `<blockquote>“${escapeHtml(c.cita)}”</blockquote>` : ''}
+                    ${c.lugar ? `<small>${escapeHtml(c.lugar)}</small>` : ''}
+                    ${marcable ? `<label class="marca"><input type="checkbox" ${ya ? 'checked disabled' : ''} data-cambio="leerClausula" data-args='["${h}"]'><span>${ya ? 'Leída' : 'La he leído'}</span></label>` : ''}
+                </div>`;
+        };
+
+        function pantallaRol(grupo) {
+            const { titulo, lista, oculto } = clausulasDe(grupo);
+            const visibles = oculto ? [] : lista;
+            const faltan = visibles.filter(c => !(perfil.leidas || []).includes(huella(grupo, c))).length;
+            return `
+                <div class="card nuevo-rol">
+                    <span class="pill pill-gold">Nuevo rol</span>
+                    <h2 class="section-title">Ahora eres ${nombreGrupo(grupo)}</h2>
+                    <p class="card-body">${visibles.length ? `<strong>${escapeHtml(titulo)}.</strong> Lee cada cláusula, márcala y acepta para entrar.` : 'Acepta para entrar en tu sección.'}</p>
+                    ${visibles.map((c, i) => tarjetaClausula(grupo, c, i, true)).join('')}
+                    <button type="button" class="btn btn-primary aceptar" data-accion="aceptarRol" data-args='["${grupo}"]' ${faltan ? 'disabled' : ''}>${faltan ? `Te falta${faltan > 1 ? 'n' : ''} ${faltan} por marcar` : 'Aceptar y entrar'}</button>
+                    <p class="role-desc" style="margin:10px 0 0;">Si no puedes aceptar este servicio, habla con el ${escapeHtml(getPastorTitle())}.</p>
+                </div>`;
+        }
+
+        // Avisa del rol nuevo una vez cada vez que abre la app, hasta que lo acepte
+        const rolesAvisados = new Set();
+        function avisarRolNuevo() {
+            const grupo = ['coordinador', 'junta'].find(g => rolPendiente(g) && !rolesAvisados.has(g + desdeRol(g, perfil)));
+            const tab = grupo === 'junta' ? 'privada' : 'proyectos';
+            if (!grupo || !canAccessTab(tab) || $('modalBackdrop').classList.contains('open')) return;
+            rolesAvisados.add(grupo + desdeRol(grupo, perfil));
+            if (activeTab === tab) return;
+            openModal('Tienes un nuevo rol', `<p class="card-body">${escapeHtml(perfil.nombre)}, has sido asignado como <strong>${nombreGrupo(grupo)}</strong>. Antes de empezar, lee a qué has sido llamado.</p>`,
+                boton('Aceptar', 'btn-primary btn-sm', 'irAlRol', tab));
+            $('modalFooter').querySelector('.btn-outline').textContent = 'Después';
+        }
+
+        function renderClausulas(grupo) {
+            const { titulo, lista, oculto } = clausulasDe(grupo);
+            const leader = isLeader();
+            if (oculto || !lista.length) return leader ? `<div class="btn-row reflexion-botones">${lista.length ? boton('Mostrar las cláusulas', 'btn-outline btn-sm', 'verClausulas', grupo, true) : boton('+ Poner cláusulas', 'btn-outline btn-sm', 'openClausulasModal', grupo)}</div>` : '';
+            const huellas = lista.map(c => huella(grupo, c));
+            const leidas = perfil.leidas || [];
+            const faltan = huellas.filter(h => !leidas.includes(h)).length;
+            const clave = 'clausulas-' + grupo;
+            const abierta = leader ? plegadosAbiertos.has(clave) : faltan > 0 || plegadosAbiertos.has(clave);
+            const gente = leader ? state.usuarios.filter(u => leLeen(grupo, u)).map(u => [u.nombre, huellas.filter(h => (u.leidas || []).includes(h)).length, aceptoRol(grupo, u)]) : [];
+            return `
+                <details class="card clausulas" data-plegado="${clave}" ${abierta ? 'open' : ''}>
+                    <summary><span>${escapeHtml(titulo)}</span>${leader ? '' : faltan ? `<span class="pill">Faltan ${faltan}</span>` : '<span class="pill verde">✓ Leídas</span>'}</summary>
+                    ${!leader && faltan ? '<p class="role-desc" style="margin:0 0 4px;">Lee cada una y toca la casilla para marcarla.</p>' : ''}
+                    ${lista.map((c, i) => tarjetaClausula(grupo, c, i, !leader)).join('')}
+                    ${!leader && aceptoRol(grupo, perfil) ? `<p class="role-desc" style="margin:12px 0 0;">Aceptaste tu rol el ${diaDe(aceptoRol(grupo, perfil))}.</p>` : ''}
+                    ${leader ? `
+                        ${gente.length ? `<h3 class="sub">Quién las ha leído</h3><ul class="lectores">${gente.map(([n, x, fecha]) => `<li><span>${escapeHtml(n)}<small>${fecha ? 'Aceptó el ' + diaDe(fecha) : 'Todavía no ha aceptado'}</small></span>${x === lista.length ? '<span class="pill verde">✓ Todas</span>' : `<span class="pill gris">${x} de ${lista.length}</span>`}</li>`).join('')}</ul>` : ''}
+                        <div class="btn-row" style="margin-top:14px;">${boton('Editar o agregar', 'btn-primary btn-sm', 'openClausulasModal', grupo)}${boton('Ocultar', 'btn-outline btn-sm', 'verClausulas', grupo, false)}</div>` : ''}
+                </details>`;
+        }
+
+        const formClausula = (c = {}) => `
+            <fieldset class="field opciones una-clausula">
+                <legend>Cláusula</legend>
+                <label>Título<input class="input" data-k="titulo" maxlength="80" value="${escapeHtml(c.titulo || '')}"></label>
+                <label>Texto<textarea class="textarea" data-k="texto" maxlength="600" rows="4">${escapeHtml(c.texto || '')}</textarea></label>
+                <label>Cita bíblica (opcional)<textarea class="textarea" data-k="cita" maxlength="400" rows="3">${escapeHtml(c.cita || '')}</textarea></label>
+                <label>¿Dónde está la cita?<input class="input" data-k="lugar" maxlength="60" value="${escapeHtml(c.lugar || '')}" placeholder="Ej. Efesios 4:3"></label>
+                <button type="button" class="btn btn-link" data-accion="quitarClausula">Quitar esta cláusula</button>
+            </fieldset>`;
+
         function renderProyectos() {
+            if (rolPendiente('coordinador')) return pantallaRol('coordinador');
             const leader = isLeader();
             const abiertos = state.proyectos.filter(p => p.estado !== 'terminado');
             const cerrados = state.proyectos.filter(p => p.estado === 'terminado');
@@ -1475,6 +2231,7 @@
                     </div>
                     ${leader ? boton('+ Nuevo Proyecto', 'btn-primary btn-sm', 'openProjectModal', '') : ''}
                 </div>
+                ${renderClausulas('coordinador')}
                 ${abiertos.map(tarjetaProyecto).join('') || `<div class="card"><p class="card-body">${leader ? 'No hay proyectos abiertos.' : 'Todavía no tienes proyectos asignados.'}</p></div>`}
                 ${plegado('Proyectos terminados', cerrados, tarjetaProyecto)}
             `;
@@ -1513,16 +2270,18 @@
         }
 
         function renderPrivada() {
+            if (rolPendiente('junta')) return pantallaRol('junta');
             const abiertos = state.privados.filter(a => a.estado !== 'terminado');
             const cerrados = state.privados.filter(a => a.estado === 'terminado');
             return `
                 <div class="section-header">
                     <div>
                         <h2 class="section-title">Junta Directiva</h2>
-                        <p class="section-sub">Solo la ven la Junta, ${escapeHtml(getPastorTitle())} y Moderador.</p>
+                        <p class="section-sub">Solo la ven la Junta, el ${escapeHtml(getPastorTitle())} y su equipo.</p>
                     </div>
                     <div class="btn-row">${botonChat(CANAL_JUNTA, 'Mensajes: Junta Directiva')}${boton('+ Nuevo Asunto', 'btn-primary btn-sm', 'openBoardModal', '')}</div>
                 </div>
+                ${renderClausulas('junta')}
                 ${abiertos.map(tarjetaJunta).join('') || '<div class="card"><p class="card-body">No hay asuntos pendientes.</p></div>'}
                 ${plegado('Asuntos terminados', cerrados, tarjetaJunta)}
             `;
@@ -1543,7 +2302,7 @@
                     </div>
                     <h3 class="card-title break">${escapeHtml(q.question)}</h3>
                     ${leader ? `<p class="role-desc" style="margin:0;">Enviado por: ${escapeHtml(q.from)}</p>` : ''}
-                    ${q.reply ? `<div class="reply-box"><strong>Respuesta (${escapeHtml(getPastorTitle())} / Moderador):</strong> ${escapeHtml(q.reply)}</div>` : ''}
+                    ${q.reply ? `<div class="reply-box"><strong>Respuesta:</strong> ${escapeHtml(q.reply)}</div>` : ''}
                     ${leader ? `<div class="card-footer">
                         ${boton(q.reply ? 'Editar Respuesta' : 'Responder', 'btn-primary btn-sm', 'openReplyModal', q.id)}
                         <div class="btn-row">
@@ -1552,15 +2311,15 @@
                         </div>
                     </div>` : ''}
                 </div>
-            `).join('') || `<div class="card"><p class="card-body">${leader ? 'No hay preguntas registradas todavía.' : 'Todavía no has enviado preguntas.'}</p></div>`;
+            `).join('') || `<div class="card"><p class="card-body">${leader ? 'No hay preguntas registradas todavía.' : 'Todavía no has enviado nada.'}</p></div>`;
 
             return `
                 <div class="section-header">
                     <div>
-                        <h2 class="section-title">${leader ? 'Bandeja de Preguntas' : 'Mis Preguntas'}</h2>
-                        <p class="section-sub">${leader ? 'Consultas enviadas por miembros desde eventos y horarios.' : 'Aquí aparecen tus preguntas y las respuestas.'}</p>
+                        <h2 class="section-title">${leader ? 'Preguntas y mensajes' : 'Mis preguntas y mensajes'}</h2>
+                        <p class="section-sub">${leader ? 'Lo que envían los miembros: preguntas, mensajes y problemas con la app.' : 'Aquí aparece lo que envías y las respuestas.'}</p>
                     </div>
-                    ${leader ? '' : boton('+ Nueva Pregunta', 'btn-primary btn-sm', 'openQuestionModal', 'Consulta General')}
+                    ${leader ? '' : boton('+ Escribir', 'btn-primary btn-sm', 'openContactModal', MOTIVOS[0])}
                 </div>
                 ${cards}
             `;
@@ -1569,17 +2328,44 @@
         /* ============================================================
            SECCIÓN 5: PERMISOS Y ACCESOS
            ============================================================ */
+        let textoBusqueda = '';
+        const sinTildes = t => String(t).toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g, '');
+
+        function filtrarPersonas() {
+            const t = sinTildes(textoBusqueda.trim());
+            document.querySelectorAll('.persona').forEach(c => { c.hidden = !c.dataset.buscar.includes(t); });
+            document.querySelectorAll('#listaPersonas .role-group').forEach(h => {
+                const lista = h.nextElementSibling;
+                const vacio = t && !lista.querySelector('.persona:not([hidden])');
+                h.hidden = lista.hidden = Boolean(vacio);
+            });
+        }
+
+        document.addEventListener('input', e => {
+            // El país solo se pregunta cuando entra con un número
+            if (e.target.id === 'authEmail' && $('authPais')) $('authPais').hidden = !/^[\d(]/.test(e.target.value.trim()) || e.target.value.includes('@');
+            // La forma se deduce del enlace; el líder puede corregirla
+            if (e.target.id === 'refVideo') {
+                const ver = incrustar(e.target.value);
+                $('refFormaCaja').hidden = !ver;
+                if (ver) $('refForma').value = ver.forma;
+            }
+            if (e.target.id !== 'buscaPersona') return;
+            textoBusqueda = e.target.value;
+            filtrarPersonas();
+        });
+
         function renderPermisos() {
             const tarjeta = u => {
                 const soyYo = u.id === uid;
-                const editable = !soyYo && (perfil.rol === 'pastor' || u.rol !== 'pastor');
+                const editable = !soyYo && (isModerator() || u.rol !== 'moderador');
                 const asignados = state.proyectos.filter(p => p.coordinadores.includes(u.id));
                 const opciones = Object.keys(ROLES)
-                    .filter(r => r !== 'pastor' || perfil.rol === 'pastor' || u.rol === 'pastor')
+                    .filter(r => r !== 'moderador' || isModerator() || u.rol === 'moderador')
                     .map(r => `<option value="${r}" ${u.rol === r ? 'selected' : ''}>${escapeHtml(nombreRol(r))}</option>`).join('');
 
                 return `
-                    <div class="card">
+                    <div class="card persona" data-buscar="${escapeHtml(sinTildes([u.nombre, u.telefono, u.telefono.replace(/\D/g, ''), u.email].join(' ')))}">
                         <h3 class="card-title break" style="margin-top:0;">${escapeHtml(u.nombre)}${soyYo ? ' (tú)' : ''}</h3>
                         <p class="role-desc break" style="margin:0 0 12px;">${escapeHtml([u.telefono, u.email].filter(Boolean).join(' · '))}</p>
                         <div class="field">
@@ -1597,7 +2383,7 @@
                                     <span>También es de la Junta Directiva </span>
                                 </label>
                             </div>` : ''}
-                        ${editable ? boton('Eliminar de la lista', 'btn-link', 'pedirEliminar', 'usuarios', u.id, u.nombre) : ''}
+                        ${editable ? `${boton('Eliminar de la lista', 'btn-link', 'pedirEliminar', 'usuarios', u.id, u.nombre)}` : ''}
                     </div>
                 `;
             };
@@ -1609,6 +2395,34 @@
                 ['Miembros', u => u.rol === 'miembro'],
                 ['Sin acceso', u => u.rol === 'bloqueado']
             ].map(([titulo, filtro]) => [titulo, state.usuarios.filter(filtro)]);
+
+            const tarjetaSolicitud = sol => {
+                const vieja = cuentaDe(sol.anterior);
+                const ocupada = cuentaDe(sol.nuevo);
+                const mismo = claveTelefono(sol.anterior) === claveTelefono(sol.nuevo);
+                let problema = '';
+                if (!vieja) problema = 'Ninguna cuenta tiene ese número anterior. Pregúntale con qué número se registró.';
+                else if (vieja.id === uid || (vieja.rol === 'moderador' && !isModerator())) problema = 'Es la cuenta de un moderador. Solo otro moderador puede aprobarla.';
+                else if (ocupada && ocupada.id !== vieja.id) problema = `El número nuevo ya lo usa ${ocupada.nombre}.`;
+                return `
+                    <div class="card" style="border-color:#f59e0b;">
+                        <h3 class="card-title break" style="margin-top:0;">${escapeHtml(sol.nombre)}</h3>
+                        <p class="card-body">${mismo ? 'Cambió de aparato y sigue con el mismo número.' : 'Cambió de número.'}</p>
+                        ${listaDatos([
+                            ['Número anterior', sol.anterior],
+                            ['Número nuevo', mismo ? '' : sol.nuevo],
+                            ['Cuenta encontrada', vieja ? `${vieja.nombre}, ${nombreRol(vieja.rol)}` : '']
+                        ])}
+                        ${problema ? `<p class="falta">${escapeHtml(problema)}</p>` : '<p class="falta">Llama a la persona antes de aprobar, para confirmar que es ella.</p>'}
+                        <div class="card-footer" style="justify-content:flex-start;">
+                            ${problema ? '' : boton('Aprobar', 'btn-dark btn-sm', 'pedirAprobar', sol.id)}
+                            ${boton('Rechazar', 'btn-danger btn-sm', 'rechazarSolicitud', sol.id)}
+                        </div>
+                    </div>`;
+            };
+            const solicitudes = state.solicitudes.length
+                ? `<h3 class="role-group">Solicitudes de cambio <span>(${state.solicitudes.length})</span></h3><div class="grid-2">${state.solicitudes.map(tarjetaSolicitud).join('')}</div>`
+                : '';
 
             const listas = grupos.map(([titulo, gente]) => gente.length || titulo !== 'Sin acceso' ? `
                 <h3 class="role-group">${titulo} <span>(${gente.length})</span></h3>
@@ -1626,9 +2440,26 @@
                     <span class="pill pill-gold">Organización</span>
                     <h3 class="card-title">${escapeHtml(state.config.orgName)}</h3>
                     <p class="card-body" style="margin-bottom:12px;">Título del rol principal: <strong>${escapeHtml(getPastorTitle())}</strong>${isModerator() ? '' : ' (lo puede editar el Moderador)'}\n${escapeHtml(state.config.churchAddress)}</p>
-                    ${boton('Editar datos', 'btn-dark btn-sm', 'openOrgModal')}
+                    <div class="btn-row">
+                        ${boton('Editar datos', 'btn-dark btn-sm', 'openOrgModal')}
+                        ${isModerator() ? boton('Cambiar diseño', 'btn-primary btn-sm', 'openDesignModal') + boton('Registro de la iglesia', 'btn-outline btn-sm', 'openRegistroModal') : ''}
+                        ${boton('Registro de ofrendas', 'btn-outline btn-sm', 'openAjusteAportes')}
+                    </div>
                 </div>
-                ${listas}
+                ${solicitudes}
+                <div class="field" style="margin:18px 0 0;">
+                    <label for="buscaPersona">Buscar persona</label>
+                    <input id="buscaPersona" type="search" class="input" value="${escapeHtml(textoBusqueda)}" placeholder="Nombre, teléfono o correo" autocomplete="off">
+                </div>
+                <div id="listaPersonas">${listas}</div>
+                <div class="card" style="margin-top:20px;">
+                    <h3 class="card-title" style="margin-top:0;">Mantenimiento</h3>
+                    <p class="card-body" style="margin-bottom:12px;">${ES_APK
+                        ? `Para descargar o recuperar una copia, entra desde el ordenador en ${escapeHtml(typeof sitioWeb === 'undefined' ? 'la página web' : sitioWeb.replace('https://', ''))} con tu contraseña.`
+                        : 'Descarga todos los datos una vez al mes. El archivo tiene nombres y teléfonos: guárdalo en un lugar seguro.'}</p>
+                    ${HAY_AVISOS ? `<div style="margin-bottom:10px;">${boton('Avisar a todos que hay versión nueva', 'btn-outline btn-sm', 'pedirAvisarVersion')}</div>` : ''}
+                    ${ES_APK ? '' : `<div class="btn-row">${boton('Descargar copia', 'btn-dark btn-sm', 'descargarCopia')}${boton('Recuperar borrados', 'btn-outline btn-sm', 'openRestoreModal')}</div>`}
+                </div>
             `;
         }
 
@@ -1644,17 +2475,598 @@
                 : addDoc(collection(db, coleccion), { ...datos, ...extraNuevo });
         }
 
-        const NOMBRES = { eventos: 'evento', horarios: 'horario', proyectos: 'proyecto', privados: 'asunto', preguntas: 'pregunta', usuarios: 'persona' };
+        // Busca la cuenta que usa un número, escrito de cualquier forma
+        const cuentaDe = telefono => telefono && state.usuarios.find(u => claveTelefono(u.telefono) === claveTelefono(telefono));
+
+        const NOMBRES = { eventos: 'evento', horarios: 'horario', proyectos: 'proyecto', privados: 'asunto', preguntas: 'pregunta', usuarios: 'persona', oraciones: 'petición' };
 
         let logoNuevo = null; // logo elegido, antes de guardar
+        let portadaNueva = null;
+
+        /* ============================================================
+           REGISTRO DE DIEZMOS, OFRENDAS Y DONACIONES
+           Cada persona anota lo suyo. El moderador lo activa o lo apaga.
+           Las cantidades se guardan en peniques para sumar sin errores
+           ============================================================ */
+        const TIPOS_APORTE = [['diezmo', 'Diezmo'], ['ofrenda', 'Ofrenda'], ['donacion', 'Donación'], ['otro', 'Otros']];
+        const MODOS_INFORME = [['semana', 'Semana'], ['mes', 'Mes'], ['ano', 'Año'], ['total', 'Total'], ['fechas', 'Fechas']];
+        const aportesActivos = () => state.config.aportes === true && perfil?.sinAportes !== true;
+        const libras = peniques => new Intl.NumberFormat('en-GB', { style: 'currency', currency: 'GBP' }).format(peniques / 100);
+        const sumar = lista => lista.reduce((t, a) => t + a.cantidad, 0);
+
+        // "12,50", "12.5" o "1,200.00" en peniques. Devuelve 0 si no se entiende
+        function aPeniques(texto) {
+            let t = String(texto).replace(/[£\s]/g, '');
+            if (/^\d{1,3}([.,]\d{3})+([.,]\d{1,2})?$/.test(t)) t = t.replace(/[.,](?=\d{3})/g, '');
+            t = t.replace(',', '.');
+            return /^\d{1,7}(\.\d{1,2})?$/.test(t) ? Math.round(Number(t) * 100) : 0;
+        }
+
+        const AVISO_APORTES = 'Tu registro lo ven tú, el pastor y su equipo. Es un apunte personal, no un recibo.';
+
+        // Recordatorio de por qué damos. Un líder lo puede cambiar o quitar
+        const MENSAJE_DAR = {
+            titulo: 'Damos por amor y gratitud',
+            texto: 'Dar no es una exigencia. Das porque Dios te ha bendecido y te ha provisto. Tu diezmo, tu ofrenda o tu donación es una manera de decirle gracias.\n\nCuida tu corazón: que no sea por obligación, ni pensando "¿por qué tengo que dar?", sino con alegría y con amor, para agradar a Dios. Él te ama igual, des mucho o poco.',
+            cita: 'Cada uno debe dar según lo que haya decidido dar, y no de mala gana o por obligación, porque Dios ama a los que dan con espíritu alegre.',
+            lugar: '2 Corintios 9:7',
+            oculto: false
+        };
+        const mensajeDar = () => ({ ...MENSAJE_DAR, ...state.config.mensajeDar });
+
+        function renderMensajeDar() {
+            const m = mensajeDar();
+            return m.oculto ? '' : `
+                <div class="dar">
+                    ${m.titulo ? `<h3>${escapeHtml(m.titulo)}</h3>` : ''}
+                    <p>${escapeHtml(m.texto)}</p>
+                    ${m.cita ? `<blockquote>“${escapeHtml(m.cita)}”</blockquote>` : ''}
+                    ${m.lugar ? `<small>${escapeHtml(m.lugar)}</small>` : ''}
+                </div>`;
+        }
+
+        function renderAportes() {
+            const leader = isLeader();
+            if (!aportesActivos()) return leader ? `<div class="btn-row reflexion-botones">${state.config.aportes === true
+                ? boton('Registro de ofrendas: quién puede usarlo', 'btn-outline btn-sm', 'openAjusteAportes')
+                : boton('Mostrar el registro de ofrendas', 'btn-outline btn-sm', 'verAportes', true)}</div>` : '';
+            return `
+            <div class="card">
+                <h2 class="section-title">¿Quieres llevar un registro de tus ofrendas, diezmos y donaciones?</h2>
+                ${renderMensajeDar()}
+                <p class="role-desc" style="margin:12px 0;">${AVISO_APORTES}</p>
+                <div class="btn-row">${boton('+ Agregar registro', 'btn-primary btn-sm', 'openAporteModal')}${boton('Ver mi informe', 'btn-outline btn-sm', 'openInforme', 'yo')}${leader ? boton('Informe de la iglesia', 'btn-soft btn-sm', 'openInforme', 'iglesia') : ''}</div>
+                ${leader ? `<div class="card-footer"><div class="btn-row">${boton('Ocultar a todos', 'btn-outline btn-sm', 'verAportes', false)}${boton('Quién puede usarlo', 'btn-outline btn-sm', 'openAjusteAportes')}${boton('Editar mensaje', 'btn-outline btn-sm', 'openMensajeDar')}</div></div>` : ''}
+            </div>`;
+        }
+
+        /* --- Informe --- */
+        let informe = null; // { de: 'yo' | 'iglesia', modo, dia, desde, hasta, personas: [], datos: [] }
+        const fechaDeTexto = t => { const [a, m, d] = t.split('-').map(Number); return new Date(a, m - 1, d); };
+
+        function limitesInforme({ modo, dia, desde, hasta }) {
+            const d = fechaDeTexto(dia);
+            const [a, m] = [d.getFullYear(), d.getMonth()];
+            if (modo === 'semana') {
+                const lunes = new Date(a, m, d.getDate() - (d.getDay() + 6) % 7);
+                return [diaTexto(lunes), diaTexto(new Date(lunes.getFullYear(), lunes.getMonth(), lunes.getDate() + 6))];
+            }
+            if (modo === 'mes') return [diaTexto(new Date(a, m, 1)), diaTexto(new Date(a, m + 1, 0))];
+            if (modo === 'ano') return [`${a}-01-01`, `${a}-12-31`];
+            if (modo === 'fechas') return desde <= hasta ? [desde, hasta] : [hasta, desde];
+            return ['0000-01-01', '9999-12-31'];
+        }
+
+        function tituloInforme() {
+            const [desde, hasta] = limitesInforme(informe);
+            const corta = f => fechaTexto(f, { day: 'numeric', month: 'short' });
+            if (informe.modo === 'semana') return `${corta(desde)} – ${corta(hasta)} ${hasta.slice(0, 4)}`;
+            if (informe.modo === 'mes') { const t = fechaDeTexto(desde).toLocaleDateString('es', { month: 'long', year: 'numeric' }).replace(' de ', ' '); return t[0].toUpperCase() + t.slice(1); }
+            return desde.slice(0, 4);
+        }
+
+        async function cargarInforme() {
+            const i = informe;
+            const vez = i.vez = (i.vez || 0) + 1;
+            i.cargando = true;
+            pintarInforme();
+            const [desde, hasta] = limitesInforme(i);
+            const aportes = collection(db, 'aportes');
+            try {
+                // El propio se lee entero; el de la iglesia, solo las fechas que se ven
+                const snap = await getDocs(i.de === 'yo'
+                    ? query(aportes, where('uid', '==', uid))
+                    : query(aportes, where('fecha', '>=', desde), where('fecha', '<=', hasta)));
+                if (informe !== i || i.vez !== vez) return;
+                i.datos = snap.docs.map(leer).filter(a => a.fecha >= desde && a.fecha <= hasta)
+                    .sort((a, b) => b.fecha.localeCompare(a.fecha) || ms(b) - ms(a));
+                i.fallo = '';
+            } catch (err) {
+                console.error(err);
+                if (informe !== i || i.vez !== vez) return;
+                i.datos = [];
+                i.fallo = textoError(err);
+            }
+            i.cargando = false;
+            pintarInforme();
+        }
+
+        const nombrePersona = id => id === uid ? perfil.nombre : state.usuarios.find(u => u.id === id)?.nombre || 'Cuenta eliminada';
+        const nombreAporte = a => a.tipo === 'otro' ? a.nombre || 'Otro' : TIPOS_APORTE.find(([k]) => k === a.tipo)[1] + (a.nombre ? `: ${a.nombre}` : '');
+
+        function pintarInforme() {
+            const caja = $('informeCaja');
+            if (!caja || !informe) return;
+            const i = informe;
+            const iglesia = i.de === 'iglesia';
+            const lista = iglesia && i.personas.length ? i.datos.filter(a => i.personas.includes(a.uid)) : i.datos;
+            const conFlechas = ['semana', 'mes', 'ano'].includes(i.modo);
+            const [, fin] = limitesInforme(i);
+            const porForma = forma => libras(sumar(lista.filter(a => a.forma === forma)));
+            const porPersona = [...lista.reduce((m, a) => m.set(a.uid, (m.get(a.uid) || 0) + a.cantidad), new Map())].sort((a, b) => b[1] - a[1]);
+            caja.innerHTML = `
+                <div class="modos" role="group" aria-label="Periodo">${MODOS_INFORME.map(([k, n]) => `<button type="button" aria-pressed="${k === i.modo}" data-accion="modoInforme" data-args='["${k}"]'>${n}</button>`).join('')}</div>
+                ${conFlechas ? `
+                    <div class="periodo">
+                        <button type="button" class="btn btn-outline btn-sm" data-accion="moverInforme" data-args="[-1]" aria-label="Periodo anterior">◀</button>
+                        <strong>${escapeHtml(tituloInforme())}</strong>
+                        <button type="button" class="btn btn-outline btn-sm" data-accion="moverInforme" data-args="[1]" aria-label="Periodo siguiente" ${fin >= hoy() ? 'disabled' : ''}>▶</button>
+                    </div>` : ''}
+                ${i.modo === 'fechas' ? `
+                    <div class="dos">
+                        <div class="field"><label for="infDesde">Desde</label><input id="infDesde" type="date" class="input" value="${i.desde}" data-cambio="fechasInforme"></div>
+                        <div class="field"><label for="infHasta">Hasta</label><input id="infHasta" type="date" class="input" value="${i.hasta}" data-cambio="fechasInforme"></div>
+                    </div>` : ''}
+                ${i.modo === 'total' ? '<p class="card-body" style="text-align:center; margin:0 0 10px;">Todo lo registrado hasta hoy</p>' : ''}
+                ${i.cargando ? '<p class="role-desc">Sumando…</p>' : i.fallo ? `<p class="auth-error">${escapeHtml(i.fallo)}</p>` : `
+                    <table class="sumas">
+                        <tbody>${TIPOS_APORTE.map(([k, n]) => `<tr><th scope="row">${n}</th><td>${libras(sumar(lista.filter(a => a.tipo === k)))}</td></tr>`).join('')}</tbody>
+                        <tfoot><tr><th scope="row">Total</th><td>${libras(sumar(lista))}</td></tr></tfoot>
+                    </table>
+                    <p class="role-desc" style="margin:0 0 12px;">Efectivo ${porForma('efectivo')} · Transferencia ${porForma('transferencia')}</p>
+                    ${iglesia ? `
+                        ${porPersona.length ? `<h3 class="sub">Por persona</h3><table class="sumas chica"><tbody>${porPersona.map(([id, t]) => `<tr><th scope="row">${escapeHtml(nombrePersona(id))}</th><td>${libras(t)}</td></tr>`).join('')}</tbody></table>` : ''}
+                        <details class="plegado" data-plegado="informePersonas" ${plegadosAbiertos.has('informePersonas') ? 'open' : ''}><summary>Elegir personas${i.personas.length ? ` (${i.personas.length})` : ' (todas)'}</summary>
+                            ${i.personas.length ? boton('Ver a todas', 'btn-outline btn-sm', 'todasInforme') : ''}
+                            ${state.usuarios.map(u => `<label class="tarea"><input type="checkbox" value="${escapeHtml(u.id)}" ${i.personas.includes(u.id) ? 'checked' : ''} data-cambio="personaInforme"><span>${escapeHtml(u.nombre)}</span></label>`).join('')}
+                        </details>` : ''}
+                    ${lista.length ? `
+                        <details class="plegado" data-plegado="informeDetalles" ${plegadosAbiertos.has('informeDetalles') ? 'open' : ''}><summary>Ver detalles (${lista.length})</summary>
+                            ${lista.slice(0, 300).map(a => `
+                                <div class="aporte">
+                                    <div><strong>${escapeHtml(nombreAporte(a))}</strong><small>${escapeHtml([iglesia ? nombrePersona(a.uid) : '', fechaTexto(a.fecha, { day: 'numeric', month: 'short', year: 'numeric' }), a.forma === 'efectivo' ? 'Efectivo' : 'Transferencia'].filter(Boolean).join(' · '))}</small></div>
+                                    <b>${libras(a.cantidad)}</b>
+                                    ${iglesia ? '' : `<div class="aporte-botones">${boton('Editar', 'btn-link', 'openAporteModal', a.id)}${boton('Borrar', 'btn-link', 'pedirBorrarAporte', a.id)}</div>`}
+                                </div>`).join('')}
+                            ${lista.length > 300 ? '<p class="role-desc">Se ven los 300 más recientes. Elige un periodo más corto para ver el resto.</p>' : ''}
+                        </details>` : '<p class="role-desc">No hay registros en este periodo.</p>'}`}`;
+        }
+
+        function textoPrivacidad() {
+            const correo = state.config.enlaces?.correo;
+            const aportes = state.config.aportes === true;
+            const contacto = correo ? `Escribe a <strong>${escapeHtml(correo)}</strong> o habla con un líder.` : 'Habla con un líder de la iglesia.';
+            return `<div class="privacidad">
+                <h3>Qué guardamos</h3>
+                <p>Tu nombre, tu teléfono, tu correo si lo escribes, tu rol y lo que envías: preguntas, peticiones de oración, mensajes y asistencia a eventos.${aportes ? ' También los diezmos, ofrendas y donaciones que tú anotes.' : ''}</p>
+                <h3>Para qué</h3>
+                <p>Para avisarte de actividades, responderte y coordinar proyectos.</p>
+                <h3>Quién los ve</h3>
+                <p>Tu teléfono y tu correo solo los ven el pastor y su equipo. Una petición "para toda la iglesia" la ven todos los miembros. ${aportes ? 'Tu registro de diezmos y ofrendas lo ven solo el pastor y su equipo. ' : ''}No escribas datos de salud de otra persona sin su permiso.</p>
+                <h3>Cuánto tiempo</h3>
+                <p>Mientras tengas cuenta. En <strong>Mi cuenta</strong> puedes corregir tus datos o borrarla cuando quieras.</p>
+                <h3>Menores</h3>
+                <p>Si tienes menos de 13 años, pide a tu madre, padre o tutor que se registre en tu lugar.</p>
+                <h3>Dudas</h3>
+                <p>${contacto}</p>
+            </div>`;
+        }
+
+        const guardarClausulas = (grupo, datos, mensaje) =>
+            guardar(updateDoc(doc(db, 'config', 'general'), { clausulas: { ...state.config.clausulas, [grupo]: datos } }), mensaje);
+
+        const COLECCIONES_COPIA = ['config', 'usuarios', 'eventos', 'horarios', 'proyectos', 'privados', 'preguntas', 'oraciones', 'reflexiones', 'aportes'];
+        const RECUPERABLES = ['eventos', 'horarios', 'proyectos', 'privados'];
+        const aTexto = v => v?.toMillis ? { __fecha: v.toMillis() } : Array.isArray(v) ? v.map(aTexto) : v && typeof v === 'object' ? Object.fromEntries(Object.entries(v).map(([k, x]) => [k, aTexto(x)])) : v;
+        const deTexto = v => v?.__fecha ? Timestamp.fromMillis(v.__fecha) : Array.isArray(v) ? v.map(deTexto) : v && typeof v === 'object' ? Object.fromEntries(Object.entries(v).map(([k, x]) => [k, deTexto(x)])) : v;
+        let copiaLeida = null;
 
         const acciones = {
+            /* --- Registro de diezmos y ofrendas --- */
+            openAporteModal(id) {
+                const a = typeof id === 'string' ? informe?.datos.find(x => x.id === id) : null;
+                const tipo = a?.tipo || 'diezmo';
+                openModal(a ? 'Editar registro' : 'Agregar registro', `
+                    <div class="field">
+                        <label for="apTipo">¿Qué es?</label>
+                        <select id="apTipo" class="select-input" data-cambio="verTipoAporte">
+                            ${TIPOS_APORTE.map(([k, n]) => `<option value="${k}" ${k === tipo ? 'selected' : ''}>${k === 'otro' ? 'Otro (matrimonios, jóvenes, siembra…)' : n}</option>`).join('')}
+                        </select>
+                    </div>
+                    ${campo('apNombre', '¿Para qué fue? (opcional)', a?.nombre, 'maxlength="60" placeholder="Ej. Ofrenda para el pastor"')}
+                    ${campo('apCantidad', 'Cantidad en libras (£)', a ? (a.cantidad / 100).toFixed(2) : '', 'inputmode="decimal" maxlength="12" autocomplete="off" placeholder="Ej. 20 o 12.50"')}
+                    ${campoFecha('apFecha', 'Fecha', a?.fecha || hoy())}
+                    <fieldset class="field opciones">
+                        <legend>¿Cómo lo diste?</legend>
+                        ${[['efectivo', 'Efectivo (cash)'], ['transferencia', 'Transferencia a la cuenta de la iglesia']].map(([k, n]) => `<label class="tarea"><input type="radio" name="apForma" value="${k}" ${a?.forma === k ? 'checked' : ''}><span>${n}</span></label>`).join('')}
+                    </fieldset>
+                    <p class="role-desc" style="margin:0;">${AVISO_APORTES}</p>`,
+                    boton('Guardar', 'btn-primary btn-sm', 'saveAporte', a?.id || ''));
+                acciones.verTipoAporte();
+            },
+            verTipoAporte() {
+                const otro = $('apTipo').value === 'otro';
+                document.querySelector('label[for="apNombre"]').textContent = otro ? '¿Para qué fue?' : '¿Para qué fue? (opcional)';
+            },
+            saveAporte(id) {
+                const cantidad = aPeniques(valor('apCantidad'));
+                const tipo = $('apTipo').value;
+                const nombre = valor('apNombre');
+                const fecha = $('apFecha').value;
+                const forma = document.querySelector('[name="apForma"]:checked')?.value;
+                if (tipo === 'otro' && !nombre) return showToast('Escribe para qué fue');
+                if (!cantidad) return showToast('Escribe una cantidad válida, por ejemplo 12.50');
+                if (!fecha || fecha > hoy()) return showToast('Elige una fecha que no sea futura');
+                if (!forma) return showToast('Elige si fue efectivo o transferencia');
+                const datos = { uid, tipo, nombre, cantidad, fecha, forma };
+                const volver = id ? informe : null;
+                guardar(id ? updateDoc(doc(db, 'aportes', id), datos) : addDoc(collection(db, 'aportes'), { ...datos, creado: serverTimestamp() }), 'Registro guardado', () => { if (volver && !$('modalBackdrop').classList.contains('open')) acciones.abrirInforme(volver); });
+            },
+            pedirBorrarAporte(id) {
+                const a = informe?.datos.find(x => x.id === id);
+                if (a) confirmar('Borrar registro', `Se borrará ${nombreAporte(a)} de ${libras(a.cantidad)}.`, 'Borrar', 'borrarAporte', id);
+            },
+            borrarAporte(id) {
+                const volver = informe;
+                guardar(deleteDoc(doc(db, 'aportes', id)), 'Registro borrado', () => acciones.abrirInforme(volver));
+            },
+            openInforme(de) {
+                acciones.abrirInforme({ de, modo: 'mes', dia: hoy(), desde: hoy().slice(0, 8) + '01', hasta: hoy(), personas: [], datos: [] });
+            },
+            abrirInforme(datos) {
+                openModal(datos.de === 'iglesia' ? 'Informe de la iglesia' : 'Mi informe', '<div id="informeCaja"></div>');
+                $('modalFooter').innerHTML = boton('Cerrar', 'btn-dark btn-sm', 'cerrarModal');
+                informe = datos;
+                cargarInforme();
+            },
+            modoInforme(modo) {
+                Object.assign(informe, { modo, dia: hoy() });
+                cargarInforme();
+            },
+            moverInforme(paso) {
+                const d = fechaDeTexto(informe.dia);
+                if (informe.modo === 'semana') d.setDate(d.getDate() + 7 * paso);
+                else if (informe.modo === 'mes') d.setFullYear(d.getFullYear(), d.getMonth() + paso, 1);
+                else d.setFullYear(d.getFullYear() + paso, 0, 1);
+                informe.dia = diaTexto(d);
+                cargarInforme();
+            },
+            fechasInforme() {
+                const [desde, hasta] = [$('infDesde').value, $('infHasta').value];
+                if (!desde || !hasta) return;
+                Object.assign(informe, { desde, hasta });
+                cargarInforme();
+            },
+            personaInforme(check) {
+                informe.personas = check.checked ? [...informe.personas, check.value] : informe.personas.filter(x => x !== check.value);
+                pintarInforme();
+            },
+            todasInforme() {
+                informe.personas = [];
+                pintarInforme();
+            },
+            openMensajeDar() {
+                const m = mensajeDar();
+                openModal('Mensaje sobre dar',
+                    `<label class="tarea" style="padding-top:0;"><input id="darVer" type="checkbox" ${m.oculto ? '' : 'checked'}><span><strong>Mostrar este mensaje</strong></span></label>` +
+                    campo('darTitulo', 'Título (opcional)', m.titulo, 'maxlength="80"') +
+                    area('darTexto', 'Mensaje', m.texto, 'maxlength="1200" rows="9"') +
+                    area('darCita', 'Cita bíblica (opcional)', m.cita, 'maxlength="400"') +
+                    campo('darLugar', '¿Dónde está la cita?', m.lugar, 'maxlength="60" placeholder="Ej. 2 Corintios 9:7"'),
+                    boton('Guardar', 'btn-primary btn-sm', 'saveMensajeDar'));
+            },
+            saveMensajeDar() {
+                const datos = { titulo: valor('darTitulo'), texto: valor('darTexto'), cita: valor('darCita'), lugar: valor('darLugar'), oculto: !$('darVer').checked };
+                if (!datos.texto && !datos.oculto) return showToast('Escribe el mensaje o desmarca "Mostrar este mensaje"');
+                guardar(updateDoc(doc(db, 'config', 'general'), { mensajeDar: datos }), 'Mensaje guardado');
+            },
+            verAportes(mostrar) {
+                guardar(updateDoc(doc(db, 'config', 'general'), { aportes: mostrar }), mostrar ? 'Registro de ofrendas visible' : 'Registro de ofrendas oculto para todos');
+            },
+            openAjusteAportes() {
+                if (!isLeader()) return;
+                openModal('Registro de ofrendas', `
+                    <label class="tarea"><input id="apActivo" type="checkbox" ${state.config.aportes === true ? 'checked' : ''}><span><strong>Mostrar el registro en la app</strong></span></label>
+                    <p class="role-desc" style="margin:0 0 12px;">Si lo apagas, no lo ve nadie, pero no se borra nada.</p>
+                    <fieldset class="field opciones">
+                        <legend>¿Quién puede usarlo?</legend>
+                        ${state.usuarios.filter(u => u.rol !== 'bloqueado').map(u => `<label class="tarea"><input type="checkbox" name="apQuien" value="${escapeHtml(u.id)}" ${u.sinAportes ? '' : 'checked'}><span>${escapeHtml(u.nombre)}</span></label>`).join('')}
+                    </fieldset>`,
+                    boton('Guardar', 'btn-primary btn-sm', 'saveAjusteAportes'));
+            },
+            saveAjusteAportes() {
+                const activo = $('apActivo').checked;
+                const cambian = [...document.querySelectorAll('[name="apQuien"]')].filter(x => Boolean(buscar('usuarios', x.value)?.sinAportes) === x.checked);
+                guardar(runTransaction(db, async tx => {
+                    tx.update(doc(db, 'config', 'general'), { aportes: activo });
+                    cambian.forEach(x => tx.update(doc(db, 'usuarios', x.value), { sinAportes: !x.checked }));
+                }), activo ? 'Registro de ofrendas activado' : 'Registro de ofrendas apagado');
+            },
+            /* --- Cláusulas --- */
+            irAlRol(tab) {
+                closeModal();
+                acciones.setTab(tab);
+            },
+            aceptarRol(grupo, btn) {
+                btn.disabled = true;
+                updateDoc(doc(db, 'usuarios', uid), { leidas: arrayUnion(`acepto_${grupo}_${desdeRol(grupo, perfil)}_${Date.now()}`) }).catch(avisarError);
+                plegadosAbiertos.delete('clausulas-' + grupo);
+                window.scrollTo(0, 0);
+                showToast('Gracias. Ya puedes empezar');
+            },
+            leerClausula(h) {
+                updateDoc(doc(db, 'usuarios', uid), { leidas: arrayUnion(h) }).catch(avisarError);
+            },
+            verClausulas(grupo, mostrar) {
+                guardarClausulas(grupo, { ...clausulasDe(grupo), oculto: !mostrar }, mostrar ? 'Cláusulas visibles' : 'Cláusulas ocultas para todos');
+            },
+            openClausulasModal(grupo) {
+                const { titulo, lista } = clausulasDe(grupo);
+                openModal(grupo === 'junta' ? 'Cláusulas de la Junta Directiva' : 'Cláusulas de coordinadores',
+                    campo('claTitulo', 'Título de la sección', titulo, 'maxlength="80"') +
+                    `<div id="claLista">${(lista.length ? lista : [{}]).map(formClausula).join('')}</div>
+                    ${boton('+ Agregar otra cláusula', 'btn-outline btn-sm', 'agregarClausula')}
+                    <p class="role-desc" style="margin:12px 0 0;">Si cambias una cláusula, cada persona tendrá que leerla y marcarla otra vez.</p>`,
+                    boton('Guardar', 'btn-primary btn-sm', 'saveClausulas', grupo));
+            },
+            agregarClausula() {
+                const caja = $('claLista');
+                if (caja.children.length >= MAX_CLAUSULAS) return showToast(`Puedes poner hasta ${MAX_CLAUSULAS} cláusulas`);
+                caja.insertAdjacentHTML('beforeend', formClausula());
+                caja.lastElementChild.querySelector('input').focus();
+            },
+            quitarClausula(btn) {
+                btn.closest('.una-clausula').remove();
+            },
+            saveClausulas(grupo) {
+                const lista = [...document.querySelectorAll('#claLista .una-clausula')].map(f =>
+                    Object.fromEntries([...f.querySelectorAll('[data-k]')].map(x => [x.dataset.k, x.value.trim()])));
+                if (lista.some(c => !c.titulo || !c.texto)) return showToast('Cada cláusula necesita un título y un texto');
+                guardarClausulas(grupo, { titulo: valor('claTitulo') || TITULO_CLAUSULAS, lista, oculto: false }, 'Cláusulas guardadas');
+            },
+            /* --- Mensaje fijo de arriba --- */
+            openMensajeModal() {
+                const m = mensajeFijo();
+                openModal('Mensaje para toda la iglesia',
+                    campo('menTitulo', 'Título (opcional)', m.titulo, 'maxlength="80"') +
+                    area('menTexto', 'Mensaje', m.texto, 'maxlength="1200" rows="9"') +
+                    '<p class="role-desc" style="margin:0;">Todos ven el mismo mensaje en la parte de arriba de Inicio.</p>',
+                    boton('Guardar', 'btn-primary btn-sm', 'saveMensaje'));
+            },
+            saveMensaje() {
+                const [titulo, texto] = [valor('menTitulo'), valor('menTexto')];
+                if (!texto) return showToast('Escribe el mensaje. Si no quieres que salga, usa Ocultar');
+                guardar(updateDoc(doc(db, 'config', 'general'), { mensaje: { titulo, texto, oculto: false } }), 'Mensaje guardado');
+            },
+            verMensaje(mostrar) {
+                const { titulo, texto } = mensajeFijo();
+                guardar(updateDoc(doc(db, 'config', 'general'), { mensaje: { titulo, texto, oculto: !mostrar } }), mostrar ? 'Mensaje visible para todos' : 'Mensaje oculto para todos');
+            },
+            /* --- Versículo del día --- */
+            pedirOcultarVersiculo(cita) {
+                confirmar('Ocultar versículo', `${cita} dejará de verse en todos los teléfonos y saldrá otro en su lugar.`, 'Ocultar', 'ocultarVersiculo', cita);
+            },
+            ocultarVersiculo(cita) {
+                guardar(updateDoc(doc(db, 'config', 'general'), { versiculosOcultos: arrayUnion(cita) }), 'Versículo cambiado para todos');
+            },
+            mostrarVersiculo(cita) {
+                guardar(updateDoc(doc(db, 'config', 'general'), { versiculosOcultos: arrayRemove(cita) }), 'Versículo recuperado');
+            },
+            /* --- Reflexión --- */
+            openReflexionModal() {
+                const r = reflexionActiva();
+                openModal(r ? 'Editar reflexión' : 'Dejar una reflexión',
+                    area('refTexto', 'Mensaje (opcional si pones video)', r?.texto, 'maxlength="3000"') +
+                    campo('refVideo', 'Enlace del video (opcional)', enlaceDe(r), 'inputmode="url" autocapitalize="none" maxlength="300" placeholder="Pega aquí el enlace"') +
+                    `<div id="refFormaCaja" class="field" ${incrustar(enlaceDe(r)) ? '' : 'hidden'}>
+                        <label for="refForma">Forma del video</label>
+                        <select id="refForma" class="select-input">
+                            ${FORMAS.map(([v, n]) => `<option value="${v}" ${v === formaVideo(r) ? 'selected' : ''}>${n}</option>`).join('')}
+                        </select>
+                    </div>
+                    <p class="role-desc" style="margin:-4px 0 12px;">Sirven videos públicos de YouTube, TikTok, Facebook, Instagram y Vimeo.</p>` +
+                    campo('refFirma', '¿De quién es? (opcional)', r?.firma, 'maxlength="60" placeholder="Nombre de quien la escribió"') +
+                    `<div class="field">
+                        <label for="refDura">¿Cuánto tiempo se ve?</label>
+                        <select id="refDura" class="select-input">
+                            ${r ? '<option value="igual">Como está ahora</option>' : ''}
+                            ${DURACIONES.map(([v, n]) => `<option value="${v}">${n}</option>`).join('')}
+                        </select>
+                    </div>`,
+                    (r ? boton('Quitar', 'btn-danger btn-sm', 'pedirQuitarReflexion') : '') + boton(r ? 'Guardar' : 'Publicar', 'btn-primary btn-sm', 'saveReflexion'));
+            },
+            async saveReflexion(btn) {
+                const r = reflexionActiva();
+                const texto = valor('refTexto');
+                const video = valor('refVideo');
+                if (!texto && !video) return showToast('Escribe un mensaje o pega un enlace');
+                let enlace = enlaceSeguro(video);
+                let forma = $('refForma').value;
+                if (video && ENLACE_CORTO.test(enlace)) {
+                    // Los enlaces cortos que da la app de TikTok o Facebook se convierten en el largo
+                    btn.disabled = true;
+                    showToast('Leyendo el enlace…');
+                    enlace = (await avisar('enlace', { url: enlace }))?.url || '';
+                    btn.disabled = false;
+                    if (!$('refTexto')) return;
+                    if (!incrustar(enlace)) return showToast('No pude leer ese enlace corto. Abre el video en el navegador y copia la dirección completa.');
+                    forma = incrustar(enlace).forma;
+                }
+                if (video && !incrustar(enlace)) return showToast('Ese enlace no es de un video de YouTube, TikTok, Facebook, Instagram o Vimeo');
+                const youtube = videoYoutube(enlace);
+                const dias = $('refDura').value;
+                const fin = new Date();
+                fin.setDate(fin.getDate() + Number(dias) - 1);
+                const hasta = dias === 'igual' ? r?.hasta || '' : dias ? diaTexto(fin) : '';
+                const datos = { texto, video: youtube, enlace: youtube ? '' : enlace, forma, firma: valor('refFirma'), hasta };
+                const ref = doc(db, 'reflexiones', 'actual');
+                // Al corregir no se vuelve a avisar a todos
+                if (r) guardar(updateDoc(ref, datos), 'Reflexión guardada');
+                else guardar(setDoc(ref, { ...datos, oculta: false, creado: serverTimestamp() }), 'Reflexión publicada', () => avisar('reflexion', { id: 'actual' }));
+            },
+            ocultarReflexion() {
+                guardar(updateDoc(doc(db, 'reflexiones', 'actual'), { oculta: true }), 'Reflexión oculta para todos');
+            },
+            mostrarReflexion() {
+                guardar(updateDoc(doc(db, 'reflexiones', 'actual'), { oculta: false }), 'Reflexión visible para todos');
+            },
+            pedirQuitarReflexion() {
+                confirmar('Quitar reflexión', 'Dejará de verse en todos los teléfonos.', 'Quitar', 'quitarReflexion');
+            },
+            quitarReflexion() {
+                guardar(deleteDoc(doc(db, 'reflexiones', 'actual')), 'Reflexión quitada');
+            },
+            verReflexion(btn) {
+                const ver = incrustar(enlaceDe(reflexionActiva()));
+                if (!ver) return;
+                const caja = document.createElement('div');
+                caja.className = btn.className + (ver.sitio === 'Instagram' ? ' instagram' : '');
+                btn.replaceWith(caja);
+                const medidas = ver.sitio === 'Facebook' ? `&width=${caja.clientWidth}&height=${caja.clientHeight}` : '';
+                caja.innerHTML = `<iframe src="${escapeHtml(ver.src + medidas)}" title="Video de la reflexión" allow="autoplay; clipboard-write; encrypted-media; fullscreen; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe>`;
+            },
+            /* --- Oración --- */
+            openPrayerModal() {
+                openModal('Pedir oración',
+                    area('oraTexto', '¿Por qué quieres que oremos?', '', 'maxlength="1500"') + `
+                    <fieldset class="field opciones">
+                        <legend>¿Quién puede verla?</legend>
+                        <label class="tarea"><input type="radio" name="oraVisible" value="lideres" checked><span><strong>Solo el pastor y su equipo</strong></span></label>
+                        <label class="tarea"><input type="radio" name="oraVisible" value="todos"><span><strong>Toda la iglesia</strong></span></label>
+                    </fieldset>
+                    <label class="tarea"><input id="oraAnonima" type="checkbox"><span>No mostrar mi nombre a la iglesia (los líderes sí lo ven)</span></label>`,
+                    boton('Enviar petición', 'btn-primary btn-sm', 'savePrayer'));
+            },
+            savePrayer() {
+                const texto = valor('oraTexto');
+                if (!texto) return showToast('Escribe tu petición');
+                guardar(addDoc(collection(db, 'oraciones'), {
+                    uid,
+                    from: $('oraAnonima').checked ? 'Anónimo' : perfil.nombre,
+                    texto,
+                    visible: document.querySelector('[name="oraVisible"]:checked').value,
+                    orando: [],
+                    respondida: false,
+                    creado: serverTimestamp()
+                }), 'Petición enviada', avisarNuevo('oracion'));
+            },
+            orar(id, si) {
+                guardar(updateDoc(doc(db, 'oraciones', id), { orando: si ? arrayUnion(uid) : arrayRemove(uid) }), si ? 'Gracias por orar' : 'Quitado de tu lista');
+            },
+            oracionRespondida(id) {
+                guardar(updateDoc(doc(db, 'oraciones', id), { respondida: true }), '¡Gloria a Dios!');
+            },
+
+            /* --- Asistencia --- */
+            asistir(id, si) {
+                guardar(updateDoc(doc(db, 'eventos', id), { asisten: si ? arrayUnion(uid) : arrayRemove(uid) }), si ? 'Te esperamos' : 'Quitamos tu asistencia');
+            },
+            verAsistentes(id) {
+                const ev = buscar('eventos', id);
+                if (!ev) return;
+                const nombres = (ev.asisten || []).map(x => state.usuarios.find(u => u.id === x)?.nombre).filter(Boolean).sort((a, b) => a.localeCompare(b, 'es'));
+                openModal('Van a asistir: ' + ev.title, `<ol class="lista-nombres">${nombres.map(n => `<li>${escapeHtml(n)}</li>`).join('')}</ol>`);
+                $('modalFooter').innerHTML = boton('Cerrar', 'btn-dark btn-sm', 'cerrarModal');
+            },
+
+            /* --- Enlaces --- */
+            openLinksModal() {
+                const e = state.config.enlaces || ENLACES_INICIALES;
+                openModal('Enlaces',
+                    TIPOS_ENLACE.map(([k, n]) => campo('en_' + k, k === 'whatsapp' ? n + ' (enlace o número)' : n, e[k], 'inputmode="url" autocapitalize="none"')).join('') +
+                    campo('enCorreo', 'Correo de contacto para privacidad', e.correo, 'inputmode="email" autocapitalize="none"') +
+                    '<p class="role-desc" style="margin:0;">Deja vacío lo que no uses y no se mostrará.</p>',
+                    boton('Guardar', 'btn-primary btn-sm', 'saveLinks'));
+            },
+            saveLinks() {
+                const enlaces = { correo: valor('enCorreo') };
+                for (const [k, n] of TIPOS_ENLACE) {
+                    enlaces[k] = enlaceSeguro(valor('en_' + k), k);
+                    if (valor('en_' + k) && !enlaces[k]) return showToast('Revisa el enlace de ' + n);
+                }
+                guardar(updateDoc(doc(db, 'config', 'general'), { enlaces }), 'Enlaces actualizados');
+            },
+
+            /* --- Mensajes --- */
+            borrarMensaje(canal, id, el) {
+                if (!el.dataset.seguro) {
+                    el.dataset.seguro = '1';
+                    el.textContent = '¿Seguro? Toca otra vez';
+                    return;
+                }
+                deleteDoc(doc(db, canal, id)).catch(avisarError);
+            },
+
+            /* --- Copia de seguridad --- */
+            pedirAvisarVersion() {
+                confirmar('Avisar de la versión nueva', 'Les llegará una notificación a todos los que tienen la app en Android. Solo se puede enviar una vez por versión.', 'Enviar aviso', 'avisarVersion');
+            },
+            async avisarVersion() {
+                closeModal();
+                const r = await avisar('version');
+                showToast(!r || r.error ? 'No se pudo enviar el aviso' : r.repetido ? 'Ya se avisó de esta versión' : 'Aviso enviado');
+            },
+            async descargarCopia() {
+                showToast('Preparando la copia…');
+                try {
+                    const copia = { app: APP, fecha: new Date().toISOString(), datos: {} };
+                    const rutas = [...COLECCIONES_COPIA, CANAL_JUNTA, ...state.proyectos.map(p => canalProyecto(p.id))];
+                    for (const ruta of rutas) {
+                        const snap = await getDocs(collection(db, ruta));
+                        copia.datos[ruta] = Object.fromEntries(snap.docs.map(d => [d.id, aTexto(d.data())]));
+                    }
+                    const a = document.createElement('a');
+                    a.href = URL.createObjectURL(new Blob([JSON.stringify(copia, null, 1)], { type: 'application/json' }));
+                    a.download = `copia-elarca-${hoy()}.json`;
+                    a.click();
+                    setTimeout(() => URL.revokeObjectURL(a.href), 5000);
+                    showToast('Copia descargada');
+                } catch (err) {
+                    avisarError(err);
+                }
+            },
+            openRestoreModal() {
+                copiaLeida = null;
+                openModal('Recuperar borrados', `
+                    <p class="card-body" style="margin-bottom:12px;">Elige un archivo de copia. Vuelven los eventos, horarios, proyectos y asuntos de la Junta que se hayan borrado. Lo que existe ahora no cambia.</p>
+                    <input id="copiaInput" type="file" accept=".json,application/json" data-cambio="leerCopia" style="max-width:100%;">
+                    <p id="copiaResumen" class="card-body" style="margin-top:12px; font-weight:700;"></p>`,
+                    boton('Recuperar', 'btn-primary btn-sm', 'recuperarCopia'));
+            },
+            async leerCopia(input) {
+                try {
+                    const { datos } = JSON.parse(await input.files[0].text());
+                    copiaLeida = RECUPERABLES.flatMap(c => Object.entries(datos[c] || {}).filter(([id]) => !buscar(c, id)).map(([id, d]) => [c, id, d]));
+                    $('copiaResumen').textContent = copiaLeida.length ? `Se recuperarán ${copiaLeida.length}: ${copiaLeida.slice(0, 5).map(([, , d]) => d.title || d.name || d.service).join(', ')}${copiaLeida.length > 5 ? '…' : ''}` : 'No hay nada borrado que recuperar.';
+                } catch (err) {
+                    console.error(err);
+                    copiaLeida = null;
+                    $('copiaResumen').textContent = 'Ese archivo no es una copia de la app.';
+                }
+            },
+            recuperarCopia() {
+                if (!copiaLeida?.length) return showToast('Primero elige un archivo con datos borrados');
+                guardar(Promise.all(copiaLeida.map(([c, id, d]) => setDoc(doc(db, c, id), deTexto(d)))), 'Datos recuperados');
+            },
+
             /* --- Acceso --- */
-            verAcceso(vista) {
+            verAcceso(vista, aviso = '') {
                 vistaAcceso = vista;
+                avisoAcceso = typeof aviso === 'string' ? aviso : ''; // al tocar un botón llega el propio botón
                 renderAcceso();
             },
             async salir() {
+                await olvidarAparato();
                 terminarSesion();
                 try {
                     await signOut(auth);
@@ -1677,48 +3089,152 @@
                     snap => pintarChat(canal, snap.docs.map(leer)),
                     err => { closeModal(); avisarError(err); });
             },
+            mostrarClave(check) {
+                $(check.dataset.campo).type = check.checked ? 'text' : 'password';
+            },
             openAccountModal() {
-                const clave = sinClave()
-                    ? boton('Proteger con contraseña', 'btn-outline btn-sm', 'openProtectModal')
-                    : '<span class="role-desc">Tu cuenta tiene contraseña.</span>';
                 openModal('Mi cuenta',
-                    camposPersona(perfil) +
-                    `<div class="btn-row" style="align-items:center; justify-content:space-between;">${clave}${boton('Salir', 'btn-danger btn-sm', 'pedirSalir')}</div>`,
+                    camposPersona(perfil) + `
+                    <p class="role-desc" style="margin:-4px 0 12px;">Correo: <strong class="break">${escapeHtml(perfil.email || 'no has puesto ninguno')}</strong></p>
+                    <div class="opciones-cuenta">
+                        ${boton('Notificaciones', 'btn-outline', 'openNotifyModal')}
+                        ${boton(perfil.email ? 'Cambiar correo' : 'Añadir correo', 'btn-outline', 'openCorreoModal')}
+                        ${boton('Cambiar contraseña', 'btn-outline', 'openClaveModal')}
+                        ${boton('Privacidad', 'btn-outline', 'openPrivacyModal')}
+                        ${boton('Salir', 'btn-outline', 'pedirSalir')}
+                        ${boton('Borrar mi cuenta', 'btn-danger', 'pedirBorrarCuenta')}
+                    </div>`,
                     boton('Guardar', 'btn-primary btn-sm', 'saveAccount'));
+            },
+            /* --- Notificaciones --- */
+            async activarAvisos() {
+                const r = await revisarAvisos(true);
+                showToast({ si: 'Avisos activados', no: 'El teléfono tiene bloqueados los avisos. Actívalos en los ajustes.', preguntar: 'Avisos sin activar' }[r] || 'Este navegador no permite avisos');
+            },
+            descartarAvisos() {
+                try { localStorage.setItem('sinAvisos', '1'); } catch { /* sin copia local */ }
+                permisoAvisos = 'no';
+                render();
+            },
+            openNotifyModal() {
+                const p = perfil.avisos || {};
+                const opciones = [
+                    ['eventos', 'Eventos y actividades nuevas'],
+                    ['reflexion', 'Reflexiones nuevas'],
+                    ['respuestas', isLeader() ? 'Preguntas nuevas de los miembros' : 'Respuestas a mis preguntas'],
+                    ...(isLeader() ? [['oracion', 'Peticiones de oración nuevas'], ['solicitudes', 'Solicitudes de cambio de teléfono']] : []),
+                    ...(isLeader() || isCoordinator() ? [['proyectos', 'Proyectos: asignaciones y mensajes']] : []),
+                    ...(canAccessTab('privada') ? [['junta', 'Junta Directiva: asuntos y mensajes']] : [])
+                ];
+                openModal('Notificaciones', `
+                    <p class="card-body" style="margin-bottom:6px;">Elige qué avisos quieres recibir en este teléfono, también con la app cerrada.</p>
+                    ${opciones.map(([k, n]) => `<label class="tarea"><input type="checkbox" name="aviso" value="${k}" ${p[k] === false ? '' : 'checked'}><span>${n}</span></label>`).join('')}
+                    ${permisoAvisos === 'no' ? '<p class="falta">Este teléfono tiene los avisos apagados. Si no llegan al guardar, actívalos en los ajustes del teléfono.</p>' : permisoAvisos === 'imposible' && HAY_AVISOS ? `<p class="falta">${ES_IPHONE && !INSTALADA ? 'En iPhone, primero agrega ELARCA a la pantalla de inicio y ábrela desde el icono.' : 'Este navegador no permite avisos.'}</p>` : ''}
+                    <p class="role-desc" style="margin:8px 0 0;">Los avisos de la Junta no muestran el contenido en la pantalla bloqueada.</p>`,
+                    boton('Guardar', 'btn-primary btn-sm', 'saveNotify'));
+            },
+            saveNotify() {
+                const avisos = Object.fromEntries([...document.querySelectorAll('[name="aviso"]')].map(x => [x.value, x.checked]));
+                const alguno = Object.values(avisos).includes(true);
+                if (alguno) revisarAvisos(true);
+                guardar(updateDoc(doc(db, 'usuarios', uid), { avisos }), 'Notificaciones guardadas');
+            },
+            /* --- Privacidad y borrar cuenta --- */
+            openPrivacyModal() {
+                openModal('Cómo usamos tus datos', textoPrivacidad());
+                $('modalFooter').innerHTML = boton('Cerrar', 'btn-dark btn-sm', 'cerrarModal');
+            },
+            pedirBorrarCuenta() {
+                if (perfil.rol === 'pastor' && state.usuarios.filter(u => u.rol === 'pastor').length < 2) {
+                    return showToast('Eres el único pastor. Nombra a otro antes de borrar tu cuenta.');
+                }
+                if (isModerator() && state.usuarios.filter(u => u.rol === 'moderador').length < 2) {
+                    return showToast('Eres el único moderador. Nombra a otro antes de borrar tu cuenta.');
+                }
+                confirmar('Borrar mi cuenta', 'Se borrarán tu nombre, teléfono, correo, preguntas, peticiones de oración y registro de ofrendas. No se puede deshacer. Tus mensajes en los proyectos o en la Junta se quedan, porque son parte de la conversación; puedes borrarlos antes uno por uno.', 'Borrar mi cuenta', 'borrarCuenta');
+            },
+            async borrarCuenta() {
+                closeModal();
+                try {
+                    const user = auth.currentUser;
+                    await olvidarAparato();
+                    const aportes = await getDocs(query(collection(db, 'aportes'), where('uid', '==', uid)));
+                    await runTransaction(db, async tx => {
+                        aportes.docs.forEach(a => tx.delete(doc(db, 'aportes', a.id)));
+                        state.preguntas.filter(q => q.uid === uid).forEach(q => tx.delete(doc(db, 'preguntas', q.id)));
+                        state.oraciones.filter(o => o.uid === uid).forEach(o => tx.delete(doc(db, 'oraciones', o.id)));
+                        state.eventos.filter(ev => (ev.asisten || []).includes(uid)).forEach(ev => tx.update(doc(db, 'eventos', ev.id), { asisten: arrayRemove(uid) }));
+                        state.proyectos.filter(p => p.coordinadores.includes(uid)).forEach(p => tx.update(doc(db, 'proyectos', p.id), { coordinadores: arrayRemove(uid), coordNombres: arrayRemove(perfil.nombre) }));
+                        (perfil.claves || []).forEach(c => tx.delete(doc(db, 'unicos', c)));
+                        tx.delete(doc(db, 'usuarios', uid));
+                    });
+                    anotarCuenta(false);
+                    await deleteUser(user).catch(console.warn);
+                    await acciones.salir();
+                } catch (err) {
+                    avisarError(err);
+                }
             },
             saveAccount() {
                 const datos = leerPersona();
                 const falta = revisarPersona(datos);
                 if (falta) return showToast(falta);
-                guardar(updateDoc(doc(db, 'usuarios', uid), datos), 'Datos guardados');
+                closeModal();
+                guardarPersona(datos).then(() => showToast('Datos guardados'), err => { console.error(err); showToast(errorPersona(err)); });
             },
-            openProtectModal() {
-                openModal('Proteger mi cuenta',
-                    '<p class="card-body" style="margin-bottom:12px;">Con correo y contraseña podrás entrar desde otro teléfono y conservar tu rol.</p>' +
-                    campo('protEmail', 'Correo electrónico', perfil.email, 'autocomplete="email" autocapitalize="none"') + `
-                    <div class="field">
-                        <label for="protPass">Contraseña (mínimo 8 caracteres)</label>
-                        <input id="protPass" type="password" class="input" autocomplete="new-password">
-                    </div>`,
-                    boton('Proteger', 'btn-primary btn-sm', 'protectAccount'));
+            openCorreoModal() {
+                openModal(perfil.email ? 'Cambiar correo' : 'Añadir correo',
+                    campo('nuevoCorreo', 'Correo nuevo', '', 'maxlength="120" inputmode="email" autocomplete="email" autocapitalize="none"') +
+                    campoClave('claveActual', 'current-password', 'Tu contraseña') +
+                    '<p id="cuentaError" class="auth-error" role="alert"></p><p class="role-desc" style="margin:0;">Escríbelo con cuidado: ahí llegará el enlace si olvidas la contraseña. En tus otros aparatos tendrás que entrar otra vez.</p>',
+                    boton('Guardar', 'btn-primary btn-sm', 'saveCorreo'));
             },
-            async protectAccount() {
-                const email = valor('protEmail');
-                const pass = $('protPass').value;
-                if (!email) return showToast('Escribe tu correo');
-                if (pass.length < 8) return showToast('La contraseña debe tener al menos 8 caracteres');
+            async saveCorreo(btn) {
+                const correo = valor('nuevoCorreo');
+                const clave = $('claveActual').value;
+                const falta = faltaCorreo(correo) || (clave ? '' : 'Escribe tu contraseña.');
+                $('cuentaError').textContent = falta;
+                if (falta) return;
+                btn.disabled = true;
                 try {
-                    await linkWithCredential(auth.currentUser, EmailAuthProvider.credential(email, pass));
+                    await pedirCuenta({ tipo: 'correo', correo, clave });
+                    await signInWithEmailAndPassword(auth, correo, clave);
+                    await guardarPersona({ nombre: perfil.nombre, telefono: perfil.telefono, email: correo });
+                    closeModal();
+                    showToast('Correo guardado');
                 } catch (err) {
-                    return avisarError(err);
+                    console.error(err);
+                    if ($('cuentaError')) $('cuentaError').textContent = String(err.code).includes('email-already') || String(err.code).includes('permission-denied') ? 'Ese correo ya es de otra cuenta.' : String(err.code).includes('sin-servidor') ? 'No se pudo cambiar. Revisa tu internet e inténtalo otra vez.' : textoError(err);
+                    btn.disabled = false;
                 }
-                guardar(updateDoc(doc(db, 'usuarios', uid), { email }), 'Cuenta protegida');
-                render();
+            },
+            openClaveModal() {
+                openModal('Cambiar contraseña',
+                    campoClave('claveActual', 'current-password', 'Contraseña actual') + campoClave('claveOtra', 'new-password', 'Contraseña nueva (mínimo 8 caracteres)') +
+                    '<p id="cuentaError" class="auth-error" role="alert"></p>',
+                    boton('Guardar', 'btn-primary btn-sm', 'saveClave'));
+            },
+            async saveClave(btn) {
+                const [actual, nueva] = [$('claveActual').value, $('claveOtra').value];
+                const falta = !actual ? 'Escribe tu contraseña actual.' : faltaClave(nueva);
+                $('cuentaError').textContent = falta;
+                if (falta) return;
+                btn.disabled = true;
+                try {
+                    await signInWithEmailAndPassword(auth, auth.currentUser.email, actual);
+                    await updatePassword(auth.currentUser, nueva);
+                    closeModal();
+                    showToast('Contraseña cambiada');
+                } catch (err) {
+                    console.error(err);
+                    if ($('cuentaError')) $('cuentaError').textContent = textoError(err);
+                    btn.disabled = false;
+                }
             },
             pedirSalir() {
                 confirmar('Salir', sinClave()
-                    ? 'Tu cuenta no tiene contraseña. Si sales, no podrás recuperarla: tendrás que registrarte otra vez como miembro.'
-                    : 'Podrás volver a entrar con tu correo y contraseña.', 'Salir', 'salir');
+                    ? 'Todavía no tiene contraseña. Si sales, un líder tendrá que ayudarte a recuperar esta cuenta.'
+                    : 'Podrás volver a entrar con tu número o tu correo y tu contraseña.', 'Salir', 'salir');
             },
             recargar() { location.reload(); },
             cerrarModal: closeModal,
@@ -1733,11 +3249,68 @@
             pedirEliminar(coleccion, id, titulo) {
                 confirmar('Eliminar ' + NOMBRES[coleccion], `Se eliminará "${titulo}" en todos los dispositivos. No se puede deshacer.`, 'Eliminar', 'eliminar', coleccion, id);
             },
+            cancelarSolicitud() {
+                canceladaPorMi = true;
+                deleteDoc(doc(db, 'solicitudes', uid)).catch(avisarError);
+            },
+            pedirAprobar(id) {
+                const sol = buscar('solicitudes', id);
+                const vieja = cuentaDe(sol?.anterior);
+                if (!sol || !vieja) return;
+                confirmar('Aprobar cambio', `La cuenta de ${vieja.nombre} (${nombreRol(vieja.rol)}) pasará al teléfono de quien envió esta solicitud. El teléfono viejo dejará de tener acceso. ¿Ya confirmaste en persona o por llamada que es ${vieja.nombre}?`, 'Sí, aprobar', 'aprobarSolicitud', id);
+            },
+            async aprobarSolicitud(id) {
+                const sol = buscar('solicitudes', id);
+                const vieja = cuentaDe(sol?.anterior);
+                if (!sol || !vieja) return;
+                const datos = { nombre: vieja.nombre, telefono: sol.nuevo, email: vieja.email || '' };
+                const claves = clavesDe(datos);
+                const aportes = await getDocs(query(collection(db, 'aportes'), where('uid', '==', vieja.id))).catch(err => { avisarError(err); return null; });
+                if (!aportes) return;
+                guardar(runTransaction(db, async tx => {
+                    aportes.docs.forEach(a => tx.update(doc(db, 'aportes', a.id), { uid: id }));
+                    tx.set(doc(db, 'usuarios', id), { ...datos, claves, rol: vieja.rol, privada: vieja.privada === true, creado: vieja.creado, ...(vieja.sinAportes ? { sinAportes: true } : {}) });
+                    tx.delete(doc(db, 'usuarios', vieja.id));
+                    claves.forEach(c => tx.set(doc(db, 'unicos', c), { uid: id }));
+                    (vieja.claves || []).filter(c => !claves.includes(c)).forEach(c => tx.delete(doc(db, 'unicos', c)));
+                    // Sus proyectos, preguntas, oraciones y asistencias pasan a la cuenta del teléfono nuevo
+                    state.proyectos.filter(p => p.coordinadores.includes(vieja.id)).forEach(p =>
+                        tx.update(doc(db, 'proyectos', p.id), { coordinadores: p.coordinadores.map(x => x === vieja.id ? id : x) }));
+                    state.preguntas.filter(q => q.uid === vieja.id).forEach(q => tx.update(doc(db, 'preguntas', q.id), { uid: id }));
+                    state.oraciones.filter(o => o.uid === vieja.id).forEach(o => tx.update(doc(db, 'oraciones', o.id), { uid: id }));
+                    state.eventos.filter(ev => (ev.asisten || []).includes(vieja.id)).forEach(ev =>
+                        tx.update(doc(db, 'eventos', ev.id), { asisten: ev.asisten.map(x => x === vieja.id ? id : x) }));
+                    tx.delete(doc(db, 'solicitudes', id));
+                }), `Aprobado: ${vieja.nombre} ya puede entrar`);
+            },
+            rechazarSolicitud(id) {
+                guardar(deleteDoc(doc(db, 'solicitudes', id)), 'Solicitud rechazada');
+            },
             eliminar(coleccion, id) {
+                if (coleccion === 'usuarios') {
+                    const claves = buscar('usuarios', id)?.claves || [];
+                    guardar(runTransaction(db, async tx => {
+                        tx.delete(doc(db, 'usuarios', id));
+                        claves.forEach(c => tx.delete(doc(db, 'unicos', c)));
+                    }), 'Listo. Su número ya se puede registrar otra vez');
+                    return;
+                }
                 guardar(deleteDoc(doc(db, coleccion, id)), 'Eliminado');
             },
 
             /* --- Preguntas --- */
+            openContactModal(motivo) {
+                openModal(`Escribe al ${getPastorTitle()} y su equipo`,
+                    `<div class="field">
+                        <label for="qTopicInput">¿Qué quieres enviar?</label>
+                        <select id="qTopicInput" class="select-input">
+                            ${MOTIVOS.map(m => `<option ${m === motivo ? 'selected' : ''}>${m}</option>`).join('')}
+                        </select>
+                    </div>` +
+                    area('qTextInput', 'Tu mensaje', '', 'maxlength="1800" placeholder="Escribe aquí. Si algo falla, cuenta qué pulsaste y qué pasó."') +
+                    `<p class="role-desc" style="margin:0;">Lo leen el ${escapeHtml(getPastorTitle())} y su equipo. Los demás miembros no lo ven. La respuesta te llega en Preguntas.</p>`,
+                    boton('Enviar', 'btn-primary btn-sm', 'submitQuestion'));
+            },
             openQuestionModal(topic) {
                 openModal(PREGUNTAR,
                     campo('qTopicInput', 'Evento o Tema', topic, 'readonly') +
@@ -1746,7 +3319,7 @@
             },
             submitQuestion() {
                 const question = valor('qTextInput');
-                if (!question) return showToast('Escribe una pregunta primero');
+                if (!question) return showToast('Escribe tu mensaje primero');
                 guardar(addDoc(collection(db, 'preguntas'), {
                     uid,
                     from: perfil.nombre,
@@ -1755,7 +3328,7 @@
                     resolved: false,
                     reply: '',
                     creado: serverTimestamp()
-                }), 'Pregunta enviada');
+                }), 'Enviado', avisarNuevo('pregunta'));
             },
             openReplyModal(id) {
                 const item = buscar('preguntas', id);
@@ -1769,7 +3342,7 @@
                 const item = buscar('preguntas', id);
                 if (!item) return;
                 const reply = valor('replyTextInput');
-                guardar(updateDoc(doc(db, 'preguntas', id), { reply, resolved: reply ? true : item.resolved }), 'Respuesta guardada');
+                guardar(updateDoc(doc(db, 'preguntas', id), { reply, resolved: reply ? true : item.resolved }), 'Respuesta guardada', () => { if (reply) avisar('respuesta', { id }); });
             },
             toggleQuestionResolved(id) {
                 const item = buscar('preguntas', id);
@@ -1791,14 +3364,30 @@
                         <div class="field"><label for="evDateInput">Fecha</label><input id="evDateInput" type="date" class="input" value="${escapeHtml(ev?.fecha)}"></div>
                         <div class="field"><label for="evTimeInput">Hora (opcional)</label><input id="evTimeInput" type="time" class="input" value="${escapeHtml(ev?.hora)}"></div>
                     </div>` +
+                    campo('evLugarInput', 'Lugar (opcional)', ev ? ev.lugar : state.config.churchAddress, 'maxlength="200"') +
+                    campo('evEnlaceInput', 'Enlace para verlo en línea (opcional)', ev?.enlace, 'inputmode="url" autocapitalize="none" maxlength="500" placeholder="YouTube, Zoom, Google Meet, WhatsApp…"') +
+                    '<p class="role-desc" style="margin:-6px 0 12px;">YouTube se ve dentro de la app. Los demás abren su propia app. Si es solo en línea, deja vacío el lugar.</p>' +
                     area('evDescInput', 'Descripción', ev?.description),
                     (ev ? boton('Eliminar', 'btn-danger btn-sm', 'pedirEliminar', 'eventos', id, ev.title) : '') +
                     boton('Guardar', 'btn-primary btn-sm', 'saveEvent', id));
             },
+            verEvento(id) {
+                const ev = buscar('eventos', id);
+                const ver = ev && incrustar(ev.enlace);
+                if (!ver) return;
+                openModal(ev.title, `<div class="video-cuadro ${ver.forma}"><iframe src="${escapeHtml(ver.src)}" title="Video del evento" allow="autoplay; encrypted-media; fullscreen; picture-in-picture" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe></div>
+                    <p class="role-desc" style="margin:12px 0 0;">Si todavía no empieza, YouTube te mostrará la hora de inicio.</p>`);
+                $('modalFooter').innerHTML = boton('Cerrar', 'btn-dark btn-sm', 'cerrarModal');
+            },
             saveEvent(id) {
-                const datos = { tipo: valor('evTipoInput'), title: valor('evTitleInput'), fecha: valor('evDateInput'), hora: valor('evTimeInput'), description: valor('evDescInput') };
+                const datos = { tipo: valor('evTipoInput'), title: valor('evTitleInput'), fecha: valor('evDateInput'), hora: valor('evTimeInput'), lugar: valor('evLugarInput'), description: valor('evDescInput') };
                 if (!datos.title || !datos.fecha) return showToast('Completa el título y la fecha');
-                guardar(escribir('eventos', id, datos, { orden: Date.now() }), 'Guardado');
+                const pegado = valor('evEnlaceInput');
+                // Las invitaciones de Zoom y Meet traen texto alrededor: se queda solo con el enlace
+                datos.enlace = enlaceSeguro(pegado.match(/https:\/\/\S+/)?.[0] || pegado);
+                if (pegado && !datos.enlace) return showToast('Revisa el enlace: no es válido');
+                if (/(^|\.)(youtube\.com|youtu\.be)$/.test(datos.enlace && new URL(datos.enlace).hostname) && !videoYoutube(datos.enlace)) return showToast('Copia el enlace del video o del directo, no el del canal');
+                guardar(escribir('eventos', id, datos, { orden: Date.now() }), 'Guardado', avisarNuevo('evento'));
             },
             openScheduleList() {
                 openModal('Editar Horarios', state.horarios.map(h => `
@@ -1875,7 +3464,7 @@
                 }
                 guardar(p
                     ? updateDoc(doc(db, 'proyectos', id), datos)
-                    : addDoc(collection(db, 'proyectos'), { ...PROYECTO_VACIO, orden: Date.now(), ...datos }), 'Proyecto guardado');
+                    : addDoc(collection(db, 'proyectos'), { ...PROYECTO_VACIO, orden: Date.now(), ...datos }), 'Proyecto guardado', ref => { if (datos.asignadoEl) avisar('proyecto', { id: p ? id : ref?.id }); });
             },
             toggleTask(id, tarea, check) {
                 const p = buscar('proyectos', id);
@@ -1886,7 +3475,7 @@
             },
             setProjectState(id, estado) {
                 const avisos = { revision: 'Aviso enviado: listo para revisar', terminado: 'Proyecto terminado', desarrollo: 'Proyecto en desarrollo' };
-                guardar(updateDoc(doc(db, 'proyectos', id), { estado }), avisos[estado]);
+                guardar(updateDoc(doc(db, 'proyectos', id), { estado }), avisos[estado], () => { if (estado === 'revision') avisar('revision', { id }); });
             },
             openProgressModal(id) {
                 const proj = buscar('proyectos', id);
@@ -1930,7 +3519,7 @@
                 if ($('asResultado')) datos.resultado = valor('asResultado');
                 if (!datos.title || !datos.descripcion) return showToast('Completa el título y de qué trata');
                 if (!datos.fecha) return showToast('Elige para qué fecha es');
-                guardar(escribir('privados', id, datos, { estado: 'pendiente', resultado: '', agregadoPor: perfil.nombre, creado: serverTimestamp() }), 'Asunto guardado');
+                guardar(escribir('privados', id, datos, { estado: 'pendiente', resultado: '', agregadoPor: perfil.nombre, creado: serverTimestamp() }), 'Asunto guardado', avisarNuevo('asunto'));
             },
             setBoardState(id, estado) {
                 guardar(updateDoc(doc(db, 'privados', id), { estado }), 'Estado actualizado');
@@ -1985,33 +3574,123 @@
                 if (!datos.orgName || datos.pastorTitle === '') return showToast('Completa el nombre y el título');
                 guardar(updateDoc(doc(db, 'config', 'general'), datos), 'Datos actualizados');
             },
+            /* --- Registro de la iglesia (solo moderador) --- */
+            openRegistroModal() {
+                if (!isModerator()) return;
+                const r = state.config.registro || {};
+                openModal('Registro de la iglesia',
+                    area('regTexto', 'Dato del registro', r.texto, 'maxlength="300"') +
+                    `<div class="field">
+                        <label for="regLugar">¿Dónde sale?</label>
+                        <select id="regLugar" class="select-input">
+                            ${LUGARES_REGISTRO.map(([v, n]) => `<option value="${v}" ${v === (r.lugar || '') ? 'selected' : ''}>${n}</option>`).join('')}
+                        </select>
+                    </div>
+                    <p class="role-desc" style="margin:0;">Solo el moderador puede cambiarlo.</p>`,
+                    boton('Guardar', 'btn-primary btn-sm', 'saveRegistro'));
+            },
+            saveRegistro() {
+                const registro = { texto: valor('regTexto'), lugar: $('regLugar').value };
+                if (registro.lugar && !registro.texto) return showToast('Escribe el dato del registro');
+                guardar(updateDoc(doc(db, 'config', 'general'), { registro }), registro.lugar ? 'Registro guardado' : 'El registro no se muestra');
+            },
+            /* --- Diseño (solo moderador) --- */
+            openDesignModal() {
+                portadaNueva = null;
+                const t = { ...TEMA_BASE, ...state.config.tema };
+                const secciones = [['horarios', 'Horarios de Servicios'], ['proyectos', 'Proyectos'], ['privada', 'Junta Directiva'], ['preguntas', 'Preguntas'], ['oracion', 'Peticiones de oración'], ['enlaces', 'Enlaces']];
+                openModal('Diseño de la app', `
+                    <div class="field">
+                        <label>Colores listos</label>
+                        <div class="muestras">
+                            ${Object.entries(TEMAS).map(([n, [a, b]]) => `
+                                <button type="button" class="muestra" aria-pressed="false" data-accion="elegirTema" data-args="${escapeHtml(JSON.stringify([a, b]))}">
+                                    <i style="background:linear-gradient(90deg, ${a} 60%, ${b} 60%)"></i>${n}
+                                </button>`).join('')}
+                        </div>
+                    </div>
+                    <div class="dos">
+                        <div class="field"><label for="temaPrincipal">Color principal</label><input id="temaPrincipal" type="color" class="input" value="${escapeHtml(t.principal)}" data-cambio="verTema"></div>
+                        <div class="field"><label for="temaAcento">Color de botones</label><input id="temaAcento" type="color" class="input" value="${escapeHtml(t.acento)}" data-cambio="verTema"></div>
+                    </div>
+                    <div class="field">
+                        <label for="portadaInput">Imagen de portada en Inicio</label>
+                        <div id="portadaVista" class="vista-portada"></div>
+                        <input id="portadaInput" type="file" accept="image/*" data-cambio="elegirPortada" style="max-width:100%;">
+                        <button type="button" class="btn btn-link" data-accion="quitarPortada">Quitar portada</button>
+                    </div>
+                    <fieldset class="field opciones">
+                        <legend>Secciones que se ven</legend>
+                        ${secciones.map(([id, n]) => `<label class="tarea"><input type="checkbox" name="seccion" value="${id}" ${oculta(id) ? '' : 'checked'}><span>${n}</span></label>`).join('')}
+                    </fieldset>
+                    <p class="role-desc" style="margin:0;">Ocultar una sección no borra sus datos. Si un color es muy claro, la app lo oscurece para que se lea bien.</p>`,
+                    boton('Guardar', 'btn-primary btn-sm', 'saveDesign'));
+                acciones.verTema();
+                pintarPortada(state.config.portada);
+            },
+            elegirTema(principal, acento) {
+                $('temaPrincipal').value = principal;
+                $('temaAcento').value = acento;
+                acciones.verTema();
+            },
+            verTema() {
+                const [principal, acento] = [$('temaPrincipal').value, $('temaAcento').value];
+                aplicarTema({ principal, acento });
+                document.querySelectorAll('.muestra').forEach(m => m.setAttribute('aria-pressed', m.dataset.args === JSON.stringify([principal, acento])));
+            },
+            async elegirPortada(input) {
+                if (!input.files[0]) return;
+                try {
+                    portadaNueva = await prepararPortada(input.files[0]);
+                    pintarPortada(portadaNueva);
+                } catch (err) {
+                    console.error(err);
+                    showToast('No se pudo usar esa imagen. Prueba con JPG o PNG.');
+                }
+            },
+            quitarPortada() {
+                portadaNueva = '';
+                $('portadaInput').value = '';
+                pintarPortada('');
+            },
+            saveDesign() {
+                const datos = {
+                    tema: { principal: $('temaPrincipal').value, acento: $('temaAcento').value },
+                    ocultas: [...document.querySelectorAll('[name="seccion"]:not(:checked)')].map(x => x.value)
+                };
+                if (portadaNueva !== null) datos.portada = portadaNueva;
+                guardar(updateDoc(doc(db, 'config', 'general'), datos), 'Diseño actualizado en todos los teléfonos');
+            },
             pedirRol(id, select) {
                 const rol = select.value;
                 const u = buscar('usuarios', id);
                 render(); // muestra el rol actual hasta que se confirme
                 if (!u || rol === u.rol) return;
                 const avisos = {
-                    pastor: 'Tendrá control total, incluso para cambiar a otros líderes.',
-                    moderador: 'Podrá ver y cambiar todo, incluida la sección de la Junta Directiva y los permisos.',
+                    pastor: 'Podrá ver y cambiar todo el contenido y los permisos, menos el diseño y al moderador.',
+                    moderador: 'Tendrá control total de la app, incluso para cambiar al pastor y a otros moderadores.',
                     junta: 'Verá y podrá editar la sección de la Junta Directiva.',
                     coordinador: 'Verá solo los proyectos que le asignes en la sección Proyectos.',
                     miembro: 'Verá la comunidad y podrá enviar preguntas.',
                     bloqueado: 'Ya no podrá ver nada en la app.'
                 };
-                confirmar('Cambiar rol', `${u.nombre} pasará a ser ${nombreRol(rol)}. ${avisos[rol]}`, 'Cambiar rol', 'setUserRole', id, rol);
+                const ultimo = u.rol === 'pastor' && state.usuarios.filter(x => x.rol === 'pastor').length < 2 ? ` Ahora es el único ${getPastorTitle()}: después no quedará ninguno hasta que nombres a otro.` : '';
+                confirmar('Cambiar rol', `${u.nombre} pasará a ser ${nombreRol(rol)}. ${avisos[rol]}${ultimo}`, 'Cambiar rol', 'setUserRole', id, rol);
             },
             setUserRole(id, rol) {
                 // Al cambiar de rol se retira también de sus proyectos
                 const u = buscar('usuarios', id);
+                const ahora = Date.now();
                 guardar(runTransaction(db, async tx => {
-                    tx.update(doc(db, 'usuarios', id), { rol, privada: false });
+                    tx.update(doc(db, 'usuarios', id), { rol, privada: false, rolDesde: ahora, ...(rol === 'junta' ? { juntaDesde: ahora } : {}) });
                     state.proyectos.filter(p => p.coordinadores.includes(id)).forEach(p => {
                         tx.update(doc(db, 'proyectos', p.id), { coordinadores: arrayRemove(id), coordNombres: arrayRemove(u.nombre) });
                     });
-                }), 'Rol actualizado');
+                }), 'Rol actualizado', () => { if (['coordinador', 'junta', 'moderador', 'pastor'].includes(rol)) avisar('rol', { id }); });
             },
             togglePrivateAccess(id, check) {
-                guardar(updateDoc(doc(db, 'usuarios', id), { privada: check.checked }), 'Junta Directiva actualizada');
+                const privada = check.checked;
+                guardar(updateDoc(doc(db, 'usuarios', id), privada ? { privada, juntaDesde: Date.now() } : { privada }), 'Junta Directiva actualizada', () => { if (privada) avisar('rol', { id, junta: true }); });
             }
         };
 
@@ -2077,6 +3756,36 @@
             }
         }
 
+        function pintarPortada(datos) {
+            const el = $('portadaVista');
+            if (el) el.style.backgroundImage = imagenValida(datos) ? `url('${datos}')` : 'none';
+        }
+
+        // Reduce la portada hasta que quepa junto a los demás datos
+        async function prepararPortada(archivo) {
+            const url = URL.createObjectURL(archivo);
+            try {
+                const img = new Image();
+                img.src = url;
+                await img.decode();
+                for (const [lado, calidad] of [[1200, 0.8], [1000, 0.7], [800, 0.6], [600, 0.5]]) {
+                    const escala = Math.min(1, lado / Math.max(img.naturalWidth, img.naturalHeight));
+                    const c = document.createElement('canvas');
+                    c.width = Math.max(1, Math.round(img.naturalWidth * escala));
+                    c.height = Math.max(1, Math.round(img.naturalHeight * escala));
+                    const ctx = c.getContext('2d');
+                    ctx.fillStyle = '#ffffff';
+                    ctx.fillRect(0, 0, c.width, c.height);
+                    ctx.drawImage(img, 0, 0, c.width, c.height);
+                    const datos = c.toDataURL('image/jpeg', calidad);
+                    if (datos.length <= 450000) return datos;
+                }
+                throw new Error('Imagen demasiado grande');
+            } finally {
+                URL.revokeObjectURL(url);
+            }
+        }
+
         function mostrarMarco(conSesion) {
             $('roleBanner').hidden = !conSesion;
             $('navTabs').hidden = !conSesion;
@@ -2098,47 +3807,142 @@
                 </div>`;
         }
 
+        /* --- País del número: la persona lo elige y se guarda con su código --- */
+        const PAISES = [
+            ['GB', 'Reino Unido', '44'], ['AR', 'Argentina', '54'], ['BO', 'Bolivia', '591'], ['BR', 'Brasil', '55'],
+            ['CA', 'Canadá', '1'], ['CL', 'Chile', '56'], ['CO', 'Colombia', '57'], ['CR', 'Costa Rica', '506'],
+            ['CU', 'Cuba', '53'], ['EC', 'Ecuador', '593'], ['SV', 'El Salvador', '503'], ['ES', 'España', '34'],
+            ['US', 'Estados Unidos', '1'], ['FR', 'Francia', '33'], ['DE', 'Alemania', '49'], ['GH', 'Ghana', '233'],
+            ['GT', 'Guatemala', '502'], ['GQ', 'Guinea Ecuatorial', '240'], ['HN', 'Honduras', '504'], ['IN', 'India', '91'],
+            ['IE', 'Irlanda', '353'], ['IT', 'Italia', '39'], ['MX', 'México', '52'], ['NI', 'Nicaragua', '505'],
+            ['NG', 'Nigeria', '234'], ['PA', 'Panamá', '507'], ['PY', 'Paraguay', '595'], ['NL', 'Países Bajos', '31'],
+            ['PE', 'Perú', '51'], ['PL', 'Polonia', '48'], ['PT', 'Portugal', '351'], ['PR', 'Puerto Rico', '1'],
+            ['DO', 'República Dominicana', '1'], ['RO', 'Rumanía', '40'], ['UY', 'Uruguay', '598'], ['VE', 'Venezuela', '58']
+        ].sort((a, b) => (b[0] === 'GB') - (a[0] === 'GB') || a[1].localeCompare(b[1], 'es'));
+
+        // De "+503 7123 4567" saca el país y el resto del número
+        function partirTelefono(telefono) {
+            const t = String(telefono || '').trim();
+            if (!t.startsWith('+')) return { iso: 'GB', resto: t };
+            const n = t.replace(/\D/g, '');
+            const iso = /^1(809|829|849)/.test(n) ? 'DO' : /^1(787|939)/.test(n) ? 'PR' : n[0] === '1' ? 'US' : PAISES.find(p => n.startsWith(p[2]))?.[0];
+            if (!iso) return { iso: 'XX', resto: t };
+            const codigo = PAISES.find(p => p[0] === iso)[2];
+            const resto = t.replace(new RegExp('^\\+\\s*' + codigo.split('').join('\\s*')), '').trim();
+            return { iso, resto: iso === 'GB' && /^[1-9]/.test(resto) ? '0' + resto : resto };
+        }
+
+        const selectorPais = (id, sujeto, iso) => `
+            <label for="${id}Pais">¿De qué país es ${sujeto}?</label>
+            <select id="${id}Pais" class="select-input">
+                ${PAISES.map(([k, n, c]) => `<option value="${k}" ${k === iso ? 'selected' : ''}>${n} (+${c})</option>`).join('')}
+                <option value="XX" ${iso === 'XX' ? 'selected' : ''}>Otro país (escribe el número con +)</option>
+            </select>`;
+
+        function campoTelefono(id, etiqueta, dato) {
+            const { iso, resto } = partirTelefono(dato);
+            return `
+                <div class="field">${selectorPais(id, etiqueta.sujeto, iso)}</div>` + campo(id, etiqueta.texto, resto, 'maxlength="24" inputmode="tel" autocomplete="tel"');
+        }
+
+        function valorTelefono(id) {
+            const t = valor(id).replace(/^00/, '+');
+            const [iso, , codigo] = PAISES.find(p => p[0] === $(id + 'Pais').value) || ['XX'];
+            // Si ya escribió el código con +, manda lo que escribió
+            if (!t || t.startsWith('+') || iso === 'XX') return t;
+            const n = t.replace(/\D/g, '');
+            if (n.startsWith(codigo) && n.length > (iso === 'BR' ? 11 : 10)) return '+' + t;
+            return `+${codigo} ${iso === 'IT' ? t : t.replace(/^[\s(]*0/, '')}`;
+        }
+
+        function faltaTelefono(telefono) {
+            const n = telefono.replace(/\D/g, '');
+            if (!/^[+\d\s().-]+$/.test(telefono) || n.length < 7) return 'Escribe un número de teléfono válido.';
+            if (!telefono.startsWith('+')) return 'Escribe el número con + y el código del país.';
+            if (n.length > 15) return 'Ese número tiene demasiadas cifras.';
+            if (n.startsWith('44') && !/^440?[127]\d{8,9}$/.test(n)) return 'Ese número no parece de Reino Unido. Revisa el número o elige su país.';
+            return '';
+        }
+
         const camposPersona = p =>
             campo('perNombre', 'Nombre y apellido', p?.nombre, 'maxlength="80" autocomplete="name"') +
-            campo('perTelefono', 'Número de teléfono', p?.telefono, 'maxlength="30" inputmode="tel" autocomplete="tel"') +
-            campo('perEmail', 'Correo electrónico (opcional)', p?.email, 'maxlength="120" inputmode="email" autocomplete="email" autocapitalize="none"');
+            campoTelefono('perTelefono', { sujeto: 'tu número', texto: 'Número de teléfono' }, p?.telefono) +
+            (p ? '' : campo('perEmail', 'Correo electrónico (opcional)', '', 'maxlength="120" inputmode="email" autocomplete="email" autocapitalize="none"') +
+                '<p class="role-desc" style="margin:-6px 0 12px;">Con correo podrás recuperar tu contraseña tú mismo si la olvidas.</p>');
 
-        const leerPersona = () => ({ nombre: valor('perNombre'), telefono: valor('perTelefono'), email: valor('perEmail') });
+        const conCuenta = () => Boolean(auth.currentUser) && !sinClave();
+
+        const campoClave = (id, uso, etiqueta = 'Contraseña (mínimo 8 caracteres)') => `
+            <div class="field">
+                <label for="${id}">${etiqueta}</label>
+                <input id="${id}" type="password" class="input" autocomplete="${uso}">
+            </div>
+            <label class="tarea" style="padding:0 0 12px; margin-top:-4px;"><input type="checkbox" data-cambio="mostrarClave" data-campo="${id}"><span>Mostrar contraseña</span></label>`;
+
+        const faltaCorreo = email => /^[^\s@\/]+@[^\s@\/]+\.[^\s@\/]+$/.test(email) ? '' : 'Escribe un correo válido.';
+        const faltaClave = clave => clave.length < 8 ? 'La contraseña debe tener al menos 8 caracteres.' : '';
+
+        const leerPersona = () => ({ nombre: valor('perNombre'), telefono: valorTelefono('perTelefono'), email: $('perEmail') ? valor('perEmail') : perfil?.email || '' });
 
         function revisarPersona(p) {
             if (!p.nombre) return 'Escribe tu nombre y apellido.';
-            if (!/^[+\d\s().-]+$/.test(p.telefono) || p.telefono.replace(/\D/g, '').length < 7) return 'Escribe un número de teléfono válido.';
-            if (p.email && !/^\S+@\S+\.\S+$/.test(p.email)) return 'Escribe un correo válido o déjalo vacío.';
-            return '';
+            const falta = faltaTelefono(p.telefono);
+            if (falta) return falta;
+            return p.email ? faltaCorreo(p.email) : '';
         }
 
         function renderAcceso() {
             mostrarMarco(false);
             const registro = vistaAcceso === 'registro';
             const olvido = vistaAcceso === 'olvido';
-            const titulo = registro ? 'Bienvenido' : olvido ? 'Recuperar contraseña' : 'Entrar con contraseña';
+            const cambio = vistaAcceso === 'cambio';
+            const titulo = { registro: 'Crear cuenta', olvido: 'Olvidé mi contraseña', entrar: 'Entrar', cambio: 'Pedir ayuda a un líder' }[vistaAcceso];
+            const ayuda = {
+                registro: 'Entrarás desde cualquier teléfono u ordenador. Solo los líderes ven tu teléfono y correo.',
+                olvido: 'Te enviaremos un enlace a tu correo para crear una nueva. Si no lo ves, revisa la carpeta de spam.',
+                entrar: 'Usa tu número de teléfono o tu correo, y tu contraseña.',
+                cambio: 'Un líder revisará tu solicitud y conservarás tu cuenta y tu rol. Cuando la apruebe, crearás una contraseña nueva.'
+            }[vistaAcceso];
             $('appContent').innerHTML = `
                 <form id="authForm" class="card auth-wrap" novalidate>
                     <h2 class="section-title">${titulo}</h2>
-                    <p class="section-sub" style="margin-bottom:14px;">${registro ? 'Escribe tus datos para entrar. Solo los líderes ven tu teléfono y correo.' : olvido ? 'Te enviaremos un enlace a tu correo.' : 'Para quienes protegieron su cuenta.'}</p>
-                    ${registro ? camposPersona() : `
+                    <p class="section-sub" style="margin-bottom:14px;">${ayuda}</p>
+                    ${avisoAcceso ? `<p class="ayuda-ios" role="status">${escapeHtml(avisoAcceso)}</p>` : ''}
+                    ${registro && ES_IPHONE && !INSTALADA ? '<p class="ayuda-ios"><strong>Antes de registrarte:</strong> pulsa Compartir y luego "Agregar a pantalla de inicio". Abre ELARCA desde el icono nuevo y regístrate ahí, para no perder tu cuenta.</p>' : ''}
+                    ${cambio ? campo('camNombre', 'Tu nombre y apellido', '', 'maxlength="80" autocomplete="name"') +
+                        campoTelefono('camAnterior', { sujeto: 'tu número anterior', texto: 'Número anterior, con el que te registraste' }) +
+                        campoTelefono('camNuevo', { sujeto: 'tu número nuevo', texto: 'Número nuevo' }) +
+                        '<p class="role-desc" style="margin:-4px 0 12px;">Si tienes el mismo número, escríbelo en los dos.</p>'
+                    : registro ? camposPersona() : `
                     <div class="field">
-                        <label for="authEmail">Correo electrónico</label>
-                        <input id="authEmail" type="email" class="input" autocomplete="email" autocapitalize="none">
-                    </div>`}
+                        <label for="authEmail">${olvido ? 'Correo electrónico' : 'Número de teléfono o correo'}</label>
+                        <input id="authEmail" type="${olvido ? 'email' : 'text'}" class="input" autocomplete="${olvido ? 'email' : 'username'}" autocapitalize="none">
+                    </div>
+                    ${olvido ? '' : `<div id="authPais" class="field" hidden>${selectorPais('authEmail', 'tu número', 'GB')}</div>`}`}
                     ${vistaAcceso === 'entrar' ? `
                     <div class="field">
                         <label for="authPass">Contraseña</label>
                         <input id="authPass" type="password" class="input" autocomplete="current-password">
                     </div>` : ''}
+ ${registro ? `
+                    ${conCuenta() ? '' : campoClave('regPass', 'new-password')}` : ''}
+ ${registro ? `
+                    <div class="acepta">
+                        <input id="aceptaDatos" type="checkbox" aria-label="Acepto cómo se usan mis datos">
+                        <span><label for="aceptaDatos">Acepto cómo se usan mis datos.</label> ${boton('Leer', 'btn-link', 'openPrivacyModal')}</span>
+                    </div>` : ''}
                     <p id="authError" class="auth-error" role="alert"></p>
-                    <button id="authSubmit" type="submit" class="btn btn-primary">${olvido ? 'Enviar correo' : 'Entrar'}</button>
+                    <button id="authSubmit" type="submit" class="btn btn-primary">${olvido ? 'Enviar correo' : cambio ? 'Enviar solicitud' : registro ? 'Crear cuenta' : 'Entrar'}</button>
                     <div class="auth-links">
-                        ${registro
-                            ? boton('Ya tengo contraseña', 'btn-outline', 'verAcceso', 'entrar')
-                            : boton('Volver', 'btn-outline', 'verAcceso', olvido ? 'entrar' : 'registro')}
-                        ${vistaAcceso === 'entrar' ? boton('Olvidé mi contraseña', 'btn-outline', 'verAcceso', 'olvido') : ''}
+                        ${{
+                            registro: conCuenta() ? boton('Salir', 'btn-outline', 'salir') : boton('Ya tengo cuenta', 'btn-outline', 'verAcceso', 'entrar') + boton('Olvidé mi contraseña', 'btn-outline', 'verAcceso', 'olvido'),
+                            entrar: boton('Olvidé mi contraseña', 'btn-outline', 'verAcceso', 'olvido') + boton('Crear cuenta nueva', 'btn-outline', 'verAcceso', 'registro'),
+                            olvido: boton('Volver', 'btn-outline', 'verAcceso', 'entrar') + boton('No tengo correo o ya no lo uso', 'btn-outline', 'verAcceso', 'cambio'),
+                            cambio: boton('Volver', 'btn-outline', 'verAcceso', 'entrar')
+                        }[vistaAcceso]}
+                        ${registro && ES_ANDROID && !ES_APK ? '<a class="btn btn-outline" href="descargar.html">Descargar la app para Android</a>' : ''}
                     </div>
+                    ${registro ? registroEn('entrada') : ''}
                 </form>`;
         }
 
@@ -2148,8 +3952,14 @@
                 const texto = valor('chatTexto');
                 if (!texto) return;
                 $('chatTexto').value = '';
-                addDoc(collection(db, e.target.dataset.canal), { uid, nombre: perfil.nombre, texto, creado: serverTimestamp() }).catch(avisarError);
+                const { canal } = e.target.dataset;
+                addDoc(collection(db, canal), { uid, nombre: perfil.nombre, texto, creado: serverTimestamp() })
+                    .then(ref => { if (ref?.id) avisar('mensaje', { canal, id: ref.id }); }, avisarError);
                 return;
+            }
+            if (e.target.id === 'claveForm') {
+                e.preventDefault();
+                return guardarClave();
             }
             if (e.target.id !== 'authForm') return;
             e.preventDefault();
@@ -2161,27 +3971,47 @@
                 const datos = leerPersona();
                 const falta = revisarPersona(datos);
                 if (falta) return error(falta);
+                if (!$('aceptaDatos').checked) return error('Marca la casilla para aceptar cómo se usan tus datos.');
+                if (!conCuenta()) {
+                    datos.clave = $('regPass').value;
+                    const mal = faltaClave(datos.clave);
+                    if (mal) return error(mal);
+                }
                 datosRegistro = datos;
+            } else if (vista === 'cambio') {
+                const [nombre, anterior, nuevo] = [valor('camNombre'), valorTelefono('camAnterior'), valorTelefono('camNuevo')];
+                const falta = revisarPersona({ nombre, telefono: anterior }) || revisarPersona({ nombre, telefono: nuevo });
+                if (falta) return error(falta);
+                datosSolicitud = { nombre, anterior, nuevo };
             } else if (!email || (vista === 'entrar' && !pass)) {
                 return error('Completa todos los campos.');
+            } else if (vista === 'olvido' || email.includes('@')) {
+                const falta = faltaCorreo(email);
+                if (falta) return error(falta);
+            } else {
+                const falta = faltaTelefono(valorTelefono('authEmail'));
+                if (falta) return error(falta);
             }
             const btn = $('authSubmit');
             btn.disabled = true;
             error('');
             try {
-                if (vista === 'registro') {
+                if (vista === 'cambio') {
+                    if (uid) await enviarSolicitud();
+                    else await signInAnonymously(auth);
+                } else if (vista === 'registro') {
                     if (uid) await crearPerfil();
                     else await signInAnonymously(auth);
                 } else if (vista === 'olvido') {
                     await sendPasswordResetEmail(auth, email);
-                    showToast('Si el correo tiene cuenta, recibirás un enlace');
-                    acciones.verAcceso('entrar');
+                    acciones.verAcceso('entrar', `Si ${email} tiene cuenta, te llegará un enlace en unos minutos. Revisa también la carpeta de spam.`);
                 } else {
-                    await signInWithEmailAndPassword(auth, email, pass);
+                    await signInWithEmailAndPassword(auth, email.includes('@') ? email : await correoPorNumero(valorTelefono('authEmail'), pass), pass);
                 }
             } catch (err) {
                 console.error(err);
                 datosRegistro = null;
+                datosSolicitud = null;
                 error(textoError(err));
                 btn.disabled = false;
             }
@@ -2190,12 +4020,44 @@
         /* ============================================================
            RENDERIZADO PRINCIPAL
            ============================================================ */
+        // Cambia el contenido sin tocar el video que alguien está viendo: moverlo lo reiniciaría
+        function pintar(html) {
+            const caja = $('appContent');
+            const viva = caja.querySelector(':scope > .reflexion:has(iframe)');
+            const molde = document.createElement('template');
+            molde.innerHTML = html;
+            const nueva = viva && molde.content.querySelector('.reflexion');
+            if (!nueva || nueva.dataset.video !== viva.dataset.video) {
+                caja.replaceChildren(molde.content);
+                return;
+            }
+            const cuadro = viva.querySelector('.video-cuadro');
+            cambiarAlrededor(viva, cuadro, nueva, nueva.querySelector('.video-cuadro'));
+            cambiarAlrededor(caja, viva, molde.content, nueva);
+        }
+
+        // Pone el contenido nuevo antes y después de un nodo que no se puede mover
+        function cambiarAlrededor(caja, fijo, contenido, lugar) {
+            [...caja.childNodes].forEach(n => { if (n !== fijo) n.remove(); });
+            let antes = true;
+            [...contenido.childNodes].forEach(n => {
+                if (n === lugar) antes = false;
+                else if (antes) fijo.before(n);
+                else caja.append(n);
+            });
+        }
+
         function render() {
             if (!perfil) return;
             if (perfil.rol === 'bloqueado') {
                 pantallaMensaje('Cuenta sin acceso', 'Un líder retiró el acceso de esta cuenta. Habla con tu organización si crees que es un error.', true);
                 return;
             }
+            if (sinClave()) {
+                if (!guardandoClave) pantallaClave();
+                return;
+            }
+            anotarCuenta(true);
             if (!canAccessTab(activeTab)) activeTab = 'comunidad';
             mostrarMarco(true);
             renderBanner();
@@ -2205,18 +4067,212 @@
                 proyectos: renderProyectos,
                 privada: renderPrivada,
                 preguntas: renderPreguntas,
+                oracion: renderOracion,
                 permisos: renderPermisos
             };
-            $('appContent').innerHTML = vistas[activeTab]();
+            if (activeTab === 'oracion' && state.oraciones.length) {
+                marcarVisto('oraciones', Math.max(...state.oraciones.map(ms)));
+                renderTabs();
+            }
+            const buscando = document.activeElement?.id === 'buscaPersona';
+            pintar(vistas[activeTab]());
+            avisarRolNuevo();
+            if ($('buscaPersona')) {
+                filtrarPersonas();
+                if (buscando) {
+                    $('buscaPersona').focus();
+                    $('buscaPersona').setSelectionRange(9999, 9999);
+                }
+            }
+        }
+
+        /* ============================================================
+           NOTIFICACIONES
+           La app avisa al servidor de Cloudflare y este decide a quién enviar
+           ============================================================ */
+        const HAY_AVISOS = typeof servidorAvisos !== 'undefined' && Boolean(servidorAvisos);
+        const push = () => window.Capacitor?.Plugins?.PushNotifications;
+        let tabPendiente = new URLSearchParams(location.search).get('ir');
+        let escuchandoPush = false;
+        let permisoAvisos = ''; // '' = no se sabe, 'preguntar', 'si', 'no', 'imposible'
+
+        // Pide algo de cuentas al servidor. Los errores salen con un código que textoError entiende
+        async function pedirCuenta(cuerpo) {
+            const fallo = code => Object.assign(new Error(code), { code });
+            if (!HAY_AVISOS) throw fallo('sin-servidor');
+            const token = cuerpo.tipo === 'entrar' ? '' : await auth.currentUser.getIdToken();
+            let r, datos;
+            try {
+                r = await fetch(servidorAvisos, {
+                    method: 'POST',
+                    headers: { authorization: 'Bearer ' + token, 'content-type': 'application/json' },
+                    body: JSON.stringify(cuerpo)
+                });
+                datos = await r.json();
+            } catch {
+                throw fallo('sin-servidor');
+            }
+            if (r.ok && datos.correo) return datos.correo;
+            throw fallo({ datos: 'invalid-credential', espera: 'too-many-requests', usado: 'email-already-in-use' }[datos.error] || 'sin-servidor');
+        }
+
+        const correoPorNumero = (telefono, clave) => pedirCuenta({ tipo: 'entrar', numero: claveTelefono(telefono), clave });
+
+        async function avisar(tipo, datos = {}) {
+            if (!HAY_AVISOS || !auth.currentUser) return;
+            try {
+                const token = await auth.currentUser.getIdToken();
+                let cuerpo = { tipo, ...datos };
+                for (let i = 0; i < 40; i++) {
+                    const r = await fetch(servidorAvisos, {
+                        method: 'POST',
+                        headers: { authorization: 'Bearer ' + token, 'content-type': 'application/json' },
+                        body: JSON.stringify(cuerpo),
+                        keepalive: true
+                    });
+                    const respuesta = await r.json();
+                    if (!r.ok || !respuesta.quedan) return respuesta;
+                    cuerpo = { tipo: 'seguir', clave: respuesta.clave };
+                }
+            } catch (err) {
+                console.warn('No se pudo enviar el aviso', err);
+            }
+        }
+
+        // Para usar después de guardar: lleva el id del documento nuevo
+        const avisarNuevo = tipo => ref => { if (ref?.id) avisar(tipo, { id: ref.id }); };
+
+        function irA(tab) {
+            tabPendiente = tab;
+            if (!perfil || !canAccessTab(tab)) return;
+            tabPendiente = null;
+            closeModal();
+            acciones.setTab(tab);
+        }
+
+        async function guardarAparato(token, plataforma) {
+            if (!uid || !token) return;
+            try { localStorage.setItem('aparato', token); } catch { /* sin copia local */ }
+            await setDoc(doc(db, 'dispositivos', token), { uid, plataforma, creado: serverTimestamp() }).catch(console.warn);
+        }
+
+        // pedir = true solo al tocar un botón: iPhone no permite preguntar de otra forma
+        async function activarAvisos(pedir) {
+            if (!HAY_AVISOS) return 'imposible';
+            if (ES_APK) {
+                if (!push()) return 'imposible';
+                let { receive } = await push().checkPermissions();
+                if (receive !== 'granted' && receive !== 'denied' && pedir) ({ receive } = await push().requestPermissions());
+                if (receive === 'denied') return 'no';
+                if (receive !== 'granted') return 'preguntar';
+                if (!escuchandoPush) {
+                    escuchandoPush = true;
+                    await push().createChannel({ id: 'avisos', name: 'Avisos', importance: 4 });
+                    push().addListener('registration', t => guardarAparato(t.value, 'android'));
+                    push().addListener('registrationError', console.warn);
+                }
+                await push().register();
+                return 'si';
+            }
+            if (!('Notification' in window) || !('serviceWorker' in navigator) || !('PushManager' in window)) return 'imposible';
+            let permiso = Notification.permission;
+            if (permiso === 'default' && pedir) permiso = await Notification.requestPermission();
+            if (permiso === 'denied') return 'no';
+            if (permiso !== 'granted') return 'preguntar';
+            if (!await isSupported()) return 'imposible';
+            await navigator.serviceWorker.register('sw.js');
+            const registro = await navigator.serviceWorker.ready;
+            await guardarAparato(await getToken(getMessaging(app), { vapidKey: claveWeb, serviceWorkerRegistration: registro }), 'web');
+            return 'si';
+        }
+
+        async function revisarAvisos(pedir) {
+            try {
+                permisoAvisos = await activarAvisos(pedir);
+            } catch (err) {
+                console.warn('Notificaciones', err);
+                permisoAvisos = 'imposible';
+            }
+            render();
+            return permisoAvisos;
+        }
+
+        // Al salir, este teléfono deja de recibir avisos de la cuenta
+        async function olvidarAparato() {
+            try {
+                const token = localStorage.getItem('aparato');
+                if (!token) return;
+                localStorage.removeItem('aparato');
+                // Sin internet no se queda esperando
+                await Promise.race([deleteDoc(doc(db, 'dispositivos', token)), new Promise(listo => setTimeout(listo, 3000))]);
+            } catch (err) {
+                console.warn(err);
+            }
+        }
+
+        const avisosDescartados = () => { try { return localStorage.getItem('sinAvisos') === '1'; } catch { return false; } };
+
+        const tarjetaAvisos = () => permisoAvisos === 'preguntar' && !avisosDescartados() ? `
+            <div class="card tarjeta-avisos">
+                <p class="card-body"><strong>¿Quieres recibir avisos?</strong> Te llegarán las reflexiones, los eventos nuevos y las respuestas a tus preguntas.</p>
+                <div class="btn-row">${boton('Activar avisos', 'btn-primary btn-sm', 'activarAvisos')}${boton('Ahora no', 'btn-outline btn-sm', 'descartarAvisos')}</div>
+            </div>` : '';
+
+        if (ES_APK) push()?.addListener?.('pushNotificationActionPerformed', e => irA(e.notification?.data?.tab || 'comunidad'));
+        else navigator.serviceWorker?.addEventListener('message', e => { if (e.data?.tab) irA(e.data.tab); });
+
+        /* ============================================================
+           BOTÓN ATRÁS DE ANDROID: cierra la ventana, vuelve a Inicio y al final sale
+           ============================================================ */
+        let avisoAtras = 0;
+
+        function botonAtras() {
+            if ($('modalBackdrop').classList.contains('open')) {
+                const escrito = [...$('modalBody').querySelectorAll('input:not([type=checkbox]):not([type=radio]):not([type=file]), textarea')].some(x => x.value !== x.defaultValue);
+                if (escrito && Date.now() - avisoAtras > 3000) {
+                    avisoAtras = Date.now();
+                    showToast('No has guardado. Pulsa atrás otra vez para cerrar.');
+                    return;
+                }
+                closeModal();
+            } else if (perfil && activeTab !== 'comunidad') {
+                acciones.setTab('comunidad');
+            } else if (!perfil && vistaAcceso !== 'registro' && $('authForm')) {
+                acciones.verAcceso('registro');
+            } else {
+                window.Capacitor?.Plugins?.App?.minimizeApp?.();
+            }
+        }
+        if (ES_APK) window.Capacitor.Plugins?.App?.addListener?.('backButton', botonAtras);
+        window.__atras = botonAtras;
+
+        /* ============================================================
+           AVISO DE VERSIÓN NUEVA (solo en la APK; la web se actualiza sola)
+           ============================================================ */
+        async function buscarVersionNueva() {
+            if (!ES_APK || typeof sitioWeb === 'undefined' || !sitioWeb) return;
+            try {
+                const leerVersion = async url => Number((await (await fetch(url, { cache: 'no-store' })).json()).version) || 0;
+                const [mia, publicada] = await Promise.all([leerVersion('version.json'), leerVersion(sitioWeb + '/version.json')]);
+                if (publicada <= mia) return;
+                $('versionNueva').innerHTML = `<div><span>Hay una versión nueva de la app.</span><a class="btn btn-dark btn-sm" href="${escapeHtml(sitioWeb)}/descargar.html" target="_blank" rel="noopener">Actualizar</a></div>`;
+                $('versionNueva').hidden = false;
+            } catch (err) {
+                console.warn('No se pudo revisar la versión', err);
+            }
         }
 
         /* ============================================================
            INICIO
            ============================================================ */
+        try { aplicarTema(JSON.parse(localStorage.getItem('tema'))); } catch { /* colores normales */ }
+        buscarVersionNueva();
+        document.addEventListener('visibilitychange', () => { if (!document.hidden) buscarVersionNueva(); });
+
         if (typeof firebaseConfig === 'undefined' || String(firebaseConfig.apiKey).includes('PEGA_AQUI')) {
             pantallaMensaje('Falta conectar Firebase', 'Pega los datos de tu proyecto en el archivo firebase-config.js. Los pasos están en README.md.', false);
         } else {
-            const app = initializeApp(firebaseConfig);
+            app = initializeApp(firebaseConfig);
             auth = initializeAuth(app, { persistence: [indexedDBLocalPersistence, browserLocalPersistence] });
             auth.languageCode = 'es';
             db = initializeFirestore(app, {
