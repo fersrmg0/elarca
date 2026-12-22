@@ -1,0 +1,159 @@
+rules_version = '2';
+
+// Permisos reales de ELARCA. Se aplican en el servidor de Google:
+// aunque alguien modifique la app, no puede saltárselos.
+service cloud.firestore {
+  match /databases/{database}/documents {
+
+    function conectado() {
+      return request.auth != null;
+    }
+    function perfil() {
+      return get(/databases/$(database)/documents/usuarios/$(request.auth.uid)).data;
+    }
+    function activo() {
+      return conectado() && perfil().rol in ['pastor', 'moderador', 'junta', 'coordinador', 'miembro'];
+    }
+    function esLider() {
+      return conectado() && perfil().rol in ['pastor', 'moderador'];
+    }
+    function esCoordinador() {
+      return conectado() && perfil().rol == 'coordinador';
+    }
+    function coordinadoresDe(proyecto) {
+      return get(/databases/$(database)/documents/proyectos/$(proyecto)).data.coordinadores;
+    }
+    function asignado(proyecto) {
+      return esCoordinador() && request.auth.uid in coordinadoresDe(proyecto);
+    }
+    function enJunta() {
+      return esLider()
+        || (conectado() && perfil().rol == 'junta')
+        || (esCoordinador() && perfil().privada == true);
+    }
+    function mensajeValido() {
+      return request.resource.data.keys().hasOnly(['uid', 'nombre', 'texto', 'creado'])
+        && request.resource.data.uid == request.auth.uid
+        && request.resource.data.nombre == perfil().nombre
+        && textoValido(request.resource.data.texto, 1000)
+        && request.resource.data.creado == request.time;
+    }
+    function cambios() {
+      return request.resource.data.diff(resource.data).affectedKeys();
+    }
+    function textoValido(valor, maximo) {
+      return valor is string && valor.size() > 0 && valor.size() <= maximo;
+    }
+
+    function personaValida() {
+      return textoValido(request.resource.data.nombre, 80)
+        && textoValido(request.resource.data.telefono, 30)
+        && request.resource.data.email is string
+        && request.resource.data.email.size() <= 120;
+    }
+
+    // Datos públicos de la organización (nombre, logo, dirección): se ven en la pantalla de entrada
+    match /config/{id} {
+      allow get: if true;
+      allow create: if esLider();
+      allow update: if esLider()
+        && request.resource.data.get('logo', '').size() <= 350000
+        && (perfil().rol == 'moderador' || !cambios().hasAny(['pastorTitle']));
+    }
+
+    // Comunidad: la ven todos los miembros, la cambian los líderes
+    match /eventos/{id} {
+      allow read: if activo();
+      allow write: if esLider();
+    }
+    match /horarios/{id} {
+      allow read: if activo();
+      allow write: if esLider();
+    }
+
+    // Proyectos: los líderes todo. El coordinador ve los suyos y solo cambia
+    // las tareas terminadas, su avance y el aviso de "listo para revisar"
+    match /proyectos/{id} {
+      function esMio() {
+        return esCoordinador() && request.auth.uid in resource.data.coordinadores;
+      }
+      function avanceValido() {
+        return cambios().hasOnly(['hechas', 'avance', 'estado'])
+          && resource.data.estado != 'terminado'
+          && request.resource.data.estado in ['asignado', 'desarrollo', 'revision']
+          && request.resource.data.hechas is list
+          && request.resource.data.hechas.size() <= 100
+          && request.resource.data.avance is string
+          && request.resource.data.avance.size() <= 3000;
+      }
+      allow read: if esLider() || esMio();
+      allow create, delete: if esLider();
+      allow update: if esLider() || (esMio() && avanceValido());
+    }
+
+    // Mensajes de cada proyecto: líderes y coordinadores asignados
+    match /proyectos/{proyecto}/mensajes/{id} {
+      allow read: if esLider() || asignado(proyecto);
+      allow create: if (esLider() || asignado(proyecto)) && mensajeValido();
+    }
+
+    // Junta Directiva: líderes, Junta y coordinadores que también son de la Junta
+    match /privados/{id} {
+      allow read: if enJunta();
+      allow create: if enJunta()
+        && request.resource.data.agregadoPor == perfil().nombre
+        && request.resource.data.creado == request.time;
+      allow update: if enJunta() && !cambios().hasAny(['agregadoPor', 'creado']);
+      allow delete: if esLider();
+    }
+    match /junta/{canal}/mensajes/{id} {
+      allow read: if enJunta();
+      allow create: if enJunta() && mensajeValido();
+    }
+
+    // Preguntas: cada persona ve las suyas; los líderes ven y responden todas
+    match /preguntas/{id} {
+      allow read: if esLider() || (activo() && resource.data.uid == request.auth.uid);
+      allow create: if activo()
+        && request.resource.data.keys().hasOnly(['uid', 'from', 'topic', 'question', 'resolved', 'reply', 'creado'])
+        && request.resource.data.uid == request.auth.uid
+        && request.resource.data.from == perfil().nombre
+        && textoValido(request.resource.data.topic, 300)
+        && textoValido(request.resource.data.question, 2000)
+        && request.resource.data.resolved == false
+        && request.resource.data.reply == ''
+        && request.resource.data.creado == request.time;
+      allow update: if esLider() && cambios().hasOnly(['reply', 'resolved']);
+      allow delete: if esLider();
+    }
+
+    // Usuarios: todos empiezan como "miembro"; solo un líder cambia permisos
+    match /usuarios/{uid} {
+      allow get: if conectado() && (request.auth.uid == uid || esLider());
+      allow list: if esLider();
+      allow create: if conectado()
+        && request.auth.uid == uid
+        && request.resource.data.keys().hasOnly(['nombre', 'telefono', 'email', 'rol', 'privada', 'creado'])
+        && personaValida()
+        && request.resource.data.rol == 'miembro'
+        && request.resource.data.privada == false
+        && request.resource.data.creado == request.time;
+      // Cada persona corrige solo sus propios datos
+      allow update: if activo()
+        && request.auth.uid == uid
+        && cambios().hasOnly(['nombre', 'telefono', 'email'])
+        && personaValida();
+      allow delete: if esLider()
+        && request.auth.uid != uid
+        && (perfil().rol == 'pastor' || resource.data.rol != 'pastor');
+      // Nadie cambia su propio rol, y solo un pastor puede nombrar o cambiar a otro pastor
+      allow update: if esLider()
+        && request.auth.uid != uid
+        && cambios().hasOnly(['rol', 'privada'])
+        && request.resource.data.rol in ['pastor', 'moderador', 'junta', 'coordinador', 'miembro', 'bloqueado']
+        && request.resource.data.privada is bool
+        && (perfil().rol == 'pastor'
+          || (resource.data.rol != 'pastor' && request.resource.data.rol != 'pastor'));
+    }
+  }
+}

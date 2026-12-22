@@ -1,0 +1,2237 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+    <title>ELARCA</title>
+    <style>
+        :root {
+            --bg: #f3f5f8;
+            --surface: #ffffff;
+            --surface-soft: #f8fafc;
+            --ink: #0f172a;
+            --muted: #556277;
+            --border: #dfe5ee;
+            --navy: #0b1f3a;
+            --navy-2: #1b3558;
+            --hero-2: #1f4272;
+            --accent: #8a5a00;
+            --accent-hover: #6f4800;
+            --accent-soft: #fdf3dc;
+            --gold: #b45309;
+            --gold-soft: #fef3c7;
+            --success: #0f766e;
+            --success-soft: #ccfbf1;
+            --danger: #b91c1c;
+            --danger-soft: #fee2e2;
+            --radius-lg: 18px;
+            --radius-md: 12px;
+            --radius-sm: 9px;
+            --shadow: 0 2px 10px rgba(15, 23, 42, 0.05);
+            --shadow-lg: 0 18px 40px rgba(15, 23, 42, 0.22);
+        }
+
+        * {
+            box-sizing: border-box;
+        }
+
+        body {
+            margin: 0;
+            font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Inter, Helvetica, Arial, sans-serif;
+            background: var(--bg);
+            color: var(--ink);
+            line-height: 1.5;
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+        }
+
+        /* Top bar */
+        .topbar {
+            position: sticky;
+            top: 0;
+            z-index: 30;
+            background: var(--navy);
+            color: #ffffff;
+            border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+        }
+
+        .topbar-inner {
+            max-width: 1120px;
+            margin: 0 auto;
+            padding: 12px 18px;
+            display: flex;
+            flex-wrap: wrap;
+            align-items: center;
+            justify-content: space-between;
+            gap: 12px;
+        }
+
+        .brand {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+        }
+
+        .brand-badge {
+            width: 40px;
+            height: 40px;
+            border-radius: 11px;
+            background: rgba(251, 191, 36, 0.16);
+            border: 1px solid rgba(251, 191, 36, 0.45);
+            color: #fde68a;
+            display: grid;
+            place-items: center;
+            font-weight: 800;
+            font-size: 15px;
+            letter-spacing: 0.5px;
+            flex-shrink: 0;
+        }
+
+        .brand-title {
+            margin: 0;
+            font-size: 18px;
+            font-weight: 800;
+            letter-spacing: -0.01em;
+        }
+
+        .brand-sub {
+            margin: 0;
+            font-size: 12px;
+            color: #cbd5e1;
+        }
+
+        .role-switcher {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            flex-wrap: wrap;
+        }
+
+        .role-label {
+            font-size: 12px;
+            font-weight: 700;
+            color: #cbd5e1;
+        }
+
+        .role-select {
+            background: var(--navy-2);
+            color: #ffffff;
+            border: 1px solid rgba(255, 255, 255, 0.22);
+            border-radius: var(--radius-sm);
+            padding: 8px 12px;
+            font-size: 13px;
+            font-weight: 700;
+            cursor: pointer;
+            outline: none;
+        }
+
+        .role-select:focus {
+            border-color: #fbbf24;
+        }
+
+        /* Main container */
+        .container {
+            max-width: 1120px;
+            width: 100%;
+            margin: 0 auto;
+            padding: 20px 18px 40px;
+            flex: 1;
+        }
+
+        .role-banner {
+            background: var(--surface);
+            border: 1px solid var(--border);
+            border-radius: var(--radius-md);
+            padding: 12px 16px;
+            margin-bottom: 14px;
+            box-shadow: var(--shadow);
+            display: flex;
+            flex-wrap: wrap;
+            align-items: center;
+            justify-content: space-between;
+            gap: 10px;
+        }
+
+        .role-banner-left {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            flex-wrap: wrap;
+        }
+
+        .pill {
+            display: inline-flex;
+            align-items: center;
+            padding: 4px 11px;
+            border-radius: 999px;
+            font-size: 12px;
+            font-weight: 800;
+            background: var(--accent-soft);
+            color: var(--accent);
+        }
+
+        .pill-gold {
+            background: var(--gold-soft);
+            color: var(--gold);
+        }
+
+        .role-desc {
+            font-size: 13px;
+            color: var(--muted);
+        }
+
+        .address-tag {
+            font-size: 12px;
+            font-weight: 700;
+            color: var(--muted);
+        }
+
+        /* Navigation tabs */
+        .nav-tabs {
+            display: flex;
+            gap: 8px;
+            overflow-x: auto;
+            padding-bottom: 4px;
+            margin-bottom: 18px;
+        }
+
+        .nav-btn {
+            background: var(--surface);
+            color: var(--muted);
+            border: 1px solid var(--border);
+            border-radius: var(--radius-md);
+            padding: 10px 15px;
+            font-size: 13px;
+            font-weight: 700;
+            cursor: pointer;
+            white-space: nowrap;
+            display: inline-flex;
+            align-items: center;
+            gap: 7px;
+            transition: background 0.15s ease, color 0.15s ease, border-color 0.15s ease;
+        }
+
+        .nav-btn:hover {
+            color: var(--ink);
+            background: var(--surface-soft);
+        }
+
+        .nav-btn.active {
+            background: var(--navy);
+            color: #ffffff;
+            border-color: var(--navy);
+        }
+
+        .badge-count {
+            background: var(--danger);
+            color: #ffffff;
+            font-size: 11px;
+            font-weight: 800;
+            padding: 1px 7px;
+            border-radius: 999px;
+        }
+
+        /* Cards & Sections */
+        .hero-box {
+            background: linear-gradient(135deg, var(--navy) 0%, var(--hero-2) 100%);
+            color: #ffffff;
+            border-radius: var(--radius-lg);
+            padding: 22px;
+            margin-bottom: 20px;
+            box-shadow: var(--shadow);
+        }
+
+        .hero-kicker {
+            display: inline-block;
+            font-size: 11px;
+            font-weight: 800;
+            letter-spacing: 0.06em;
+            text-transform: uppercase;
+            background: rgba(255, 255, 255, 0.15);
+            padding: 4px 10px;
+            border-radius: 999px;
+            margin-bottom: 8px;
+        }
+
+        .hero-title {
+            margin: 0 0 4px;
+            font-size: 22px;
+            font-weight: 800;
+        }
+
+        .hero-sub {
+            margin: 0 0 16px;
+            font-size: 14px;
+            color: rgba(255, 255, 255, 0.88);
+        }
+
+        .featured-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+            gap: 14px;
+        }
+
+        .featured-card {
+            background: rgba(255, 255, 255, 0.12);
+            border: 1px solid rgba(255, 255, 255, 0.22);
+            border-radius: var(--radius-md);
+            padding: 16px;
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+            gap: 12px;
+        }
+
+        .featured-date {
+            font-size: 12px;
+            font-weight: 800;
+            color: #fde68a;
+        }
+
+        .featured-name {
+            margin: 4px 0 6px;
+            font-size: 18px;
+            font-weight: 800;
+            color: #ffffff;
+        }
+
+        .featured-text {
+            margin: 0;
+            font-size: 13px;
+            color: rgba(255, 255, 255, 0.9);
+        }
+
+        .section-header {
+            display: flex;
+            flex-wrap: wrap;
+            align-items: center;
+            justify-content: space-between;
+            gap: 10px;
+            margin-bottom: 14px;
+        }
+
+        .section-title {
+            margin: 0;
+            font-size: 19px;
+            font-weight: 800;
+        }
+
+        .section-sub {
+            margin: 2px 0 0;
+            font-size: 13px;
+            color: var(--muted);
+        }
+
+        .card {
+            background: var(--surface);
+            border: 1px solid var(--border);
+            border-radius: var(--radius-lg);
+            padding: 18px;
+            margin-bottom: 14px;
+            box-shadow: var(--shadow);
+        }
+
+        .card-title {
+            margin: 6px 0 6px;
+            font-size: 17px;
+            font-weight: 800;
+        }
+
+        .card-body {
+            margin: 0;
+            font-size: 14px;
+            color: #334155;
+        }
+
+        .card-footer {
+            margin-top: 14px;
+            padding-top: 12px;
+            border-top: 1px solid var(--border);
+            display: flex;
+            flex-wrap: wrap;
+            align-items: center;
+            justify-content: space-between;
+            gap: 10px;
+        }
+
+        .grid-2 {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+            gap: 14px;
+        }
+
+        /* Horarios */
+        .sch-head, .sch-foot { display: flex; align-items: center; justify-content: space-between; gap: 10px; }
+        .sch-day { display: grid; grid-template-columns: 82px minmax(0, 1fr); gap: 10px; padding: 9px 0; border-bottom: 1px solid var(--border); }
+        .sch-head + .sch-day { margin-top: 6px; }
+        .sch-day h3 { margin: 0; font-size: 14px; font-weight: 800; color: var(--navy); }
+        .sch-day ul { list-style: none; margin: 0; padding: 0; display: grid; gap: 6px; }
+        .sch-day li { display: flex; align-items: baseline; gap: 10px; font-size: 14px; }
+        .sch-name { flex: 1; min-width: 0; color: #334155; overflow-wrap: anywhere; }
+        .sch-time { white-space: nowrap; font-weight: 700; font-variant-numeric: tabular-nums; }
+        .sch-foot { padding-top: 12px; font-size: 13px; color: var(--muted); }
+        .sch-edit { display: flex; align-items: center; justify-content: space-between; gap: 12px; padding: 10px 0; border-bottom: 1px solid var(--border); font-size: 14px; }
+        .sch-edit > div { min-width: 0; overflow-wrap: anywhere; }
+
+        .aviso { flex: 1 1 100%; display: flex; align-items: center; justify-content: space-between; gap: 12px; padding: 10px 12px; border-radius: var(--radius-sm); background: var(--gold-soft); color: #713f12; font-size: 13px; }
+        .aviso .btn { flex-shrink: 0; }
+
+        /* Navegación con iconos */
+        .nav-btn { position: relative; }
+        .nav-btn svg { width: 20px; height: 20px; fill: none; stroke: currentColor; stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; }
+        @media (max-width: 700px) {
+            main.container { padding-bottom: 100px; }
+            .nav-tabs {
+                position: fixed; left: 0; right: 0; bottom: 0; z-index: 25; margin: 0; gap: 0;
+                display: grid; grid-auto-flow: column; grid-auto-columns: minmax(0, 1fr);
+                background: var(--surface); border-top: 1px solid var(--border); overflow: visible;
+                padding: 6px 4px calc(6px + var(--safe-area-inset-bottom, env(safe-area-inset-bottom, 0px)));
+            }
+            .nav-btn, .nav-btn:hover { flex-direction: column; justify-content: center; gap: 3px; min-height: 50px; padding: 5px 2px; border: 0; background: none; font-size: 12px; border-radius: 10px; }
+            .nav-btn.active { background: var(--accent-soft); color: var(--accent); }
+            .nav-btn .badge-count { position: absolute; top: 2px; left: calc(50% + 6px); }
+            .toast { bottom: calc(82px + var(--safe-area-inset-bottom, env(safe-area-inset-bottom, 0px))); }
+        }
+        .punto { width: 9px; height: 9px; border-radius: 50%; background: var(--danger); flex: none; }
+        .nav-btn .punto { position: absolute; top: 5px; left: calc(50% + 9px); }
+
+        /* Logo de la organización */
+        .brand-badge { overflow: hidden; }
+        .brand-badge.con-logo { background: var(--navy); border-color: rgba(255, 255, 255, 0.25); }
+        .brand-badge.con-logo.fondo-claro { background: #ffffff; }
+        .brand-badge img { width: 100%; height: 100%; object-fit: contain; padding: 3px; display: block; }
+        .brand-title { line-height: 1.2; overflow-wrap: anywhere; }
+        .logo-campo { display: flex; align-items: center; gap: 14px; margin-bottom: 14px; }
+        .logo-campo > div:last-child { min-width: 0; }
+        .logo-campo label { display: block; font-size: 12px; font-weight: 700; margin-bottom: 5px; }
+        .logo-campo input { max-width: 100%; font-size: 13px; }
+        .logo-grande { width: 84px; height: 84px; font-size: 26px; background: var(--navy); }
+
+        /* Saludo */
+        .role-banner { background: none; border: 0; box-shadow: none; padding: 2px 0 0; }
+
+        /* Eventos */
+        .ev { display: grid; grid-template-columns: 58px minmax(0, 1fr); gap: 14px; }
+        .ev + .ev { margin-top: 14px; padding-top: 14px; border-top: 1px solid var(--border); }
+        .ev-date { align-self: start; text-align: center; border-radius: var(--radius-md); background: var(--navy); color: #ffffff; padding: 7px 0 8px; line-height: 1.1; }
+        .ev-date b { display: block; font-size: 24px; color: #fde68a; }
+        .ev-date span { font-size: 12px; font-weight: 700; }
+        .ev h3 { margin: 0; font-size: 17px; line-height: 1.25; overflow-wrap: anywhere; }
+        .ev-meta { margin: 2px 0 6px; font-size: 13px; color: var(--muted); }
+        .ev .btn-row { margin-top: 10px; }
+        .ev.pasado { opacity: 0.65; }
+        .hero-box .ev { grid-template-columns: 74px minmax(0, 1fr); }
+        .hero-box .ev-date { background: #fde68a; color: #0b1f3a; padding: 10px 0 11px; }
+        .hero-box .ev-date b { color: #0b1f3a; font-size: 32px; }
+        .hero-box .ev h3 { font-size: 22px; }
+        .hero-box .ev-meta, .hero-box .card-body { color: rgba(255, 255, 255, 0.9); }
+        .hero-box .hero-kicker { background: none; padding: 0; margin-bottom: 12px; text-transform: none; letter-spacing: 0; font-size: 14px; }
+
+        /* Proyectos y Junta */
+        .pill.gris { background: #e8ecf2; color: #475569; }
+        .pill.azul { background: #dbeafe; color: #1e40af; }
+        .pill.verde { background: var(--success-soft); color: var(--success); }
+        .pill.rojo { background: var(--danger-soft); color: var(--danger); }
+        .datos { margin: 12px 0 0; display: grid; grid-template-columns: repeat(auto-fit, minmax(230px, 1fr)); gap: 8px 18px; }
+        .datos dt { font-size: 12px; color: var(--muted); }
+        .datos dd { margin: 0; font-size: 14px; font-weight: 600; white-space: pre-line; overflow-wrap: anywhere; }
+        .sub { margin: 16px 0 6px; font-size: 14px; }
+        .sub span { font-weight: 500; color: var(--muted); }
+        .tarea { display: flex; align-items: flex-start; gap: 10px; padding: 8px 0; font-size: 14px; cursor: pointer; }
+        .tarea input { width: 20px; height: 20px; margin: 0; flex: none; accent-color: var(--accent); }
+        .tarea span { overflow-wrap: anywhere; min-width: 0; }
+        .tarea:has(input:checked:disabled) span, article .tarea:has(input:checked) span { color: var(--muted); text-decoration: line-through; }
+        .falta { margin: 12px 0 0; padding: 9px 12px; border-radius: var(--radius-sm); background: var(--gold-soft); color: #713f12; font-size: 13px; }
+        .opciones { border: 1px solid var(--border); border-radius: var(--radius-sm); padding: 4px 12px 6px; min-width: 0; }
+        .opciones legend { font-size: 12px; font-weight: 700; padding: 0 4px; }
+        .field.opciones .tarea { display: flex; margin: 0; font-size: 14px; font-weight: 500; }
+        .plegado { margin-top: 18px; }
+        .plegado summary { cursor: pointer; font-weight: 700; padding: 10px 0; }
+        .dos .field { display: flex; flex-direction: column; justify-content: flex-end; }
+
+        /* Mensajes */
+        .chat { display: grid; gap: 10px; min-height: 160px; align-content: start; }
+        .msg { justify-self: start; max-width: 86%; padding: 9px 12px; border-radius: 14px 14px 14px 4px; background: #eef1f6; font-size: 14px; white-space: pre-line; overflow-wrap: anywhere; }
+        .msg.mio { justify-self: end; background: var(--navy); color: #ffffff; border-radius: 14px 14px 4px 14px; }
+        .msg small { display: block; font-size: 12px; opacity: 0.8; }
+        #chatForm { display: flex; gap: 8px; width: 100%; }
+        #chatForm .input { flex: 1; min-width: 0; }
+
+        /* Permisos */
+        .btn.btn-link { background: none; color: var(--danger); padding: 4px 0; }
+        .role-group { margin: 20px 0 10px; font-size: 15px; font-weight: 800; }
+        .role-group span { color: var(--muted); font-weight: 600; }
+
+        /* Buttons */
+        .btn {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: 6px;
+            padding: 8px 14px;
+            border-radius: var(--radius-sm);
+            font-size: 13px;
+            font-weight: 700;
+            border: 1px solid transparent;
+            cursor: pointer;
+            transition: background 0.15s ease, opacity 0.15s ease;
+        }
+
+        .btn-primary {
+            background: var(--accent);
+            color: #ffffff;
+        }
+
+        .btn-primary:hover {
+            background: var(--accent-hover);
+        }
+
+        .btn-dark {
+            background: var(--navy);
+            color: #ffffff;
+        }
+
+        .btn-dark:hover {
+            background: var(--navy-2);
+        }
+
+        .btn-soft {
+            background: var(--accent-soft);
+            color: var(--accent);
+            border-color: transparent;
+        }
+
+        .btn-soft:hover {
+            background: var(--accent-soft); filter: brightness(0.96);
+        }
+
+        .btn-light-pill {
+            background: #ffffff;
+            color: var(--navy);
+            border-color: transparent;
+        }
+
+        .btn-light-pill:hover {
+            background: #eff6ff;
+        }
+
+        .btn-outline {
+            background: var(--surface);
+            color: var(--ink);
+            border-color: var(--border);
+        }
+
+        .btn-outline:hover {
+            background: var(--surface-soft);
+        }
+
+        .btn-success {
+            background: var(--success-soft);
+            color: var(--success);
+            border-color: #99f6e4;
+        }
+
+        .btn-danger {
+            background: var(--danger-soft);
+            color: var(--danger);
+            border-color: #fecaca;
+        }
+
+        .btn-sm {
+            padding: 6px 11px;
+            font-size: 12px;
+        }
+
+        /* Project & Private blocks */
+        .split-box {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+            gap: 12px;
+            margin: 12px 0;
+        }
+
+        .subpanel {
+            background: var(--surface-soft);
+            border: 1px solid var(--border);
+            border-radius: var(--radius-md);
+            padding: 13px;
+        }
+
+        .subpanel-head {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 8px;
+            margin-bottom: 6px;
+        }
+
+        .subpanel-label {
+            font-size: 11px;
+            font-weight: 800;
+            text-transform: uppercase;
+            letter-spacing: 0.04em;
+            color: var(--muted);
+        }
+
+        .progress-wrap {
+            background: #e2e8f0;
+            height: 8px;
+            border-radius: 999px;
+            overflow: hidden;
+            margin-top: 8px;
+        }
+
+        .progress-bar {
+            height: 100%;
+            background: var(--accent);
+            border-radius: 999px;
+            transition: width 0.2s ease;
+        }
+
+        .item-row {
+            background: var(--surface-soft);
+            border: 1px solid var(--border);
+            border-radius: var(--radius-md);
+            padding: 12px 14px;
+            margin-top: 10px;
+            display: flex;
+            flex-wrap: wrap;
+            align-items: flex-start;
+            justify-content: space-between;
+            gap: 10px;
+        }
+
+        .item-row.done {
+            background: #f0fdfa;
+            border-color: #99f6e4;
+        }
+
+        .reply-box {
+            margin-top: 10px;
+            padding: 11px 13px;
+            border-radius: var(--radius-sm);
+            background: #f0fdfa;
+            border: 1px solid #99f6e4;
+            font-size: 13px;
+            color: #134e4a;
+        }
+
+        .check-chip {
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+            background: var(--surface-soft);
+            border: 1px solid var(--border);
+            border-radius: var(--radius-sm);
+            padding: 6px 10px;
+            font-size: 12px;
+            font-weight: 700;
+            cursor: pointer;
+        }
+
+        /* Forms & Modal */
+        .field {
+            margin-bottom: 12px;
+        }
+
+        .field label {
+            display: block;
+            font-size: 12px;
+            font-weight: 700;
+            margin-bottom: 5px;
+            color: var(--ink);
+        }
+
+        .input, .textarea, .select-input {
+            width: 100%;
+            padding: 9px 12px;
+            border: 1px solid #cbd5e1;
+            border-radius: var(--radius-sm);
+            font-size: 14px;
+            font-family: inherit;
+            color: var(--ink);
+            background: #ffffff;
+        }
+
+        .input[readonly] {
+            background: var(--surface-soft);
+            color: var(--muted);
+        }
+
+        .textarea {
+            min-height: 92px;
+            resize: vertical;
+        }
+
+        .inline-form {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 8px;
+            max-width: 480px;
+        }
+
+        .inline-form .input {
+            flex: 1 1 200px;
+        }
+
+        .modal-backdrop {
+            position: fixed;
+            inset: 0;
+            z-index: 50;
+            background: rgba(15, 23, 42, 0.58);
+            display: none;
+            align-items: center;
+            justify-content: center;
+            padding: 16px;
+        }
+
+        .modal-backdrop.open {
+            display: flex;
+        }
+
+        .modal-dialog {
+            background: var(--surface);
+            border: 1px solid var(--border);
+            border-radius: var(--radius-lg);
+            box-shadow: var(--shadow-lg);
+            width: 100%;
+            max-width: 520px;
+            overflow: hidden;
+        }
+
+        .modal-header {
+            padding: 15px 18px;
+            border-bottom: 1px solid var(--border);
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 10px;
+        }
+
+        .modal-title {
+            margin: 0;
+            font-size: 16px;
+            font-weight: 800;
+        }
+
+        .modal-close {
+            background: transparent;
+            border: none;
+            font-size: 20px;
+            line-height: 1;
+            color: var(--muted);
+            cursor: pointer;
+            padding: 4px 8px;
+            border-radius: var(--radius-sm);
+        }
+
+        .modal-close:hover {
+            background: var(--surface-soft);
+            color: var(--ink);
+        }
+
+        .modal-body {
+            padding: 18px;
+            max-height: 70vh;
+            overflow-y: auto;
+        }
+
+        .modal-footer {
+            padding: 12px 18px;
+            background: var(--surface-soft);
+            border-top: 1px solid var(--border);
+            display: flex;
+            justify-content: flex-end;
+            gap: 8px;
+        }
+
+        .toast {
+            position: fixed;
+            bottom: 18px;
+            left: 50%;
+            transform: translateX(-50%);
+            z-index: 60;
+            background: var(--navy);
+            color: #ffffff;
+            padding: 9px 16px;
+            border-radius: 999px;
+            font-size: 13px;
+            font-weight: 700;
+            box-shadow: var(--shadow-lg);
+            display: none;
+        }
+
+        .toast.show {
+            display: block;
+        }
+
+        @media (max-width: 600px) {
+            .container {
+                padding: 14px 12px 32px;
+            }
+            .card, .hero-box {
+                padding: 15px;
+            }
+        }
+
+        html { scroll-padding: 80px 0 90px; }
+        .toast { pointer-events: none; }
+
+        /* Zona segura del teléfono (barra de estado y botones) */
+        .topbar { padding-top: var(--safe-area-inset-top, env(safe-area-inset-top, 0px)); }
+        body { padding-bottom: var(--safe-area-inset-bottom, env(safe-area-inset-bottom, 0px)); }
+        .modal-backdrop {
+            padding-top: calc(16px + var(--safe-area-inset-top, env(safe-area-inset-top, 0px)));
+            padding-bottom: calc(16px + var(--safe-area-inset-bottom, env(safe-area-inset-bottom, 0px)));
+        }
+        .toast {
+            bottom: calc(18px + var(--safe-area-inset-bottom, env(safe-area-inset-bottom, 0px)));
+            max-width: calc(100vw - 32px);
+            text-align: center;
+            border-radius: var(--radius-md);
+        }
+
+        /* Cuenta y acceso */
+        .btn-topbar {
+            background: var(--navy-2);
+            color: #ffffff;
+            border-color: rgba(255, 255, 255, 0.22);
+        }
+        .auth-wrap { max-width: 420px; margin: 24px auto; }
+        .auth-wrap .btn { width: 100%; padding: 12px 14px; font-size: 14px; }
+        .auth-links { display: grid; gap: 8px; margin-top: 10px; }
+        .auth-error { color: var(--danger); font-size: 13px; font-weight: 700; margin: 0 0 10px; }
+        .card > div + .card-body { margin-top: 10px; }
+        .dos { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; }
+        .btn-row { display: flex; gap: 6px; flex-wrap: wrap; }
+        .btn-light { background: rgba(255, 255, 255, 0.16); color: #ffffff; border-color: rgba(255, 255, 255, 0.35); }
+        .break { overflow-wrap: anywhere; }
+        .card-body, .featured-text, .reply-box { white-space: pre-line; overflow-wrap: anywhere; }
+        [hidden] { display: none !important; }
+        button:focus-visible, input:focus-visible, select:focus-visible, textarea:focus-visible {
+            outline: 3px solid #fbbf24;
+            outline-offset: 1px;
+        }
+        @media (max-width: 600px) {
+            .input, .textarea, .select-input { font-size: 16px; }
+        }
+    </style>
+</head>
+<body>
+    <header class="topbar">
+        <div class="topbar-inner">
+            <div class="brand">
+                <div id="brandBadge" class="brand-badge">C</div>
+                <div>
+                    <h1 id="brandTitle" class="brand-title">ELARCA</h1>
+                    <p id="brandSub" class="brand-sub"></p>
+                </div>
+            </div>
+            <button id="cuentaBtn" type="button" class="btn btn-topbar btn-sm" data-accion="openAccountModal" hidden>Mi cuenta</button>
+        </div>
+    </header>
+
+    <main class="container">
+        <div id="roleBanner" class="role-banner" hidden></div>
+        <nav id="navTabs" class="nav-tabs" aria-label="Secciones" hidden></nav>
+        <div id="appContent"><div class="card"><p class="card-body">Cargando…</p></div></div>
+    </main>
+
+    <div id="modalBackdrop" class="modal-backdrop">
+        <div class="modal-dialog" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
+            <div class="modal-header">
+                <h2 id="modalTitle" class="modal-title"></h2>
+                <button type="button" class="modal-close" data-accion="cerrarModal" aria-label="Cerrar">&times;</button>
+            </div>
+            <div id="modalBody" class="modal-body"></div>
+            <div id="modalFooter" class="modal-footer"></div>
+        </div>
+    </div>
+
+    <div id="toast" class="toast" role="status"></div>
+
+    <script src="firebase-config.js"></script>
+    <script type="module">
+        import {
+            initializeApp, initializeAuth, indexedDBLocalPersistence, browserLocalPersistence,
+            onAuthStateChanged, signInAnonymously, signInWithEmailAndPassword,
+            linkWithCredential, EmailAuthProvider,
+            sendPasswordResetEmail, signOut,
+            initializeFirestore, persistentLocalCache, persistentMultipleTabManager,
+            collection, doc, onSnapshot, setDoc, addDoc, updateDoc, deleteDoc, runTransaction,
+            query, where, orderBy, limit, serverTimestamp, arrayUnion, arrayRemove, terminate, clearIndexedDbPersistence
+        } from './firebase.js';
+
+        /* ============================================================
+           UTILIDADES
+           ============================================================ */
+        const APP = 'ELARCA'; // nombre de la app
+        const $ = id => document.getElementById(id);
+
+        function escapeHtml(value) {
+            return String(value ?? '')
+                .replace(/&/g, '&amp;')
+                .replace(/</g, '&lt;')
+                .replace(/>/g, '&gt;')
+                .replace(/"/g, '&quot;')
+                .replace(/'/g, '&#39;');
+        }
+
+        // Crea un botón: accion = función que ejecuta, args = datos que recibe
+        function boton(texto, clase, accion, ...args) {
+            return `<button type="button" class="btn ${clase}" data-accion="${accion}" data-args="${escapeHtml(JSON.stringify(args))}">${escapeHtml(texto)}</button>`;
+        }
+
+        const valor = id => ($(id)?.value || '').trim();
+        const PREGUNTAR = 'Preguntar / Pedir más información';
+
+        /* ============================================================
+           ESTADO (todo llega de Firebase en tiempo real)
+           ============================================================ */
+        const ROLES = {
+            pastor: 'Pastor',
+            moderador: 'Moderador',
+            junta: 'Junta Directiva',
+            coordinador: 'Coordinador',
+            miembro: 'Miembro General',
+            bloqueado: 'Sin acceso'
+        };
+
+        const estadoVacio = () => ({
+            config: { pastorTitle: 'Pastor', churchAddress: '', orgName: '', logo: '', logoFondo: '' },
+            eventos: [],
+            horarios: [],
+            proyectos: [],
+            privados: [],
+            preguntas: [],
+            usuarios: [],
+            ultimos: {}   // último mensaje de cada conversación
+        });
+
+        let state = estadoVacio();
+        let perfil = null;          // datos del usuario conectado
+        let uid = null;
+        let activeTab = 'comunidad';
+        let vistaAcceso = 'registro'; // registro | entrar | olvido
+        let datosRegistro = null;   // nombre, teléfono y correo mientras se registra
+        let auth = null;
+        let db = null;
+
+        /* ============================================================
+           CONTENIDO INICIAL (se carga una sola vez, cuando entra el primer pastor)
+           ============================================================ */
+        const PROYECTO_VACIO = {
+            fecha: '', hora: '', lugar: '', limite: '', presupuesto: '',
+            tareas: [], hechas: [], coordinadores: [], coordNombres: [],
+            avance: '', estado: 'asignado', asignadoPor: '', asignadoEl: null
+        };
+
+        const CONTENIDO_INICIAL = {
+            config: {
+                general: { pastorTitle: 'Pastor', churchAddress: '221 High Street, NE8 1AS', orgName: 'Jesucristo es el Camino' }
+            },
+            eventos: {
+                aniversario: { orden: 1, fecha: '2026-12-27', hora: '', tipo: 'Evento', title: '6to Aniversario', description: 'Celebración especial de nuestro 6to aniversario congregacional.' },
+                santacena: { orden: 2, fecha: '2026-12-27', hora: '', tipo: 'Evento', title: 'Santa Cena', description: 'Servicio especial de comunión y participación en la Santa Cena.' }
+            },
+            horarios: {
+                viernes: { orden: 1, day: 'Viernes', service: 'Oración', time: '7pm – 9pm' },
+                sabados: { orden: 2, day: 'Sábados', service: 'Alabanza y Predicación', time: '6pm – 8pm' },
+                domingos: { orden: 3, day: 'Domingos', service: 'Alabanza y Predicación', time: '10am – 12pm' },
+                ninos: { orden: 4, day: 'Domingos', service: 'Enseñanza para niños (3 a 8 años)', time: '11am – 12pm' }
+            },
+            proyectos: {
+                hombres: { ...PROYECTO_VACIO, orden: 1, name: 'Hombres', descripcion: 'Encuentro de hombres: oración, enseñanza bíblica y compañerismo.' },
+                mujeres: { ...PROYECTO_VACIO, orden: 2, name: 'Mujeres', descripcion: 'Desarrollo del ministerio de mujeres: oración, edificación y servicio.' },
+                matrimonios: { ...PROYECTO_VACIO, orden: 3, name: 'Matrimonios', descripcion: 'Fortalecer la vida en pareja y el hogar.' },
+                jovenes: { ...PROYECTO_VACIO, orden: 4, name: 'Jóvenes', descripcion: 'Programa juvenil: alabanza, palabra práctica y desarrollo de actividades.' }
+            }
+        };
+
+        async function cargarContenidoInicial() {
+            await runTransaction(db, async tx => {
+                const ref = doc(db, 'config', 'general');
+                if ((await tx.get(ref)).exists()) return;
+                for (const [coleccion, docs] of Object.entries(CONTENIDO_INICIAL)) {
+                    for (const [id, datos] of Object.entries(docs)) {
+                        tx.set(doc(db, coleccion, id), datos);
+                    }
+                }
+            });
+        }
+
+        // Nombre y logo de la organización: se muestran también en la pantalla de entrada
+        let configExiste = null;
+
+        function escucharConfig() {
+            onSnapshot(doc(db, 'config', 'general'), snap => {
+                if (snap.exists()) {
+                    configExiste = true;
+                    state.config = { ...state.config, ...snap.data() };
+                } else if (!snap.metadata.fromCache) {
+                    configExiste = false;
+                    revisarInicio();
+                }
+                if (perfil) render();
+                else if ($('authForm')) mostrarMarco(false);
+            }, console.error);
+        }
+
+        function revisarInicio() {
+            if (perfil?.rol !== 'pastor' || configExiste !== false) return;
+            configExiste = null;
+            cargarContenidoInicial().catch(avisarError);
+        }
+
+        /* ============================================================
+           ROLES Y PERMISOS (la seguridad real está en firestore.rules)
+           ============================================================ */
+        const getPastorTitle = () => String(state.config.pastorTitle || '').trim() || 'Pastor';
+        const sinClave = () => auth.currentUser?.isAnonymous === true;
+        const nombreRol = rol => rol === 'pastor' ? getPastorTitle() : (ROLES[rol] || ROLES.miembro);
+        const isLeader = () => perfil?.rol === 'pastor' || perfil?.rol === 'moderador';
+        const isModerator = () => perfil?.rol === 'moderador';
+        const isCoordinator = () => perfil?.rol === 'coordinador';
+
+        function canAccessTab(tab) {
+            if (tab === 'comunidad' || tab === 'preguntas') return true;
+            if (tab === 'proyectos') return isLeader() || isCoordinator();
+            if (tab === 'privada') return isLeader() || perfil?.rol === 'junta' || (isCoordinator() && perfil.privada === true);
+            if (tab === 'permisos') return isLeader();
+            return false;
+        }
+
+        /* ============================================================
+           SINCRONIZACIÓN EN TIEMPO REAL
+           ============================================================ */
+        let cortarPerfil = null;
+        let escuchas = [];
+        let firmaPermisos = '';
+
+        function soltarEscuchas() {
+            escuchas.forEach(cortar => cortar());
+            escuchas = [];
+            soltarUltimos();
+            firmaPermisos = '';
+        }
+
+        const leer = d => ({ ...d.data({ serverTimestamps: 'estimate' }), id: d.id });
+        const porOrden = (a, b) => (a.orden || 0) - (b.orden || 0);
+        const porFecha = (a, b) => `${a.fecha} ${a.hora}`.localeCompare(`${b.fecha} ${b.hora}`) || porOrden(a, b);
+
+        const porFechaProyecto = (a, b) => (a.fecha || '9999').localeCompare(b.fecha || '9999') || porOrden(a, b);
+
+        // Fechas guardadas como 2026-12-27 y horas como 18:30
+        const aFecha = f => { const [a, m, d] = String(f).split('-').map(Number); return new Date(a, m - 1, d); };
+        const fechaTexto = (f, opciones) => { const d = aFecha(f); return isNaN(d) ? '' : d.toLocaleDateString('es', opciones); };
+        const hoy = () => { const d = new Date(); return [d.getFullYear(), String(d.getMonth() + 1).padStart(2, '0'), String(d.getDate()).padStart(2, '0')].join('-'); };
+        const horaTexto = h => { const [H, M] = String(h).split(':').map(Number); return h ? `${H % 12 || 12}${M ? ':' + String(M).padStart(2, '0') : ''}${H < 12 ? 'am' : 'pm'}` : ''; };
+        const fechaLarga = f => f ? fechaTexto(f, { weekday: 'long', day: 'numeric', month: 'long', year: 'numeric' }) : '';
+        const fechaDe = marca => marca?.toMillis ? new Date(marca.toMillis()).toLocaleDateString('es', { day: 'numeric', month: 'long', year: 'numeric' }) : '';
+        const masNuevo = (a, b) => (b.creado?.toMillis?.() || 0) - (a.creado?.toMillis?.() || 0);
+
+        function escuchar(ref, alLlegar) {
+            escuchas.push(onSnapshot(ref, snap => { alLlegar(snap); render(); }, avisarError));
+        }
+
+        function escucharColeccion(nombre, orden, consulta) {
+            escuchar(consulta || collection(db, nombre), snap => {
+                state[nombre] = snap.docs.map(leer).sort(orden);
+            });
+        }
+
+        /* --- Mensajes: una conversación por proyecto y una de la Junta --- */
+        const CANAL_JUNTA = 'junta/general/mensajes';
+        const canalProyecto = id => `proyectos/${id}/mensajes`;
+        const escuchasUltimos = {};
+        const vistos = {};
+        let cortarChat = null;
+
+        const ms = m => m?.creado?.toMillis?.() || 0;
+
+        function vistoHasta(canal) {
+            if (!(canal in vistos)) {
+                try { vistos[canal] = Number(localStorage.getItem(`visto:${uid}:${canal}`)) || 0; } catch { vistos[canal] = 0; }
+            }
+            return vistos[canal];
+        }
+
+        function marcarVisto(canal, hasta) {
+            if (hasta <= vistoHasta(canal)) return;
+            vistos[canal] = hasta;
+            try { localStorage.setItem(`visto:${uid}:${canal}`, hasta); } catch { /* solo en memoria */ }
+        }
+
+        function hayNuevos(canal) {
+            const ultimo = state.ultimos[canal];
+            return Boolean(ultimo) && ultimo.uid !== uid && ms(ultimo) > vistoHasta(canal);
+        }
+
+        // Solo lee el último mensaje de cada conversación, para gastar poco del plan gratis
+        function seguirCanal(canal) {
+            if (escuchasUltimos[canal]) return;
+            escuchasUltimos[canal] = onSnapshot(query(collection(db, canal), orderBy('creado', 'desc'), limit(1)), snap => {
+                state.ultimos[canal] = snap.docs.map(leer).sort(masNuevo)[0];
+                render();
+            }, err => {
+                console.error(err);
+                delete escuchasUltimos[canal];
+            });
+        }
+
+        function soltarUltimos() {
+            Object.keys(escuchasUltimos).forEach(c => { escuchasUltimos[c](); delete escuchasUltimos[c]; });
+            Object.keys(vistos).forEach(c => delete vistos[c]);
+        }
+
+        function escucharProyectos(ref) {
+            escuchar(ref, snap => {
+                state.proyectos = snap.docs.map(leer).sort(porFechaProyecto);
+                const canales = state.proyectos.map(p => canalProyecto(p.id));
+                // Deja de seguir los proyectos que ya no están asignados
+                Object.keys(escuchasUltimos).filter(c => c !== CANAL_JUNTA && !canales.includes(c)).forEach(c => {
+                    escuchasUltimos[c]();
+                    delete escuchasUltimos[c];
+                });
+                canales.forEach(seguirCanal);
+            });
+        }
+
+        function pintarChat(canal, lista) {
+            const caja = $('chatLista');
+            if (!caja) return;
+            caja.innerHTML = lista.sort((a, b) => ms(a) - ms(b)).map(m => `
+                <div class="msg ${m.uid === uid ? 'mio' : ''}"><small>${m.uid === uid ? '' : escapeHtml(m.nombre) + ' · '}${new Date(ms(m)).toLocaleString('es', { day: 'numeric', month: 'short', hour: 'numeric', minute: '2-digit' })}</small>${escapeHtml(m.texto)}</div>`).join('') || '<p class="role-desc">Todavía no hay mensajes. Escribe el primero.</p>';
+            $('modalBody').scrollTop = $('modalBody').scrollHeight;
+            if (lista.length) marcarVisto(canal, ms(lista[lista.length - 1]));
+            renderTabs();
+        }
+
+        function conectarDatos() {
+            const firma = JSON.stringify([perfil.rol, perfil.privada]);
+            if (firma === firmaPermisos) return;
+            soltarEscuchas();
+            firmaPermisos = firma;
+            const config = state.config;
+            state = estadoVacio();
+            state.config = config;
+            if (perfil.rol === 'bloqueado') return;
+
+            revisarInicio();
+            escucharColeccion('eventos', porFecha);
+            escucharColeccion('horarios', porOrden);
+
+            if (isLeader()) {
+                escucharProyectos(collection(db, 'proyectos'));
+                escucharColeccion('usuarios', (a, b) => String(a.nombre).localeCompare(String(b.nombre), 'es'));
+                escucharColeccion('preguntas', masNuevo, query(collection(db, 'preguntas'), orderBy('creado', 'desc'), limit(200)));
+            } else {
+                if (isCoordinator()) {
+                    escucharProyectos(query(collection(db, 'proyectos'), where('coordinadores', 'array-contains', uid)));
+                }
+                escucharColeccion('preguntas', masNuevo, query(collection(db, 'preguntas'), where('uid', '==', uid)));
+            }
+            if (canAccessTab('privada')) {
+                escucharColeccion('privados', porFechaProyecto);
+                seguirCanal(CANAL_JUNTA);
+            }
+        }
+
+        // Todo el que se registra entra como miembro
+        function crearPerfil() {
+            const datos = datosRegistro;
+            datosRegistro = null;
+            return setDoc(doc(db, 'usuarios', uid), {
+                ...datos,
+                rol: 'miembro',
+                privada: false,
+                creado: serverTimestamp()
+            }).catch(err => {
+                avisarError(err);
+                renderAcceso();
+            });
+        }
+
+        function iniciarSesion(user) {
+            uid = user.uid;
+            const ref = doc(db, 'usuarios', uid);
+            cortarPerfil = onSnapshot(ref, snap => {
+                if (!snap.exists()) {
+                    if (snap.metadata.fromCache) return;
+                    if (datosRegistro) return crearPerfil();
+                    // Sin datos todavía, o un líder eliminó a esta persona
+                    soltarEscuchas();
+                    closeModal();
+                    perfil = null;
+                    vistaAcceso = 'registro';
+                    renderAcceso();
+                    return;
+                }
+                datosRegistro = null;
+                if (snap.metadata.hasPendingWrites && !perfil) return;
+                const antes = perfil;
+                perfil = snap.data();
+                conectarDatos();
+                if (antes && antes.rol !== perfil.rol) {
+                    closeModal();
+                    showToast('Tu acceso cambió a: ' + nombreRol(perfil.rol));
+                }
+                render();
+            }, err => {
+                console.error(err);
+                pantallaMensaje('No se pudo cargar tu cuenta', textoError(err), true);
+            });
+        }
+
+        function terminarSesion() {
+            if (cortarPerfil) cortarPerfil();
+            cortarPerfil = null;
+            soltarEscuchas();
+            closeModal();
+            state = { ...estadoVacio(), config: state.config };
+            perfil = null;
+            uid = null;
+            datosRegistro = null;
+            vistaAcceso = 'registro';
+            activeTab = 'comunidad';
+        }
+
+        /* ============================================================
+           GUARDAR Y AVISAR
+           ============================================================ */
+        function textoError(err) {
+            const code = String(err?.code || '');
+            if (code.includes('permission-denied')) return 'No tienes permiso para esto. Si acabas de instalar la app, revisa que publicaste las reglas de Firestore.';
+            if (code.includes('unavailable') || code.includes('network')) return 'Sin conexión a internet. Inténtalo de nuevo.';
+            if (code.includes('invalid-credential') || code.includes('wrong-password') || code.includes('user-not-found')) return 'Correo o contraseña incorrectos.';
+            if (code.includes('email-already-in-use')) return 'Ese correo ya tiene cuenta. Entra con tu contraseña.';
+            if (code.includes('invalid-email')) return 'Escribe un correo válido.';
+            if (code.includes('weak-password') || code.includes('password-does-not-meet')) return 'La contraseña es muy débil. Usa al menos 8 caracteres.';
+            if (code.includes('too-many-requests')) return 'Demasiados intentos. Espera unos minutos.';
+            if (code.includes('operation-not-allowed') || code.includes('admin-restricted')) return 'Falta activar "Anónimo" y "Correo electrónico/contraseña" en Firebase Authentication.';
+            if (code.includes('api-key')) return 'Los datos de firebase-config.js no son correctos.';
+            if (code.includes('resource-exhausted')) return 'Se alcanzó el límite gratis de Firebase por hoy.';
+            return 'Algo salió mal. Inténtalo de nuevo.' + (code ? ` (${code})` : '');
+        }
+
+        function avisarError(err) {
+            console.error(err);
+            showToast(textoError(err));
+        }
+
+        // Sin internet, Firestore guarda el cambio en el teléfono y lo envía al reconectar
+        function guardar(promesa, mensaje) {
+            closeModal();
+            if (!navigator.onLine) showToast('Sin conexión: se enviará cuando vuelva internet');
+            promesa.then(() => showToast(mensaje), avisarError);
+        }
+
+        let toastTimer = null;
+        function showToast(message) {
+            const el = $('toast');
+            el.textContent = message;
+            el.classList.add('show');
+            clearTimeout(toastTimer);
+            toastTimer = setTimeout(() => el.classList.remove('show'), 3200);
+        }
+
+        function openModal(title, bodyHtml, botonGuardar) {
+            $('modalTitle').textContent = title;
+            $('modalBody').innerHTML = bodyHtml;
+            $('modalFooter').innerHTML = boton('Cancelar', 'btn-outline btn-sm', 'cerrarModal') + (botonGuardar || '');
+            $('modalBackdrop').classList.add('open');
+        }
+
+        function closeModal() {
+            const habiaChat = Boolean(cortarChat);
+            if (cortarChat) cortarChat();
+            cortarChat = null;
+            $('modalBackdrop').classList.remove('open');
+            $('modalBody').innerHTML = '';
+            $('modalFooter').innerHTML = '';
+            if (habiaChat) render(); // quita el punto de mensajes nuevos
+        }
+
+        function confirmar(titulo, texto, textoBoton, accion, ...args) {
+            openModal(titulo, `<p class="card-body">${escapeHtml(texto)}</p>`, boton(textoBoton, 'btn-danger btn-sm', accion, ...args));
+        }
+
+        const campo = (id, etiqueta, texto = '', extra = '') => `
+            <div class="field">
+                <label for="${id}">${escapeHtml(etiqueta)}</label>
+                <input id="${id}" type="text" class="input" value="${escapeHtml(texto)}" ${extra}>
+            </div>`;
+
+        const campoFecha = (id, etiqueta, dato = '', tipo = 'date') => `
+            <div class="field">
+                <label for="${id}">${escapeHtml(etiqueta)}</label>
+                <input id="${id}" type="${tipo}" class="input" value="${escapeHtml(dato)}">
+            </div>`;
+
+        const area = (id, etiqueta, texto = '', extra = '') => `
+            <div class="field">
+                <label for="${id}">${escapeHtml(etiqueta)}</label>
+                <textarea id="${id}" class="textarea" ${extra}>${escapeHtml(texto)}</textarea>
+            </div>`;
+
+        /* ============================================================
+           ENCABEZADO Y NAVEGACIÓN
+           ============================================================ */
+        function renderBanner() {
+            $('roleBanner').innerHTML = `
+                <div class="role-banner-left">
+                    <span class="pill ${isLeader() ? 'pill-gold' : ''}">${escapeHtml(nombreRol(perfil.rol))}</span>
+                    <strong class="break">Hola, ${escapeHtml(perfil.nombre)}</strong>
+                </div>
+                ${perfil.rol !== 'miembro' && sinClave() ? `
+                    <div class="aviso">
+                        <span>Si pierdes este teléfono, pierdes tu rol. Protégelo con una contraseña.</span>
+                        ${boton('Proteger', 'btn-dark btn-sm', 'openProtectModal')}
+                    </div>` : ''}
+            `;
+        }
+
+        function renderTabs() {
+            const pendientes = isLeader() ? state.preguntas.filter(q => !q.resolved).length : 0;
+            const nuevosEn = canales => canales.some(hayNuevos);
+            const tabs = [
+                { id: 'comunidad', label: 'Inicio', icono: '<path d="M4 11l8-7 8 7v8a1 1 0 0 1-1 1h-5v-6h-4v6H5a1 1 0 0 1-1-1z"/>' },
+                { id: 'proyectos', label: 'Proyectos', icono: '<rect x="4" y="5" width="16" height="15" rx="2"/><path d="M9 3h6v4H9zM8 13l3 3 5-5"/>', punto: nuevosEn(state.proyectos.map(p => canalProyecto(p.id))), count: isLeader() ? state.proyectos.filter(p => p.estado === 'revision').length : 0 },
+                { id: 'privada', label: 'Junta', icono: '<rect x="5" y="11" width="14" height="9" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/>', punto: nuevosEn([CANAL_JUNTA]) },
+                { id: 'preguntas', label: 'Preguntas', icono: '<path d="M5 5h14a1 1 0 0 1 1 1v10a1 1 0 0 1-1 1h-7l-5 4v-4H5a1 1 0 0 1-1-1V6a1 1 0 0 1 1-1z"/><path d="M8 10h8M8 13h5"/>', count: pendientes },
+                { id: 'permisos', label: 'Permisos', icono: '<circle cx="9" cy="8" r="4"/><path d="M2 20c0-4 3-6 7-6s7 2 7 6M17 5a3.5 3.5 0 0 1 0 6M19 14.500c2 .8 3 2.600 3 5.500"/>' }
+            ];
+            const nav = $('navTabs');
+            const desplazado = nav.scrollLeft;
+            nav.innerHTML = tabs.filter(t => canAccessTab(t.id)).map(t => `
+                <button type="button" class="nav-btn ${activeTab === t.id ? 'active' : ''}" data-accion="setTab" data-args="${escapeHtml(JSON.stringify([t.id]))}">
+                    <svg viewBox="0 0 24 24" aria-hidden="true">${t.icono}</svg>
+                    <span>${escapeHtml(t.label)}</span>
+                    ${t.punto && !(t.count > 0) ? '<i class="punto" role="img" aria-label="Mensajes nuevos"></i>' : ''}
+                    ${t.count > 0 ? `<span class="badge-count">${t.count}</span>` : ''}
+                </button>
+            `).join('');
+            nav.scrollLeft = desplazado;
+        }
+
+        /* ============================================================
+           SECCIÓN 1: COMUNIDAD GENERAL
+           ============================================================ */
+        function renderComunidad() {
+            const leader = isLeader();
+
+            const tarjetaEvento = ev => {
+                const larga = fechaTexto(ev.fecha, { weekday: 'long', day: 'numeric', month: 'long' });
+                return `
+                    <article class="ev ${ev.fecha < hoy() ? 'pasado' : ''}">
+                        <div class="ev-date"><b>${fechaTexto(ev.fecha, { day: 'numeric' })}</b><span>${escapeHtml(fechaTexto(ev.fecha, { month: 'short' }))}</span></div>
+                        <div>
+                            <h3>${escapeHtml(ev.title)}</h3>
+                            <p class="ev-meta">${escapeHtml([ev.tipo, larga.split(',')[0], horaTexto(ev.hora)].filter(Boolean).join(' · '))}</p>
+                            <p class="card-body">${escapeHtml(ev.description)}</p>
+                            <div class="btn-row">
+                                ${boton('Preguntar', 'btn-soft btn-sm', 'openQuestionModal', `${ev.title}, ${larga}`)}
+                                ${leader ? boton('Editar', 'btn-outline btn-sm', 'openEventModal', ev.id) : ''}
+                            </div>
+                        </div>
+                    </article>`;
+            };
+            const proximos = state.eventos.filter(ev => ev.fecha >= hoy());
+            const pasados = state.eventos.filter(ev => ev.fecha < hoy()).reverse().slice(0, 10);
+            const [primero, ...resto] = proximos;
+
+            // Los servicios del mismo día se muestran juntos
+            const dias = [...new Set(state.horarios.map(h => h.day))];
+            const scheduleRows = dias.map(dia => `
+                <div class="sch-day">
+                    <h3>${escapeHtml(dia)}</h3>
+                    <ul>
+                        ${state.horarios.filter(h => h.day === dia).map(h => `
+                            <li>
+                                <span class="sch-name">${escapeHtml(h.service)}</span>
+                                <span class="sch-time">${escapeHtml(h.time)}</span>
+                            </li>`).join('')}
+                    </ul>
+                </div>
+            `).join('') || '<p class="role-desc">No hay horarios todavía.</p>';
+
+            return `
+                ${primero ? `<div class="hero-box"><span class="hero-kicker">Lo más próximo</span>${tarjetaEvento(primero)}</div>` : ''}
+
+                <div class="card">
+                    <div class="sch-head" style="margin-bottom:14px;">
+                        <h2 class="section-title">Eventos y Actividades</h2>
+                        ${leader ? boton('+ Nuevo', 'btn-primary btn-sm', 'openEventModal', '') : ''}
+                    </div>
+                    ${resto.map(tarjetaEvento).join('') || `<p class="role-desc" style="margin:0;">${primero ? 'No hay más eventos por ahora.' : 'No hay eventos próximos por ahora.'}</p>`}
+                </div>
+
+                <div class="card">
+                    <div class="sch-head">
+                        <h2 class="section-title">Horarios de Servicios</h2>
+                        ${leader ? boton('Editar', 'btn-outline btn-sm', 'openScheduleList') : ''}
+                    </div>
+                    ${scheduleRows}
+                    <div class="sch-foot">
+                        <span>${escapeHtml(state.config.churchAddress)}</span>
+                        ${boton('Hacer una pregunta', 'btn-soft btn-sm', 'openQuestionModal', 'Horarios de Servicios')}
+                    </div>
+                </div>
+
+                ${leader && pasados.length ? `<div class="card"><h2 class="section-title" style="margin-bottom:14px;">Eventos pasados</h2>${pasados.map(tarjetaEvento).join('')}</div>` : ''}
+            `;
+        }
+
+        /* ============================================================
+           SECCIÓN 2: PROYECTOS
+           ============================================================ */
+        const botonChat = (canal, titulo) => `
+            <button type="button" class="btn btn-soft btn-sm" data-accion="openChat" data-args="${escapeHtml(JSON.stringify([canal, titulo]))}">Mensajes ${hayNuevos(canal) ? '<i class="punto" role="img" aria-label="nuevos"></i>' : ''}</button>`;
+
+        // Lista de datos: solo muestra los que están llenos
+        const listaDatos = filas => `<dl class="datos">${filas.filter(f => f[1]).map(([nombre, dato]) =>
+            `<div><dt>${escapeHtml(nombre)}</dt><dd>${escapeHtml(dato)}</dd></div>`).join('')}</dl>`;
+
+        const ESTADOS_PROYECTO = {
+            sin: ['Sin asignar', 'gris'],
+            asignado: ['Asignado', ''],
+            desarrollo: ['En desarrollo', 'azul'],
+            revision: ['Listo para revisar', 'pill-gold'],
+            terminado: ['Terminado', 'verde']
+        };
+
+        function pillEstado(lista, clave) {
+            const [texto, clase] = lista[clave] || Object.values(lista)[0];
+            return `<span class="pill ${clase}">${texto}</span>`;
+        }
+
+        const pillAtraso = (fecha, estado) => fecha && fecha < hoy() && estado !== 'terminado' ? '<span class="pill rojo">Atrasado</span>' : '';
+
+        function tarjetaProyecto(p) {
+            const leader = isLeader();
+            const cerrado = p.estado === 'terminado';
+            const hechas = p.tareas.filter(t => p.hechas.includes(t.id)).length;
+            const percent = p.tareas.length ? Math.round((hechas / p.tareas.length) * 100) : 0;
+            const sinAsignar = !p.coordinadores.length;
+
+            const pasos = [];
+            if (!leader && !cerrado && p.estado !== 'revision') pasos.push(boton('Avisar: listo para revisar', 'btn-dark btn-sm', 'setProjectState', p.id, 'revision'));
+            if (leader && !cerrado && !sinAsignar) pasos.push(boton('Marcar terminado', p.estado === 'revision' ? 'btn-dark btn-sm' : 'btn-outline btn-sm', 'setProjectState', p.id, 'terminado'));
+            if (leader && p.estado === 'revision') pasos.push(boton('Devolver', 'btn-outline btn-sm', 'setProjectState', p.id, 'desarrollo'));
+            if (leader && cerrado) pasos.push(boton('Abrir otra vez', 'btn-outline btn-sm', 'setProjectState', p.id, 'desarrollo'));
+
+            return `
+                <article class="card">
+                    <div class="btn-row" style="margin-bottom:8px;">${pillEstado(ESTADOS_PROYECTO, sinAsignar && !cerrado ? 'sin' : p.estado)}${pillAtraso(p.limite || p.fecha, p.estado)}</div>
+                    <h3 class="card-title" style="margin:0 0 4px;">${escapeHtml(p.name)}</h3>
+                    <p class="card-body">${escapeHtml(p.descripcion)}</p>
+                    ${listaDatos([
+                        ['Coordina', p.coordNombres.join(', ')],
+                        ['Fecha para desarrollarlo', [fechaLarga(p.fecha), horaTexto(p.hora)].filter(Boolean).join(', ')],
+                        ['Fecha límite para tener todo listo', fechaLarga(p.limite)],
+                        ['Lugar', p.lugar],
+                        ['Presupuesto o materiales', p.presupuesto],
+                        ['Asignado', p.coordinadores.length && p.asignadoEl ? `${fechaDe(p.asignadoEl)}, por ${p.asignadoPor}` : '']
+                    ])}
+                    ${leader && (sinAsignar || !p.fecha) && !cerrado ? '<p class="falta">Falta elegir coordinador o fecha. Pulsa Editar para completarlo.</p>' : ''}
+                    ${p.tareas.length ? `
+                        <h4 class="sub">Tareas <span>${hechas} de ${p.tareas.length}</span></h4>
+                        <div class="progress-wrap" style="margin:0 0 6px;"><div class="progress-bar" style="width:${percent}%"></div></div>
+                        ${p.tareas.map(t => `
+                            <label class="tarea">
+                                <input type="checkbox" ${p.hechas.includes(t.id) ? 'checked' : ''} ${cerrado ? 'disabled' : ''} data-cambio="toggleTask" data-args="${escapeHtml(JSON.stringify([p.id, t.id]))}">
+                                <span>${escapeHtml(t.texto)}</span>
+                            </label>`).join('')}` : ''}
+                    ${p.avance ? `<h4 class="sub">Avance del coordinador</h4><p class="card-body">${escapeHtml(p.avance)}</p>` : ''}
+                    <div class="card-footer" style="justify-content:flex-start;">
+                        ${botonChat(canalProyecto(p.id), 'Mensajes: ' + p.name)}
+                        ${cerrado ? '' : boton('Escribir avance', 'btn-outline btn-sm', 'openProgressModal', p.id)}
+                        ${leader ? boton('Editar', 'btn-outline btn-sm', 'openProjectModal', p.id) : ''}
+                        ${pasos.join('')}
+                    </div>
+                </article>
+            `;
+        }
+
+        // Recuerda qué listas están abiertas cuando llega un cambio de otro teléfono
+        const plegadosAbiertos = new Set();
+        document.addEventListener('toggle', e => {
+            const clave = e.target.dataset?.plegado;
+            if (clave) plegadosAbiertos[e.target.open ? 'add' : 'delete'](clave);
+        }, true);
+
+        const plegado = (titulo, lista, tarjeta) => lista.length ? `<details class="plegado" data-plegado="${titulo}" ${plegadosAbiertos.has(titulo) ? 'open' : ''}><summary>${titulo} (${lista.length})</summary>${lista.map(tarjeta).join('')}</details>` : '';
+
+        function renderProyectos() {
+            const leader = isLeader();
+            const abiertos = state.proyectos.filter(p => p.estado !== 'terminado');
+            const cerrados = state.proyectos.filter(p => p.estado === 'terminado');
+            return `
+                <div class="section-header">
+                    <div>
+                        <h2 class="section-title">Proyectos</h2>
+                        <p class="section-sub">${leader ? 'Cada coordinador ve solo los proyectos que le asignas.' : 'Estos son los proyectos que te asignaron.'}</p>
+                    </div>
+                    ${leader ? boton('+ Nuevo Proyecto', 'btn-primary btn-sm', 'openProjectModal', '') : ''}
+                </div>
+                ${abiertos.map(tarjetaProyecto).join('') || `<div class="card"><p class="card-body">${leader ? 'No hay proyectos abiertos.' : 'Todavía no tienes proyectos asignados.'}</p></div>`}
+                ${plegado('Proyectos terminados', cerrados, tarjetaProyecto)}
+            `;
+        }
+
+        /* ============================================================
+           SECCIÓN 3: ÁREA PRIVADA
+           ============================================================ */
+        const ESTADOS_JUNTA = {
+            pendiente: ['Pendiente', ''],
+            proceso: ['En proceso', 'azul'],
+            terminado: ['Terminado', 'verde']
+        };
+
+        function tarjetaJunta(a) {
+            const cerrado = a.estado === 'terminado';
+            return `
+                <article class="card">
+                    <div class="btn-row" style="margin-bottom:8px;"><span class="pill gris">${escapeHtml(a.tipo)}</span>${pillEstado(ESTADOS_JUNTA, a.estado)}${pillAtraso(a.fecha, a.estado)}</div>
+                    <h3 class="card-title" style="margin:0 0 4px;">${escapeHtml(a.title)}</h3>
+                    <p class="card-body">${escapeHtml(a.descripcion)}</p>
+                    ${listaDatos([
+                        ['Para qué fecha', fechaLarga(a.fecha)],
+                        ['Responsable', a.responsable],
+                        ['Presupuesto', a.presupuesto],
+                        ['Agregado', `${fechaDe(a.creado)}, por ${a.agregadoPor}`]
+                    ])}
+                    ${a.resultado ? `<div class="reply-box"><strong>Acuerdo o resultado:</strong> ${escapeHtml(a.resultado)}</div>` : ''}
+                    <div class="card-footer" style="justify-content:flex-start;">
+                        ${boton('Editar', 'btn-outline btn-sm', 'openBoardModal', a.id)}
+                        ${a.estado === 'pendiente' ? boton('Empezar', 'btn-outline btn-sm', 'setBoardState', a.id, 'proceso') : ''}
+                        ${cerrado ? boton('Abrir otra vez', 'btn-outline btn-sm', 'setBoardState', a.id, 'proceso') : boton('Terminar', 'btn-dark btn-sm', 'openFinishModal', a.id)}
+                    </div>
+                </article>
+            `;
+        }
+
+        function renderPrivada() {
+            const abiertos = state.privados.filter(a => a.estado !== 'terminado');
+            const cerrados = state.privados.filter(a => a.estado === 'terminado');
+            return `
+                <div class="section-header">
+                    <div>
+                        <h2 class="section-title">Junta Directiva</h2>
+                        <p class="section-sub">Solo la ven la Junta, ${escapeHtml(getPastorTitle())} y Moderador.</p>
+                    </div>
+                    <div class="btn-row">${botonChat(CANAL_JUNTA, 'Mensajes: Junta Directiva')}${boton('+ Nuevo Asunto', 'btn-primary btn-sm', 'openBoardModal', '')}</div>
+                </div>
+                ${abiertos.map(tarjetaJunta).join('') || '<div class="card"><p class="card-body">No hay asuntos pendientes.</p></div>'}
+                ${plegado('Asuntos terminados', cerrados, tarjetaJunta)}
+            `;
+        }
+
+        /* ============================================================
+           SECCIÓN 4: PREGUNTAS
+           ============================================================ */
+        function renderPreguntas() {
+            const leader = isLeader();
+            const cards = state.preguntas.map(q => `
+                <div class="card">
+                    <div style="display:flex; justify-content:space-between; align-items:center; gap:8px; flex-wrap:wrap;">
+                        <span class="pill">${escapeHtml(q.topic)}</span>
+                        ${q.resolved
+                            ? '<span class="pill" style="background:var(--success-soft); color:var(--success);">Resuelta</span>'
+                            : '<span class="pill pill-gold">Pendiente</span>'}
+                    </div>
+                    <h3 class="card-title break">${escapeHtml(q.question)}</h3>
+                    ${leader ? `<p class="role-desc" style="margin:0;">Enviado por: ${escapeHtml(q.from)}</p>` : ''}
+                    ${q.reply ? `<div class="reply-box"><strong>Respuesta (${escapeHtml(getPastorTitle())} / Moderador):</strong> ${escapeHtml(q.reply)}</div>` : ''}
+                    ${leader ? `<div class="card-footer">
+                        ${boton(q.reply ? 'Editar Respuesta' : 'Responder', 'btn-primary btn-sm', 'openReplyModal', q.id)}
+                        <div class="btn-row">
+                            ${boton(q.resolved ? 'Marcar Pendiente' : 'Marcar Resuelta', 'btn-outline btn-sm', 'toggleQuestionResolved', q.id)}
+                            ${boton('Eliminar', 'btn-danger btn-sm', 'pedirEliminar', 'preguntas', q.id, q.question)}
+                        </div>
+                    </div>` : ''}
+                </div>
+            `).join('') || `<div class="card"><p class="card-body">${leader ? 'No hay preguntas registradas todavía.' : 'Todavía no has enviado preguntas.'}</p></div>`;
+
+            return `
+                <div class="section-header">
+                    <div>
+                        <h2 class="section-title">${leader ? 'Bandeja de Preguntas' : 'Mis Preguntas'}</h2>
+                        <p class="section-sub">${leader ? 'Consultas enviadas por miembros desde eventos y horarios.' : 'Aquí aparecen tus preguntas y las respuestas.'}</p>
+                    </div>
+                    ${leader ? '' : boton('+ Nueva Pregunta', 'btn-primary btn-sm', 'openQuestionModal', 'Consulta General')}
+                </div>
+                ${cards}
+            `;
+        }
+
+        /* ============================================================
+           SECCIÓN 5: PERMISOS Y ACCESOS
+           ============================================================ */
+        function renderPermisos() {
+            const tarjeta = u => {
+                const soyYo = u.id === uid;
+                const editable = !soyYo && (perfil.rol === 'pastor' || u.rol !== 'pastor');
+                const asignados = state.proyectos.filter(p => p.coordinadores.includes(u.id));
+                const opciones = Object.keys(ROLES)
+                    .filter(r => r !== 'pastor' || perfil.rol === 'pastor' || u.rol === 'pastor')
+                    .map(r => `<option value="${r}" ${u.rol === r ? 'selected' : ''}>${escapeHtml(nombreRol(r))}</option>`).join('');
+
+                return `
+                    <div class="card">
+                        <h3 class="card-title break" style="margin-top:0;">${escapeHtml(u.nombre)}${soyYo ? ' (tú)' : ''}</h3>
+                        <p class="role-desc break" style="margin:0 0 12px;">${escapeHtml([u.telefono, u.email].filter(Boolean).join(' · '))}</p>
+                        <div class="field">
+                            <label for="rol_${escapeHtml(u.id)}">Rol</label>
+                            <select id="rol_${escapeHtml(u.id)}" class="select-input" data-cambio="pedirRol" data-args="${escapeHtml(JSON.stringify([u.id]))}" ${editable ? '' : 'disabled'}>${opciones}</select>
+                        </div>
+                        ${u.rol === 'coordinador' ? `
+                            <div class="field">
+                                <label>Proyectos asignados</label>
+                                <p class="card-body">${escapeHtml(asignados.map(p => p.name).join(', ') || 'Ninguno todavía. Asígnalos en la sección Proyectos.')}</p>
+                            </div>
+                            <div class="card-footer">
+                                <label class="check-chip" style="background:#ffffff;">
+                                    <input type="checkbox" ${u.privada ? 'checked' : ''} data-cambio="togglePrivateAccess" data-args="${escapeHtml(JSON.stringify([u.id]))}">
+                                    <span>También es de la Junta Directiva </span>
+                                </label>
+                            </div>` : ''}
+                        ${editable ? boton('Eliminar de la lista', 'btn-link', 'pedirEliminar', 'usuarios', u.id, u.nombre) : ''}
+                    </div>
+                `;
+            };
+
+            const grupos = [
+                ['Líderes', u => u.rol === 'pastor' || u.rol === 'moderador'],
+                ['Junta Directiva', u => u.rol === 'junta'],
+                ['Coordinadores', u => u.rol === 'coordinador'],
+                ['Miembros', u => u.rol === 'miembro'],
+                ['Sin acceso', u => u.rol === 'bloqueado']
+            ].map(([titulo, filtro]) => [titulo, state.usuarios.filter(filtro)]);
+
+            const listas = grupos.map(([titulo, gente]) => gente.length || titulo !== 'Sin acceso' ? `
+                <h3 class="role-group">${titulo} <span>(${gente.length})</span></h3>
+                ${gente.length ? `<div class="grid-2">${gente.map(tarjeta).join('')}</div>` : '<p class="role-desc" style="margin:0;">Nadie todavía. Elige a una persona de Miembros y cambia su rol.</p>'}
+            ` : '').join('');
+
+            return `
+                <div class="section-header">
+                    <div>
+                        <h2 class="section-title">Permisos y Accesos</h2>
+                        <p class="section-sub">Elige aquí a los coordinadores y a la Junta Directiva. Cada persona nueva aparece primero en Miembros.</p>
+                    </div>
+                </div>
+                <div class="card" style="border-color:#f59e0b; background:#fffbeb;">
+                    <span class="pill pill-gold">Organización</span>
+                    <h3 class="card-title">${escapeHtml(state.config.orgName)}</h3>
+                    <p class="card-body" style="margin-bottom:12px;">Título del rol principal: <strong>${escapeHtml(getPastorTitle())}</strong>${isModerator() ? '' : ' (lo puede editar el Moderador)'}\n${escapeHtml(state.config.churchAddress)}</p>
+                    ${boton('Editar datos', 'btn-dark btn-sm', 'openOrgModal')}
+                </div>
+                ${listas}
+            `;
+        }
+
+        /* ============================================================
+           ACCIONES
+           ============================================================ */
+        const buscar = (lista, id) => state[lista].find(x => x.id === id);
+
+        // Crea (id vacío) o actualiza un documento
+        function escribir(coleccion, id, datos, extraNuevo) {
+            return id
+                ? updateDoc(doc(db, coleccion, id), datos)
+                : addDoc(collection(db, coleccion), { ...datos, ...extraNuevo });
+        }
+
+        const NOMBRES = { eventos: 'evento', horarios: 'horario', proyectos: 'proyecto', privados: 'asunto', preguntas: 'pregunta', usuarios: 'persona' };
+
+        let logoNuevo = null; // logo elegido, antes de guardar
+
+        const acciones = {
+            /* --- Acceso --- */
+            verAcceso(vista) {
+                vistaAcceso = vista;
+                renderAcceso();
+            },
+            async salir() {
+                terminarSesion();
+                try {
+                    await signOut(auth);
+                    // Borra la copia local para que no queden datos en un teléfono compartido
+                    await terminate(db);
+                    await clearIndexedDbPersistence(db);
+                } catch (err) {
+                    console.warn(err);
+                }
+                location.reload();
+            },
+            openChat(canal, titulo) {
+                openModal(titulo, '<div id="chatLista" class="chat" aria-live="polite"><p class="role-desc">Cargando…</p></div>');
+                $('modalFooter').innerHTML = `
+                    <form id="chatForm" data-canal="${escapeHtml(canal)}">
+                        <input id="chatTexto" class="input" maxlength="1000" placeholder="Escribe un mensaje" aria-label="Mensaje" autocomplete="off">
+                        <button type="submit" class="btn btn-primary">Enviar</button>
+                    </form>`;
+                cortarChat = onSnapshot(query(collection(db, canal), orderBy('creado', 'desc'), limit(60)),
+                    snap => pintarChat(canal, snap.docs.map(leer)),
+                    err => { closeModal(); avisarError(err); });
+            },
+            openAccountModal() {
+                const clave = sinClave()
+                    ? boton('Proteger con contraseña', 'btn-outline btn-sm', 'openProtectModal')
+                    : '<span class="role-desc">Tu cuenta tiene contraseña.</span>';
+                openModal('Mi cuenta',
+                    camposPersona(perfil) +
+                    `<div class="btn-row" style="align-items:center; justify-content:space-between;">${clave}${boton('Salir', 'btn-danger btn-sm', 'pedirSalir')}</div>`,
+                    boton('Guardar', 'btn-primary btn-sm', 'saveAccount'));
+            },
+            saveAccount() {
+                const datos = leerPersona();
+                const falta = revisarPersona(datos);
+                if (falta) return showToast(falta);
+                guardar(updateDoc(doc(db, 'usuarios', uid), datos), 'Datos guardados');
+            },
+            openProtectModal() {
+                openModal('Proteger mi cuenta',
+                    '<p class="card-body" style="margin-bottom:12px;">Con correo y contraseña podrás entrar desde otro teléfono y conservar tu rol.</p>' +
+                    campo('protEmail', 'Correo electrónico', perfil.email, 'autocomplete="email" autocapitalize="none"') + `
+                    <div class="field">
+                        <label for="protPass">Contraseña (mínimo 8 caracteres)</label>
+                        <input id="protPass" type="password" class="input" autocomplete="new-password">
+                    </div>`,
+                    boton('Proteger', 'btn-primary btn-sm', 'protectAccount'));
+            },
+            async protectAccount() {
+                const email = valor('protEmail');
+                const pass = $('protPass').value;
+                if (!email) return showToast('Escribe tu correo');
+                if (pass.length < 8) return showToast('La contraseña debe tener al menos 8 caracteres');
+                try {
+                    await linkWithCredential(auth.currentUser, EmailAuthProvider.credential(email, pass));
+                } catch (err) {
+                    return avisarError(err);
+                }
+                guardar(updateDoc(doc(db, 'usuarios', uid), { email }), 'Cuenta protegida');
+                render();
+            },
+            pedirSalir() {
+                confirmar('Salir', sinClave()
+                    ? 'Tu cuenta no tiene contraseña. Si sales, no podrás recuperarla: tendrás que registrarte otra vez como miembro.'
+                    : 'Podrás volver a entrar con tu correo y contraseña.', 'Salir', 'salir');
+            },
+            recargar() { location.reload(); },
+            cerrarModal: closeModal,
+            setTab(tab) {
+                if (!canAccessTab(tab)) return;
+                activeTab = tab;
+                render();
+                window.scrollTo(0, 0);
+            },
+
+            /* --- Eliminar --- */
+            pedirEliminar(coleccion, id, titulo) {
+                confirmar('Eliminar ' + NOMBRES[coleccion], `Se eliminará "${titulo}" en todos los dispositivos. No se puede deshacer.`, 'Eliminar', 'eliminar', coleccion, id);
+            },
+            eliminar(coleccion, id) {
+                guardar(deleteDoc(doc(db, coleccion, id)), 'Eliminado');
+            },
+
+            /* --- Preguntas --- */
+            openQuestionModal(topic) {
+                openModal(PREGUNTAR,
+                    campo('qTopicInput', 'Evento o Tema', topic, 'readonly') +
+                    area('qTextInput', 'Tu pregunta o mensaje', '', 'maxlength="1800" placeholder="Escribe aquí tu pregunta..."'),
+                    boton('Enviar Pregunta', 'btn-primary btn-sm', 'submitQuestion'));
+            },
+            submitQuestion() {
+                const question = valor('qTextInput');
+                if (!question) return showToast('Escribe una pregunta primero');
+                guardar(addDoc(collection(db, 'preguntas'), {
+                    uid,
+                    from: perfil.nombre,
+                    topic: valor('qTopicInput').slice(0, 300) || 'Consulta General',
+                    question,
+                    resolved: false,
+                    reply: '',
+                    creado: serverTimestamp()
+                }), 'Pregunta enviada');
+            },
+            openReplyModal(id) {
+                const item = buscar('preguntas', id);
+                if (!item) return;
+                openModal('Responder',
+                    `<p class="card-body" style="font-weight:700; margin-bottom:12px;">"${escapeHtml(item.question)}"</p>` +
+                    area('replyTextInput', `Respuesta (la verá ${item.from})`, item.reply),
+                    boton('Guardar', 'btn-primary btn-sm', 'saveReply', id));
+            },
+            saveReply(id) {
+                const item = buscar('preguntas', id);
+                if (!item) return;
+                const reply = valor('replyTextInput');
+                guardar(updateDoc(doc(db, 'preguntas', id), { reply, resolved: reply ? true : item.resolved }), 'Respuesta guardada');
+            },
+            toggleQuestionResolved(id) {
+                const item = buscar('preguntas', id);
+                if (item) guardar(updateDoc(doc(db, 'preguntas', id), { resolved: !item.resolved }), 'Pregunta actualizada');
+            },
+
+            /* --- Eventos y horarios --- */
+            openEventModal(id) {
+                const ev = buscar('eventos', id);
+                openModal(ev ? 'Editar' : 'Nuevo evento o actividad',
+                    `<div class="field">
+                        <label for="evTipoInput">Tipo</label>
+                        <select id="evTipoInput" class="select-input">
+                            ${['Evento', 'Actividad'].map(t => `<option ${ev?.tipo === t ? 'selected' : ''}>${t}</option>`).join('')}
+                        </select>
+                    </div>` +
+                    campo('evTitleInput', 'Título', ev?.title) +
+                    `<div class="dos">
+                        <div class="field"><label for="evDateInput">Fecha</label><input id="evDateInput" type="date" class="input" value="${escapeHtml(ev?.fecha)}"></div>
+                        <div class="field"><label for="evTimeInput">Hora (opcional)</label><input id="evTimeInput" type="time" class="input" value="${escapeHtml(ev?.hora)}"></div>
+                    </div>` +
+                    area('evDescInput', 'Descripción', ev?.description),
+                    (ev ? boton('Eliminar', 'btn-danger btn-sm', 'pedirEliminar', 'eventos', id, ev.title) : '') +
+                    boton('Guardar', 'btn-primary btn-sm', 'saveEvent', id));
+            },
+            saveEvent(id) {
+                const datos = { tipo: valor('evTipoInput'), title: valor('evTitleInput'), fecha: valor('evDateInput'), hora: valor('evTimeInput'), description: valor('evDescInput') };
+                if (!datos.title || !datos.fecha) return showToast('Completa el título y la fecha');
+                guardar(escribir('eventos', id, datos, { orden: Date.now() }), 'Guardado');
+            },
+            openScheduleList() {
+                openModal('Editar Horarios', state.horarios.map(h => `
+                    <div class="sch-edit">
+                        <div><strong>${escapeHtml(h.day)}</strong> · ${escapeHtml(h.time)}<br>${escapeHtml(h.service)}</div>
+                        ${boton('Editar', 'btn-outline btn-sm', 'openScheduleModal', h.id)}
+                    </div>`).join('') || '<p class="card-body">No hay horarios todavía.</p>',
+                    boton('+ Nuevo Horario', 'btn-primary btn-sm', 'openScheduleModal', ''));
+            },
+            openScheduleModal(id) {
+                const sch = buscar('horarios', id);
+                openModal(sch ? 'Editar Horario' : 'Nuevo Horario',
+                    campo('schDayInput', 'Día', sch?.day, 'placeholder="Ej. Domingos"') +
+                    campo('schServiceInput', 'Servicio', sch?.service, 'placeholder="Ej. Oración"') +
+                    campo('schTimeInput', 'Hora', sch?.time, 'placeholder="Ej. 7pm – 9pm"'),
+                    (sch ? boton('Eliminar', 'btn-danger btn-sm', 'pedirEliminar', 'horarios', id, `${sch.day} — ${sch.service}`) : '') +
+                    boton('Guardar', 'btn-primary btn-sm', 'saveSchedule', id));
+            },
+            saveSchedule(id) {
+                const datos = { day: valor('schDayInput'), service: valor('schServiceInput'), time: valor('schTimeInput') };
+                if (!datos.day || !datos.service || !datos.time) return showToast('Completa el día, el servicio y la hora');
+                guardar(escribir('horarios', id, datos, { orden: Date.now() }), 'Horario guardado');
+            },
+
+            /* --- Proyectos --- */
+            openProjectModal(id) {
+                const p = buscar('proyectos', id);
+                const coords = state.usuarios.filter(u => u.rol === 'coordinador');
+                openModal(p ? 'Editar proyecto' : 'Nuevo proyecto',
+                    campo('projName', 'Nombre del proyecto *', p?.name, 'maxlength="120"') +
+                    area('projDesc', 'De qué se trata: objetivo y descripción *', p?.descripcion, 'maxlength="3000"') + `
+                    <fieldset class="field opciones">
+                        <legend>Coordinador o coordinadores *</legend>
+                        ${coords.map(u => `<label class="tarea"><input type="checkbox" name="projCoord" value="${escapeHtml(u.id)}" ${p?.coordinadores.includes(u.id) ? 'checked' : ''}><span>${escapeHtml(u.nombre)}</span></label>`).join('')
+                            || '<p class="role-desc" style="margin:0;">Todavía no hay coordinadores. Nómbralos en Permisos; puedes guardar el proyecto y asignarlo después.</p>'}
+                    </fieldset>
+                    <div class="dos">
+                        ${campoFecha('projFecha', 'Fecha para desarrollarlo *', p?.fecha)}
+                        ${campoFecha('projHora', 'Hora', p?.hora, 'time')}
+                    </div>` +
+                    campoFecha('projLimite', 'Fecha límite para tener todo listo', p?.limite) +
+                    campo('projLugar', 'Lugar', p?.lugar, 'maxlength="150"') +
+                    area('projTareas', 'Tareas (escribe una en cada línea)', p?.tareas.map(t => t.texto).join('\n'), 'placeholder="Reservar el salón&#10;Invitar al predicador"') +
+                    area('projPresupuesto', 'Presupuesto o materiales', p?.presupuesto, 'maxlength="1000"'),
+                    (p ? boton('Eliminar', 'btn-danger btn-sm', 'pedirEliminar', 'proyectos', id, p.name) : '') +
+                    boton('Guardar', 'btn-primary btn-sm', 'saveProject', id));
+            },
+            saveProject(id) {
+                const p = buscar('proyectos', id);
+                const elegidos = [...document.querySelectorAll('[name="projCoord"]:checked')].map(x => x.value);
+                const hayCoords = state.usuarios.some(u => u.rol === 'coordinador');
+                const datos = {
+                    name: valor('projName'), descripcion: valor('projDesc'),
+                    fecha: valor('projFecha'), hora: valor('projHora'), limite: valor('projLimite'),
+                    lugar: valor('projLugar'), presupuesto: valor('projPresupuesto')
+                };
+                if (!datos.name || !datos.descripcion) return showToast('Completa el nombre y de qué se trata');
+                if (hayCoords && !elegidos.length) return showToast('Elige al menos un coordinador');
+                if (!datos.fecha) return showToast('Elige la fecha para desarrollarlo');
+                if (datos.limite > datos.fecha) return showToast('La fecha límite debe ser antes de la fecha del proyecto');
+
+                // Una tarea que no cambió de texto conserva su marca de terminada
+                const libres = [...(p?.tareas || [])];
+                datos.tareas = valor('projTareas').split('\n').map(t => t.trim()).filter(Boolean).slice(0, 60).map((texto, n) => {
+                    const i = libres.findIndex(t => t.texto === texto);
+                    return i >= 0 ? libres.splice(i, 1)[0] : { id: `${Date.now()}-${n}`, texto: texto.slice(0, 200) };
+                });
+                datos.coordinadores = elegidos;
+                datos.coordNombres = elegidos.map(x => buscar('usuarios', x).nombre);
+                // La fecha de asignación cambia solo cuando cambian los coordinadores
+                if (elegidos.length && [...elegidos].sort().join() !== [...(p?.coordinadores || [])].sort().join()) {
+                    datos.asignadoEl = serverTimestamp();
+                    datos.asignadoPor = perfil.nombre;
+                }
+                guardar(p
+                    ? updateDoc(doc(db, 'proyectos', id), datos)
+                    : addDoc(collection(db, 'proyectos'), { ...PROYECTO_VACIO, orden: Date.now(), ...datos }), 'Proyecto guardado');
+            },
+            toggleTask(id, tarea, check) {
+                const p = buscar('proyectos', id);
+                if (!p) return;
+                const datos = { hechas: check.checked ? arrayUnion(tarea) : arrayRemove(tarea) };
+                if (p.estado === 'asignado') datos.estado = 'desarrollo';
+                guardar(updateDoc(doc(db, 'proyectos', id), datos), check.checked ? 'Tarea terminada' : 'Tarea pendiente');
+            },
+            setProjectState(id, estado) {
+                const avisos = { revision: 'Aviso enviado: listo para revisar', terminado: 'Proyecto terminado', desarrollo: 'Proyecto en desarrollo' };
+                guardar(updateDoc(doc(db, 'proyectos', id), { estado }), avisos[estado]);
+            },
+            openProgressModal(id) {
+                const proj = buscar('proyectos', id);
+                if (!proj) return;
+                openModal(`Avance del Coordinador — ${proj.name}`,
+                    area('progressInput', 'Avance y desarrollo del coordinador', proj.avance, 'maxlength="2800"'),
+                    boton('Guardar', 'btn-primary btn-sm', 'saveProgress', id));
+            },
+            saveProgress(id) {
+                const p = buscar('proyectos', id);
+                const datos = { avance: valor('progressInput') };
+                if (p?.estado === 'asignado') datos.estado = 'desarrollo';
+                guardar(updateDoc(doc(db, 'proyectos', id), datos), 'Avance guardado');
+            },
+            /* --- Junta Directiva --- */
+            openBoardModal(id) {
+                const a = buscar('privados', id);
+                const personas = state.usuarios.filter(u => ['pastor', 'moderador', 'junta'].includes(u.rol) || u.privada).map(u => u.nombre);
+                openModal(a ? 'Editar asunto' : 'Nuevo asunto de la Junta',
+                    campo('asTitulo', 'Título *', a?.title, 'maxlength="120"') +
+                    area('asDesc', 'De qué trata *', a?.descripcion, 'maxlength="3000"') + `
+                    <div class="dos">
+                        <div class="field">
+                            <label for="asTipo">Tipo *</label>
+                            <select id="asTipo" class="select-input">${['Proyecto', 'Reunión', 'Decisión'].map(t => `<option ${a?.tipo === t ? 'selected' : ''}>${t}</option>`).join('')}</select>
+                        </div>
+                        ${campoFecha('asFecha', 'Para qué fecha *', a?.fecha)}
+                    </div>` +
+                    campo('asResp', 'Responsable', a?.responsable, 'maxlength="80" list="asPersonas" placeholder="Nombre"') +
+                    `<datalist id="asPersonas">${personas.map(n => `<option value="${escapeHtml(n)}">`).join('')}</datalist>` +
+                    campo('asPresupuesto', 'Presupuesto', a?.presupuesto, 'maxlength="200"') +
+                    (a?.estado === 'terminado' ? area('asResultado', 'Acuerdo o resultado', a.resultado, 'maxlength="3000"') : ''),
+                    (a && isLeader() ? boton('Eliminar', 'btn-danger btn-sm', 'pedirEliminar', 'privados', id, a.title) : '') +
+                    boton('Guardar', 'btn-primary btn-sm', 'saveBoard', id));
+            },
+            saveBoard(id) {
+                const datos = {
+                    title: valor('asTitulo'), descripcion: valor('asDesc'), tipo: valor('asTipo'),
+                    fecha: valor('asFecha'), responsable: valor('asResp'), presupuesto: valor('asPresupuesto')
+                };
+                if ($('asResultado')) datos.resultado = valor('asResultado');
+                if (!datos.title || !datos.descripcion) return showToast('Completa el título y de qué trata');
+                if (!datos.fecha) return showToast('Elige para qué fecha es');
+                guardar(escribir('privados', id, datos, { estado: 'pendiente', resultado: '', agregadoPor: perfil.nombre, creado: serverTimestamp() }), 'Asunto guardado');
+            },
+            setBoardState(id, estado) {
+                guardar(updateDoc(doc(db, 'privados', id), { estado }), 'Estado actualizado');
+            },
+            openFinishModal(id) {
+                const a = buscar('privados', id);
+                if (!a) return;
+                openModal('Terminar: ' + a.title,
+                    area('finResultado', '¿Qué se acordó o cuál fue el resultado?', a.resultado, 'maxlength="3000"'),
+                    boton('Marcar terminado', 'btn-dark btn-sm', 'finishBoard', id));
+            },
+            finishBoard(id) {
+                guardar(updateDoc(doc(db, 'privados', id), { estado: 'terminado', resultado: valor('finResultado') }), 'Asunto terminado');
+            },
+
+            /* --- Permisos --- */
+            openOrgModal() {
+                logoNuevo = null;
+                openModal('Datos de la organización', `
+                    <div class="logo-campo">
+                        <div id="orgLogoVista" class="brand-badge logo-grande"></div>
+                        <div>
+                            <label for="orgLogoInput">Logo</label>
+                            <input id="orgLogoInput" type="file" accept="image/*" data-cambio="elegirLogo">
+                            <button type="button" class="btn btn-link" data-accion="quitarLogo">Quitar logo</button>
+                        </div>
+                    </div>` +
+                    campo('orgNameInput', 'Nombre de la iglesia u organización', state.config.orgName, 'maxlength="60"') +
+                    campo('orgAddressInput', 'Dirección', state.config.churchAddress, 'maxlength="150"') +
+                    (isModerator() ? campo('pastorTitleField', 'Título del rol principal', getPastorTitle(), 'maxlength="40" placeholder="Ej. Pastor, Fundador o Director"') : ''),
+                    boton('Guardar', 'btn-dark btn-sm', 'saveOrg'));
+                ponerLogo($('orgLogoVista'), state.config.orgName || APP);
+            },
+            async elegirLogo(input) {
+                if (!input.files[0]) return;
+                try {
+                    logoNuevo = await prepararLogo(input.files[0]);
+                    if ($('orgLogoVista')) ponerLogo($('orgLogoVista'), valor('orgNameInput') || APP, logoNuevo.logo, logoNuevo.logoFondo);
+                } catch (err) {
+                    console.error(err);
+                    showToast('No se pudo leer esa imagen. Prueba con PNG o JPG.');
+                }
+            },
+            quitarLogo() {
+                logoNuevo = { logo: '', logoFondo: '' };
+                $('orgLogoInput').value = '';
+                ponerLogo($('orgLogoVista'), valor('orgNameInput') || APP, '');
+            },
+            saveOrg() {
+                const datos = { orgName: valor('orgNameInput'), churchAddress: valor('orgAddressInput'), ...logoNuevo };
+                if (isModerator()) datos.pastorTitle = valor('pastorTitleField');
+                if (!datos.orgName || datos.pastorTitle === '') return showToast('Completa el nombre y el título');
+                guardar(updateDoc(doc(db, 'config', 'general'), datos), 'Datos actualizados');
+            },
+            pedirRol(id, select) {
+                const rol = select.value;
+                const u = buscar('usuarios', id);
+                render(); // muestra el rol actual hasta que se confirme
+                if (!u || rol === u.rol) return;
+                const avisos = {
+                    pastor: 'Tendrá control total, incluso para cambiar a otros líderes.',
+                    moderador: 'Podrá ver y cambiar todo, incluida la sección de la Junta Directiva y los permisos.',
+                    junta: 'Verá y podrá editar la sección de la Junta Directiva.',
+                    coordinador: 'Verá solo los proyectos que le asignes en la sección Proyectos.',
+                    miembro: 'Verá la comunidad y podrá enviar preguntas.',
+                    bloqueado: 'Ya no podrá ver nada en la app.'
+                };
+                confirmar('Cambiar rol', `${u.nombre} pasará a ser ${nombreRol(rol)}. ${avisos[rol]}`, 'Cambiar rol', 'setUserRole', id, rol);
+            },
+            setUserRole(id, rol) {
+                // Al cambiar de rol se retira también de sus proyectos
+                const u = buscar('usuarios', id);
+                guardar(runTransaction(db, async tx => {
+                    tx.update(doc(db, 'usuarios', id), { rol, privada: false });
+                    state.proyectos.filter(p => p.coordinadores.includes(id)).forEach(p => {
+                        tx.update(doc(db, 'proyectos', p.id), { coordinadores: arrayRemove(id), coordNombres: arrayRemove(u.nombre) });
+                    });
+                }), 'Rol actualizado');
+            },
+            togglePrivateAccess(id, check) {
+                guardar(updateDoc(doc(db, 'usuarios', id), { privada: check.checked }), 'Junta Directiva actualizada');
+            }
+        };
+
+        function ejecutar(nombre, el) {
+            const args = JSON.parse(el.dataset.args || '[]');
+            acciones[nombre]?.(...args, el);
+        }
+
+        document.addEventListener('click', e => {
+            if (e.target === $('modalBackdrop')) return closeModal();
+            const el = e.target.closest('[data-accion]');
+            if (el) ejecutar(el.dataset.accion, el);
+        });
+        document.addEventListener('change', e => {
+            if (e.target.dataset.cambio) ejecutar(e.target.dataset.cambio, e.target);
+        });
+        document.addEventListener('keydown', e => {
+            if (e.key === 'Escape') closeModal();
+        });
+
+        /* ============================================================
+           PANTALLAS DE ACCESO
+           ============================================================ */
+        // Logo de la organización o, si no tiene, sus iniciales ("Jesucristo es el Camino" = JC)
+        function ponerLogo(el, nombre, logo = state.config.logo, fondo = state.config.logoFondo) {
+            const valido = /^data:image\/(png|webp|jpeg);base64,/.test(logo || '');
+            el.classList.toggle('con-logo', valido);
+            el.classList.toggle('fondo-claro', valido && fondo === 'claro');
+            if (valido) {
+                const img = new Image();
+                img.alt = '';
+                img.src = logo;
+                el.replaceChildren(img);
+            } else {
+                el.textContent = (nombre.match(/(^|\s)\p{Lu}/gu) || [nombre[0]]).map(x => x.trim()).slice(0, 2).join('');
+            }
+        }
+
+        // Reduce el logo para guardarlo junto a los datos y elige el fondo que mejor lo muestra
+        async function prepararLogo(archivo) {
+            const url = URL.createObjectURL(archivo);
+            try {
+                const img = new Image();
+                img.src = url;
+                await img.decode();
+                const escala = Math.min(1, 256 / Math.max(img.naturalWidth, img.naturalHeight));
+                const c = document.createElement('canvas');
+                c.width = Math.max(1, Math.round(img.naturalWidth * escala));
+                c.height = Math.max(1, Math.round(img.naturalHeight * escala));
+                const ctx = c.getContext('2d');
+                ctx.drawImage(img, 0, 0, c.width, c.height);
+                const px = ctx.getImageData(0, 0, c.width, c.height).data;
+                let luz = 0, peso = 0;
+                for (let i = 0; i < px.length; i += 4) {
+                    luz += (px[i] * 0.3 + px[i + 1] * 0.59 + px[i + 2] * 0.11) * px[i + 3];
+                    peso += px[i + 3];
+                }
+                let logo = c.toDataURL('image/png');
+                if (logo.length > 300000) logo = c.toDataURL('image/webp', 0.85);
+                return { logo, logoFondo: peso && luz / peso > 150 ? 'oscuro' : 'claro' };
+            } finally {
+                URL.revokeObjectURL(url);
+            }
+        }
+
+        function mostrarMarco(conSesion) {
+            $('roleBanner').hidden = !conSesion;
+            $('navTabs').hidden = !conSesion;
+            $('cuentaBtn').hidden = !conSesion;
+            const nombre = state.config.orgName || APP;
+            $('brandTitle').textContent = nombre;
+            ponerLogo($('brandBadge'), nombre);
+            $('brandSub').textContent = conSesion ? state.config.churchAddress : 'Acceso para miembros';
+        }
+
+        function pantallaMensaje(titulo, texto, conSesion) {
+            mostrarMarco(false);
+            $('cuentaBtn').hidden = !conSesion;
+            $('appContent').innerHTML = `
+                <div class="card auth-wrap">
+                    <h2 class="section-title">${escapeHtml(titulo)}</h2>
+                    <p class="card-body" style="margin:8px 0 14px;">${escapeHtml(texto)}</p>
+                    ${boton('Volver a intentar', 'btn-primary', 'recargar')}
+                </div>`;
+        }
+
+        const camposPersona = p =>
+            campo('perNombre', 'Nombre y apellido', p?.nombre, 'maxlength="80" autocomplete="name"') +
+            campo('perTelefono', 'Número de teléfono', p?.telefono, 'maxlength="30" inputmode="tel" autocomplete="tel"') +
+            campo('perEmail', 'Correo electrónico (opcional)', p?.email, 'maxlength="120" inputmode="email" autocomplete="email" autocapitalize="none"');
+
+        const leerPersona = () => ({ nombre: valor('perNombre'), telefono: valor('perTelefono'), email: valor('perEmail') });
+
+        function revisarPersona(p) {
+            if (!p.nombre) return 'Escribe tu nombre y apellido.';
+            if (!/^[+\d\s().-]+$/.test(p.telefono) || p.telefono.replace(/\D/g, '').length < 7) return 'Escribe un número de teléfono válido.';
+            if (p.email && !/^\S+@\S+\.\S+$/.test(p.email)) return 'Escribe un correo válido o déjalo vacío.';
+            return '';
+        }
+
+        function renderAcceso() {
+            mostrarMarco(false);
+            const registro = vistaAcceso === 'registro';
+            const olvido = vistaAcceso === 'olvido';
+            const titulo = registro ? 'Bienvenido' : olvido ? 'Recuperar contraseña' : 'Entrar con contraseña';
+            $('appContent').innerHTML = `
+                <form id="authForm" class="card auth-wrap" novalidate>
+                    <h2 class="section-title">${titulo}</h2>
+                    <p class="section-sub" style="margin-bottom:14px;">${registro ? 'Escribe tus datos para entrar. Solo los líderes ven tu teléfono y correo.' : olvido ? 'Te enviaremos un enlace a tu correo.' : 'Para quienes protegieron su cuenta.'}</p>
+                    ${registro ? camposPersona() : `
+                    <div class="field">
+                        <label for="authEmail">Correo electrónico</label>
+                        <input id="authEmail" type="email" class="input" autocomplete="email" autocapitalize="none">
+                    </div>`}
+                    ${vistaAcceso === 'entrar' ? `
+                    <div class="field">
+                        <label for="authPass">Contraseña</label>
+                        <input id="authPass" type="password" class="input" autocomplete="current-password">
+                    </div>` : ''}
+                    <p id="authError" class="auth-error" role="alert"></p>
+                    <button id="authSubmit" type="submit" class="btn btn-primary">${olvido ? 'Enviar correo' : 'Entrar'}</button>
+                    <div class="auth-links">
+                        ${registro
+                            ? boton('Ya tengo contraseña', 'btn-outline', 'verAcceso', 'entrar')
+                            : boton('Volver', 'btn-outline', 'verAcceso', olvido ? 'entrar' : 'registro')}
+                        ${vistaAcceso === 'entrar' ? boton('Olvidé mi contraseña', 'btn-outline', 'verAcceso', 'olvido') : ''}
+                    </div>
+                </form>`;
+        }
+
+        document.addEventListener('submit', async e => {
+            if (e.target.id === 'chatForm') {
+                e.preventDefault();
+                const texto = valor('chatTexto');
+                if (!texto) return;
+                $('chatTexto').value = '';
+                addDoc(collection(db, e.target.dataset.canal), { uid, nombre: perfil.nombre, texto, creado: serverTimestamp() }).catch(avisarError);
+                return;
+            }
+            if (e.target.id !== 'authForm') return;
+            e.preventDefault();
+            const vista = vistaAcceso;
+            const email = valor('authEmail');
+            const pass = $('authPass')?.value || '';
+            const error = texto => { if ($('authError')) $('authError').textContent = texto; };
+            if (vista === 'registro') {
+                const datos = leerPersona();
+                const falta = revisarPersona(datos);
+                if (falta) return error(falta);
+                datosRegistro = datos;
+            } else if (!email || (vista === 'entrar' && !pass)) {
+                return error('Completa todos los campos.');
+            }
+            const btn = $('authSubmit');
+            btn.disabled = true;
+            error('');
+            try {
+                if (vista === 'registro') {
+                    if (uid) await crearPerfil();
+                    else await signInAnonymously(auth);
+                } else if (vista === 'olvido') {
+                    await sendPasswordResetEmail(auth, email);
+                    showToast('Si el correo tiene cuenta, recibirás un enlace');
+                    acciones.verAcceso('entrar');
+                } else {
+                    await signInWithEmailAndPassword(auth, email, pass);
+                }
+            } catch (err) {
+                console.error(err);
+                datosRegistro = null;
+                error(textoError(err));
+                btn.disabled = false;
+            }
+        });
+
+        /* ============================================================
+           RENDERIZADO PRINCIPAL
+           ============================================================ */
+        function render() {
+            if (!perfil) return;
+            if (perfil.rol === 'bloqueado') {
+                pantallaMensaje('Cuenta sin acceso', 'Un líder retiró el acceso de esta cuenta. Habla con tu organización si crees que es un error.', true);
+                return;
+            }
+            if (!canAccessTab(activeTab)) activeTab = 'comunidad';
+            mostrarMarco(true);
+            renderBanner();
+            renderTabs();
+            const vistas = {
+                comunidad: renderComunidad,
+                proyectos: renderProyectos,
+                privada: renderPrivada,
+                preguntas: renderPreguntas,
+                permisos: renderPermisos
+            };
+            $('appContent').innerHTML = vistas[activeTab]();
+        }
+
+        /* ============================================================
+           INICIO
+           ============================================================ */
+        if (typeof firebaseConfig === 'undefined' || String(firebaseConfig.apiKey).includes('PEGA_AQUI')) {
+            pantallaMensaje('Falta conectar Firebase', 'Pega los datos de tu proyecto en el archivo firebase-config.js. Los pasos están en README.md.', false);
+        } else {
+            const app = initializeApp(firebaseConfig);
+            auth = initializeAuth(app, { persistence: [indexedDBLocalPersistence, browserLocalPersistence] });
+            auth.languageCode = 'es';
+            db = initializeFirestore(app, {
+                localCache: persistentLocalCache({ tabManager: persistentMultipleTabManager() })
+            });
+            escucharConfig();
+            onAuthStateChanged(auth, user => {
+                if (user) {
+                    if (uid !== user.uid) iniciarSesion(user);
+                } else if (uid || !$('authForm')) {
+                    terminarSesion();
+                    renderAcceso();
+                }
+            });
+        }
+    </script>
+</body>
+</html>
