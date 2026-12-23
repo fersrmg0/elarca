@@ -577,6 +577,14 @@
         .msg { justify-self: start; max-width: 86%; padding: 9px 12px; border-radius: 14px 14px 14px 4px; background: #eef1f6; font-size: 14px; white-space: pre-line; overflow-wrap: anywhere; }
         .msg.mio { justify-self: end; background: var(--navy); color: #ffffff; border-radius: 14px 14px 4px 14px; }
         .msg small { display: block; font-size: 12px; opacity: 0.8; }
+        .encargo { border-color: var(--accent); }
+        .encargo + .encargo, .cuando + .chat { margin-top: 12px; }
+        .cuando { margin: 4px 0 0; font-weight: 700; color: var(--accent); }
+        .hilo { min-height: 0; margin: 12px 0; }
+        .elegir { max-height: 240px; overflow-y: auto; border: 1px solid var(--border); border-radius: var(--radius-sm); padding: 0 10px; margin-top: 8px; }
+        .elegir .tarea { display: flex; align-items: center; margin: 0; font-size: 14px; font-weight: 500; }
+        .dos-hora { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; }
+        .dos-hora .input { padding-left: 10px; padding-right: 6px; }
         #chatForm { display: flex; gap: 8px; width: 100%; }
         #chatForm .input { flex: 1; min-width: 0; }
 
@@ -1043,6 +1051,10 @@
             usuarios: [],
             solicitudes: [],
             oraciones: [],
+            oracionesPastor: [],
+            preguntasPastor: [],
+            preguntasJunta: [],
+            encargos: [],
             ultimos: {}   // último mensaje de cada conversación
         });
 
@@ -1183,6 +1195,10 @@
         const isLeader = () => perfil?.rol === 'pastor' || perfil?.rol === 'moderador';
         const isModerator = () => perfil?.rol === 'moderador';
         const isCoordinator = () => perfil?.rol === 'coordinador';
+        const isPastor = () => perfil?.rol === 'pastor';
+        const enJunta = () => isLeader() || perfil?.rol === 'junta' || (isCoordinator() && perfil.privada === true);
+        // Sin un pastor registrado nadie leería lo privado: hasta entonces no se ofrece
+        const hayPastor = () => state.config.hayPastor === true;
 
         function canAccessTab(tab) {
             if (oculta(tab)) return false;
@@ -1327,7 +1343,11 @@
                 escucharProyectos(collection(db, 'proyectos'));
                 escucharColeccion('solicitudes', masNuevo);
                 escucharColeccion('oraciones', masNuevo, query(collection(db, 'oraciones'), orderBy('creado', 'desc'), limit(200)));
-                escucharColeccion('usuarios', (a, b) => String(a.nombre).localeCompare(String(b.nombre), 'es'));
+                escuchar(collection(db, 'usuarios'), snap => {
+                    state.usuarios = snap.docs.map(leer).sort((a, b) => String(a.nombre).localeCompare(String(b.nombre), 'es'));
+                    const hay = state.usuarios.some(u => u.rol === 'pastor');
+                    if (!snap.metadata.fromCache && configExiste && hayPastor() !== hay) updateDoc(doc(db, 'config', 'general'), { hayPastor: hay }).catch(console.warn);
+                });
                 escucharColeccion('preguntas', masNuevo, query(collection(db, 'preguntas'), orderBy('creado', 'desc'), limit(200)));
             } else {
                 if (isCoordinator()) {
@@ -1343,6 +1363,13 @@
                 juntar('todas', where('visible', '==', 'todos'));
                 escucharColeccion('preguntas', masNuevo, query(collection(db, 'preguntas'), where('uid', '==', uid)));
             }
+            // Lo privado del Pastor solo lo pide él. Los demás piden lo suyo
+            const recientes = nombre => query(collection(db, nombre), orderBy('creado', 'desc'), limit(200));
+            const mias = nombre => query(collection(db, nombre), where('uid', '==', uid));
+            escucharColeccion('preguntasPastor', masNuevo, (isPastor() ? recientes : mias)('preguntasPastor'));
+            escucharColeccion('oracionesPastor', masNuevo, (isPastor() ? recientes : mias)('oracionesPastor'));
+            escucharColeccion('preguntasJunta', masNuevo, (enJunta() ? recientes : mias)('preguntasJunta'));
+            escucharColeccion('encargos', masNuevo, (isLeader() ? recientes : mias)('encargos'));
             if (canAccessTab('privada')) {
                 escucharColeccion('privados', porFechaProyecto);
                 seguirCanal(CANAL_JUNTA);
@@ -1671,11 +1698,11 @@
         }
 
         function renderTabs() {
-            const pendientes = isLeader() ? state.preguntas.filter(q => !q.resolved).length : 0;
+            const pendientes = isLeader() ? todasPreguntas().filter(q => !q.resolved && q.uid !== uid).length + (activeTab === 'preguntas' ? 0 : state.encargos.filter(porAtender).length) : 0;
             const nuevosEn = canales => canales.some(hayNuevos);
             const tabs = [
                 { id: 'comunidad', label: 'Inicio', icono: '<path d="M4 11l8-7 8 7v8a1 1 0 0 1-1 1h-5v-6h-4v6H5a1 1 0 0 1-1-1z"/>' },
-                { id: 'oracion', label: 'Oración', icono: '<path d="M12 20s-7-4.500-7-10a4 4 0 0 1 7-2.600A4 4 0 0 1 19 10c0 5.500-7 10-7 10z"/>', count: isLeader() ? state.oraciones.filter(o => !o.respondida && o.uid !== uid && ms(o) > vistoHasta('oraciones')).length : 0 },
+                { id: 'oracion', label: 'Oración', icono: '<path d="M12 20s-7-4.500-7-10a4 4 0 0 1 7-2.600A4 4 0 0 1 19 10c0 5.500-7 10-7 10z"/>', count: isLeader() ? todasOraciones().filter(o => !o.respondida && o.uid !== uid && ms(o) > vistoHasta('oraciones')).length : 0 },
                 { id: 'proyectos', label: 'Proyectos', icono: '<rect x="4" y="5" width="16" height="15" rx="2"/><path d="M9 3h6v4H9zM8 13l3 3 5-5"/>', punto: nuevosEn(state.proyectos.map(p => canalProyecto(p.id))), count: isLeader() ? state.proyectos.filter(p => p.estado === 'revision').length : 0 },
                 { id: 'privada', label: 'Junta', icono: '<rect x="5" y="11" width="14" height="9" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/>', punto: nuevosEn([CANAL_JUNTA]) },
                 { id: 'preguntas', label: 'Preguntas', icono: '<path d="M5 5h14a1 1 0 0 1 1 1v10a1 1 0 0 1-1 1h-7l-5 4v-4H5a1 1 0 0 1-1-1V6a1 1 0 0 1 1-1z"/><path d="M8 10h8M8 13h5"/>', count: pendientes },
@@ -1883,6 +1910,7 @@
             `).join('') || '<p class="role-desc">No hay horarios todavía.</p>';
 
             return `
+                ${renderMisEncargos()}
                 ${renderMensaje()}
                 ${tarjetaAvisos()}
                 ${registroEn('arriba')}
@@ -1904,7 +1932,7 @@
                 </div>
 
                 ${leader || oculta('preguntas') ? '' : `<div class="card">
-                    <h2 class="section-title">Escribe al ${escapeHtml(getPastorTitle())} y su equipo</h2>
+                    <h2 class="section-title">Escribir al ${escapeHtml(getPastorTitle())}</h2>
                     <p class="card-body" style="margin:8px 0 12px;">Haz una pregunta, envía un mensaje o cuéntanos si algo de la app falla.</p>
                     <div class="btn-row">${boton('Escribir mensaje', 'btn-primary btn-sm', 'openContactModal', MOTIVOS[0])}${boton('Algo falla en la app', 'btn-outline btn-sm', 'openContactModal', MOTIVO_FALLO)}</div>
                 </div>`}
@@ -1987,7 +2015,13 @@
         /* ============================================================
            PETICIONES DE ORACIÓN
            ============================================================ */
+        // Las "solo al Pastor" viven aparte; se muestran juntas y en orden
+        const todasOraciones = () => [...state.oraciones, ...state.oracionesPastor].sort(masNuevo);
+        const coleccionOracion = o => o.visible === 'pastor' ? 'oracionesPastor' : 'oraciones';
+        const VISIBLE = { todos: () => 'Para toda la iglesia', lideres: () => `${getPastorTitle()} y su equipo`, pastor: () => `Solo el ${getPastorTitle()}` };
+
         function tarjetaOracion(o) {
+            const col = coleccionOracion(o);
             const mia = o.uid === uid;
             const leader = isLeader();
             const orando = o.orando || [];
@@ -1995,7 +2029,7 @@
             return `
                 <article class="card">
                     <div class="btn-row" style="margin-bottom:8px;">
-                        <span class="pill ${o.visible === 'todos' ? '' : 'gris'}">${o.visible === 'todos' ? 'Para toda la iglesia' : 'Solo líderes'}</span>
+                        <span class="pill ${o.visible === 'todos' ? '' : 'gris'}">${escapeHtml((VISIBLE[o.visible] || VISIBLE.lideres)())}</span>
                         ${o.respondida ? '<span class="pill verde">Respondida</span>' : ''}
                     </div>
                     <p class="oracion-texto">${escapeHtml(o.texto)}</p>
@@ -2003,10 +2037,10 @@
                     <div class="card-footer">
                         <div class="btn-row">
                             ${o.respondida ? '' : orando.includes(uid)
-                                ? boton('✓ Estoy orando', 'btn-success btn-sm', 'orar', o.id, false)
-                                : mia ? '' : boton('Voy a orar', 'btn-primary btn-sm', 'orar', o.id, true)}
-                            ${mia && !o.respondida ? boton('Dios respondió', 'btn-outline btn-sm', 'oracionRespondida', o.id) : ''}
-                            ${mia || leader ? boton('Eliminar', 'btn-danger btn-sm', 'pedirEliminar', 'oraciones', o.id, 'esta petición') : ''}
+                                ? boton('✓ Estoy orando', 'btn-success btn-sm', 'orar', col, o.id, false)
+                                : mia ? '' : boton('Voy a orar', 'btn-primary btn-sm', 'orar', col, o.id, true)}
+                            ${mia && !o.respondida ? boton('Dios respondió', 'btn-outline btn-sm', 'oracionRespondida', col, o.id) : ''}
+                            ${mia || leader ? boton('Eliminar', 'btn-danger btn-sm', 'pedirEliminar', col, o.id, 'esta petición') : ''}
                         </div>
                         ${orando.length ? `<span class="role-desc">${orando.length} ${orando.length === 1 ? 'persona ora' : 'personas oran'}</span>` : ''}
                     </div>
@@ -2014,8 +2048,8 @@
         }
 
         function renderOracion() {
-            const abiertas = state.oraciones.filter(o => !o.respondida);
-            const respondidas = state.oraciones.filter(o => o.respondida);
+            const abiertas = todasOraciones().filter(o => !o.respondida);
+            const respondidas = todasOraciones().filter(o => o.respondida);
             return `
                 <div class="section-header">
                     <div>
@@ -2290,30 +2324,42 @@
         /* ============================================================
            SECCIÓN 4: PREGUNTAS
            ============================================================ */
-        function renderPreguntas() {
-            const leader = isLeader();
-            const cards = state.preguntas.map(q => `
+        const CAJAS_PREGUNTAS = ['preguntas', 'preguntasPastor', 'preguntasJunta'];
+        const todasPreguntas = () => CAJAS_PREGUNTAS.flatMap(caja => state[caja].map(q => ({ ...q, caja }))).sort(masNuevo);
+        const QUIEN_LEE = { preguntasPastor: () => `Solo el ${getPastorTitle()}`, preguntasJunta: () => `${getPastorTitle()} y Junta Directiva` };
+
+        function tarjetaPregunta(q) {
+            const leader = isLeader() && q.uid !== uid;
+            const ajena = q.uid !== uid;
+            return `
                 <div class="card">
                     <div style="display:flex; justify-content:space-between; align-items:center; gap:8px; flex-wrap:wrap;">
-                        <span class="pill">${escapeHtml(q.topic)}</span>
+                        <span class="btn-row"><span class="pill">${escapeHtml(q.topic)}</span>${QUIEN_LEE[q.caja] ? `<span class="pill gris">${escapeHtml(QUIEN_LEE[q.caja]())}</span>` : ''}</span>
                         ${q.resolved
                             ? '<span class="pill" style="background:var(--success-soft); color:var(--success);">Resuelta</span>'
                             : '<span class="pill pill-gold">Pendiente</span>'}
                     </div>
                     <h3 class="card-title break">${escapeHtml(q.question)}</h3>
-                    ${leader ? `<p class="role-desc" style="margin:0;">Enviado por: ${escapeHtml(q.from)}</p>` : ''}
+                    ${ajena ? `<p class="role-desc" style="margin:0;">Enviado por: ${escapeHtml(q.from)}</p>` : ''}
                     ${q.reply ? `<div class="reply-box"><strong>Respuesta:</strong> ${escapeHtml(q.reply)}</div>` : ''}
                     ${leader ? `<div class="card-footer">
-                        ${boton(q.reply ? 'Editar Respuesta' : 'Responder', 'btn-primary btn-sm', 'openReplyModal', q.id)}
+                        ${boton(q.reply ? 'Editar Respuesta' : 'Responder', 'btn-primary btn-sm', 'openReplyModal', q.caja, q.id)}
                         <div class="btn-row">
-                            ${boton(q.resolved ? 'Marcar Pendiente' : 'Marcar Resuelta', 'btn-outline btn-sm', 'toggleQuestionResolved', q.id)}
-                            ${boton('Eliminar', 'btn-danger btn-sm', 'pedirEliminar', 'preguntas', q.id, q.question)}
+                            ${boton(q.resolved ? 'Marcar Pendiente' : 'Marcar Resuelta', 'btn-outline btn-sm', 'toggleQuestionResolved', q.caja, q.id)}
+                            ${boton('Eliminar', 'btn-danger btn-sm', 'pedirEliminar', q.caja, q.id, q.question)}
                         </div>
                     </div>` : ''}
-                </div>
-            `).join('') || `<div class="card"><p class="card-body">${leader ? 'No hay preguntas registradas todavía.' : 'Todavía no has enviado nada.'}</p></div>`;
+                </div>`;
+        }
 
+        function renderPreguntas() {
+            const leader = isLeader();
+            const todas = todasPreguntas();
+            // La Junta ve también lo que otros le escriben, cuando ya aceptó su rol
+            const paraJunta = !leader && enJunta() && !rolPendiente('junta') ? todas.filter(q => q.caja === 'preguntasJunta' && q.uid !== uid) : [];
+            const propias = leader ? todas : todas.filter(q => q.uid === uid);
             return `
+                ${leader ? renderEncargos() : ''}
                 <div class="section-header">
                     <div>
                         <h2 class="section-title">${leader ? 'Preguntas y mensajes' : 'Mis preguntas y mensajes'}</h2>
@@ -2321,8 +2367,111 @@
                     </div>
                     ${leader ? '' : boton('+ Escribir', 'btn-primary btn-sm', 'openContactModal', MOTIVOS[0])}
                 </div>
-                ${cards}
+                ${propias.map(tarjetaPregunta).join('') || `<div class="card"><p class="card-body">${leader ? 'No hay preguntas registradas todavía.' : 'Todavía no has enviado nada.'}</p></div>`}
+                ${paraJunta.length ? `<h3 class="role-group">Mensajes para la Junta Directiva <span>(${paraJunta.length})</span></h3>${paraJunta.map(tarjetaPregunta).join('')}` : ''}
             `;
+        }
+
+        /* ============================================================
+           ASIGNACIONES Y MENSAJES A UNA PERSONA
+           Los envían el pastor o el moderador. La persona responde desde Inicio.
+           hilo: líneas de la conversación. de 'p' = la persona, de 'e' = el pastor y su equipo
+           ============================================================ */
+        const cuandoEs = e => e.fecha ? `${fechaTexto(e.fecha, { weekday: 'long', day: 'numeric', month: 'long' })}, ${horaTexto(e.hora)}` : '';
+        const ESTADOS_ENCARGO = {
+            espera: ['Esperando respuesta', 'pill-gold'],
+            si: ['Entendido', 'verde'],
+            no: ['No puede', 'rojo'],
+            resp: ['Respondió', 'azul'],
+            cerrado: ['Ya no le toca', 'gris']
+        };
+        const equipo = () => `${getPastorTitle()} y su equipo`;
+        const lineaNueva = (de, texto) => arrayUnion({ de, texto, ms: Date.now() });
+        const caducado = e => Boolean(e.fecha) && e.fecha < hoy();
+        const sinPersona = e => e.estado === 'cerrado' && !e.nuevo && !caducado(e);
+        // Lo que un líder tiene que mirar: alguien no puede y nadie le contestó, falta elegir a otra persona o hay algo escrito sin ver
+        const porAtender = e => e.uid !== uid && !caducado(e) && (sinPersona(e) || (e.hilo.at(-1)?.de === 'p' && (e.estado === 'no' || e.hilo.at(-1).ms > vistoHasta('encargos'))));
+
+        const pintarHilo = (e, yo) => e.hilo.length ? `<div class="chat hilo">${e.hilo.map(h => `
+            <div class="msg ${h.de === yo ? 'mio' : ''}"><small>${h.de === yo ? 'Tú' : escapeHtml(h.de === 'p' ? e.nombre : equipo())}</small>${escapeHtml(h.texto)}</div>`).join('')}</div>` : '';
+
+        // En Inicio, solo para su dueño. Al pasar la fecha o quitarlo no queda nada
+        function renderMisEncargos() {
+            return state.encargos.filter(e => e.uid === uid && !e.visto && !caducado(e)).map(e => {
+                const asignacion = e.tipo === 'asignacion';
+                const cerrado = e.estado === 'cerrado';
+                return `
+                <section class="card encargo">
+                    <span class="pill pill-gold">Para ti</span>
+                    <h2 class="card-title break">${escapeHtml(e.texto)}</h2>
+                    ${asignacion ? `<p class="cuando">${cerrado ? 'Ya no te toca esta vez' : escapeHtml(cuandoEs(e))}</p>` : ''}
+                    <p class="role-desc" style="margin:4px 0 0;">De: ${escapeHtml(equipo())}</p>
+                    ${pintarHilo(e, 'p')}
+                    <div class="btn-row" style="margin-top:12px;">
+                        ${asignacion && e.estado === 'espera' ? boton('Entendido', 'btn-primary btn-sm', 'aceptarEncargo', e.id) : ''}
+                        ${asignacion && ['espera', 'si'].includes(e.estado) ? boton('No puedo', 'btn-outline btn-sm', 'openEncargoLinea', e.id, 'no') : ''}
+                        ${cerrado ? '' : boton(asignacion ? 'Escribir mensaje' : 'Responder', asignacion ? 'btn-outline btn-sm' : 'btn-primary btn-sm', 'openEncargoLinea', e.id, 'p')}
+                        ${cerrado || e.estado === 'no' || !asignacion ? boton('Quitar', 'btn-outline btn-sm', 'quitarEncargo', e.id) : ''}
+                    </div>
+                </section>`;
+            }).join('');
+        }
+
+        function tarjetaEncargo(e) {
+            const asignacion = e.tipo === 'asignacion';
+            const [estado, clase] = ESTADOS_ENCARGO[e.estado] || ESTADOS_ENCARGO.espera;
+            const abierto = asignacion && e.estado !== 'cerrado' && !caducado(e);
+            return `
+                <article class="card">
+                    <div class="btn-row" style="margin-bottom:8px;">
+                        <span class="pill gris">${asignacion ? 'Asignación' : 'Mensaje'}</span>
+                        <span class="pill ${sinPersona(e) ? 'rojo' : clase}">${e.nuevo && e.nuevo !== '-' ? `Ahora le toca a ${escapeHtml(e.nuevo)}` : sinPersona(e) ? 'Falta elegir a otra persona' : estado}</span>
+                    </div>
+                    <h3 class="card-title break" style="margin-top:0;">${escapeHtml(e.nombre)}</h3>
+                    <p class="card-body">${escapeHtml(e.texto)}</p>
+                    ${asignacion ? `<p class="cuando">${escapeHtml(cuandoEs(e))}</p>` : ''}
+                    ${pintarHilo(e, 'e')}
+                    <div class="btn-row" style="margin-top:12px;">
+                        ${e.uid === uid ? '' : boton('Responder', 'btn-primary btn-sm', 'openEncargoLinea', e.id, 'e')}
+                        ${abierto ? boton('Cambiar el día', 'btn-outline btn-sm', 'openEncargoFecha', e.id) + boton('Asignar a otra persona', 'btn-outline btn-sm', 'openEncargoOtro', e.id) : ''}
+                        ${sinPersona(e) ? boton('Elegir a la persona', 'btn-outline btn-sm', 'openEncargoOtro', e.id) : ''}
+                    </div>
+                    ${boton('Eliminar', 'btn-link', 'pedirEliminar', 'encargos', e.id, e.texto)}
+                </article>`;
+        }
+
+        function renderEncargos() {
+            const viejo = e => !porAtender(e) && !sinPersona(e) && (caducado(e) || e.estado === 'cerrado' || (e.tipo === 'mensaje' && (e.visto || Date.now() - (e.hilo.at(-1)?.ms || ms(e)) > 7 * 864e5)));
+            const nuevos = state.encargos.filter(e => !viejo(e)).sort((a, b) => porAtender(b) - porAtender(a) || masNuevo(a, b));
+            return `
+                <div class="section-header">
+                    <div>
+                        <h2 class="section-title">Asignaciones y mensajes</h2>
+                        <p class="section-sub">Lo que tú y el equipo le envían a una persona. Solo lo ve ella.</p>
+                    </div>
+                    ${boton('+ Nuevo', 'btn-primary btn-sm', 'openEncargoModal', '')}
+                </div>
+                ${nuevos.map(tarjetaEncargo).join('') || '<div class="card"><p class="card-body">No hay nada pendiente.</p></div>'}
+                ${plegado('Anteriores', state.encargos.filter(viejo), tarjetaEncargo)}`;
+        }
+
+        // Casillas para elegir a quién. La lista se filtra al escribir
+        const aQuienes = () => state.usuarios.filter(u => u.id !== uid && u.rol !== 'bloqueado');
+        const listaElegir = (tipo, nadie) => `
+            <input id="encBusca" type="search" class="input" placeholder="Buscar por nombre" aria-label="Buscar por nombre" autocomplete="off">
+            <div class="elegir">
+                ${nadie ? `<label class="tarea"><input type="radio" name="encQuien" value="" checked><span>Lo decido después</span></label><label class="tarea"><input type="radio" name="encQuien" value="-"><span>A nadie, solo quitársela</span></label>` : ''}
+                ${aQuienes().map(u => `<label class="tarea" data-buscar="${escapeHtml(sinTildes(u.nombre))}"><input type="${tipo}" name="encQuien" value="${escapeHtml(u.id)}"><span>${escapeHtml(u.nombre)}</span></label>`).join('') || '<p class="role-desc">Todavía no hay más personas registradas.</p>'}
+            </div>`;
+        const elegidos = () => [...document.querySelectorAll('[name="encQuien"]:checked')].map(x => x.value).filter(Boolean);
+        const camposCuando = (fecha = '', hora = '') => `<div class="dos-hora">${campoFecha('encFecha', 'Día', fecha)}${campoFecha('encHora', 'Hora', hora, 'time')}</div>`;
+        function faltaCuando() {
+            if (!$('encFecha').value || !$('encHora').value) return 'Pon el día y la hora';
+            return $('encFecha').value < hoy() ? 'Elige un día que no haya pasado' : '';
+        }
+        const crearEncargo = (u, tipo, texto, fecha, hora) => addDoc(collection(db, 'encargos'), { uid: u.id, nombre: u.nombre, tipo, texto, fecha, hora, estado: 'espera', hilo: [], visto: false, creado: serverTimestamp() });
+        async function avisarEncargos(refs) {
+            for (const ref of refs) await avisar('encargo', { id: ref.id });
         }
 
         /* ============================================================
@@ -2350,6 +2499,7 @@
                 $('refFormaCaja').hidden = !ver;
                 if (ver) $('refForma').value = ver.forma;
             }
+            if (e.target.id === 'encBusca') document.querySelectorAll('.elegir [data-buscar]').forEach(x => { x.hidden = !x.dataset.buscar.includes(sinTildes(e.target.value.trim())); });
             if (e.target.id !== 'buscaPersona') return;
             textoBusqueda = e.target.value;
             filtrarPersonas();
@@ -2372,6 +2522,7 @@
                             <label for="rol_${escapeHtml(u.id)}">Rol</label>
                             <select id="rol_${escapeHtml(u.id)}" class="select-input" data-cambio="pedirRol" data-args="${escapeHtml(JSON.stringify([u.id]))}" ${editable ? '' : 'disabled'}>${opciones}</select>
                         </div>
+                        ${soyYo || u.rol === 'bloqueado' ? '' : `<div style="margin:0 0 12px;">${boton('Enviar mensaje o asignación', 'btn-outline btn-sm', 'openEncargoModal', u.id)}</div>`}
                         ${u.rol === 'coordinador' ? `
                             <div class="field">
                                 <label>Proyectos asignados</label>
@@ -2452,6 +2603,7 @@
                     <input id="buscaPersona" type="search" class="input" value="${escapeHtml(textoBusqueda)}" placeholder="Nombre, teléfono o correo" autocomplete="off">
                 </div>
                 <div id="listaPersonas">${listas}</div>
+                ${oculta('preguntas') ? renderEncargos() : ''}
                 <div class="card" style="margin-top:20px;">
                     <h3 class="card-title" style="margin-top:0;">Mantenimiento</h3>
                     <p class="card-body" style="margin-bottom:12px;">${ES_APK
@@ -2478,7 +2630,7 @@
         // Busca la cuenta que usa un número, escrito de cualquier forma
         const cuentaDe = telefono => telefono && state.usuarios.find(u => claveTelefono(u.telefono) === claveTelefono(telefono));
 
-        const NOMBRES = { eventos: 'evento', horarios: 'horario', proyectos: 'proyecto', privados: 'asunto', preguntas: 'pregunta', usuarios: 'persona', oraciones: 'petición' };
+        const NOMBRES = { encargos: 'envío', preguntasPastor: 'pregunta', preguntasJunta: 'pregunta', oracionesPastor: 'petición', eventos: 'evento', horarios: 'horario', proyectos: 'proyecto', privados: 'asunto', preguntas: 'pregunta', usuarios: 'persona', oraciones: 'petición' };
 
         let logoNuevo = null; // logo elegido, antes de guardar
         let portadaNueva = null;
@@ -2648,11 +2800,11 @@
             const contacto = correo ? `Escribe a <strong>${escapeHtml(correo)}</strong> o habla con un líder.` : 'Habla con un líder de la iglesia.';
             return `<div class="privacidad">
                 <h3>Qué guardamos</h3>
-                <p>Tu nombre, tu teléfono, tu correo si lo escribes, tu rol y lo que envías: preguntas, peticiones de oración, mensajes y asistencia a eventos.${aportes ? ' También los diezmos, ofrendas y donaciones que tú anotes.' : ''}</p>
+                <p>Tu nombre, tu teléfono, tu correo si lo escribes, tu rol y lo que envías: preguntas, peticiones de oración, mensajes, respuestas a tus asignaciones y asistencia a eventos.${aportes ? ' También los diezmos, ofrendas y donaciones que tú anotes.' : ''}</p>
                 <h3>Para qué</h3>
                 <p>Para avisarte de actividades, responderte y coordinar proyectos.</p>
                 <h3>Quién los ve</h3>
-                <p>Tu teléfono y tu correo solo los ven el pastor y su equipo. Una petición "para toda la iglesia" la ven todos los miembros. ${aportes ? 'Tu registro de diezmos y ofrendas lo ven solo el pastor y su equipo. ' : ''}No escribas datos de salud de otra persona sin su permiso.</p>
+                <p>Tu teléfono y tu correo solo los ven el pastor y su equipo. En lo que envías tú eliges quién lo lee: lo que marcas "solo el ${escapeHtml(getPastorTitle())}" en la app solo lo ve él, y una petición "para toda la iglesia" la ven todos los miembros. ${aportes ? 'Tu registro de diezmos y ofrendas lo ven solo el pastor y su equipo. ' : ''}No escribas datos de salud de otra persona sin su permiso.</p>
                 <h3>Cuánto tiempo</h3>
                 <p>Mientras tengas cuenta. En <strong>Mi cuenta</strong> puedes corregir tus datos o borrarla cuando quieras.</p>
                 <h3>Menores</h3>
@@ -2665,7 +2817,7 @@
         const guardarClausulas = (grupo, datos, mensaje) =>
             guardar(updateDoc(doc(db, 'config', 'general'), { clausulas: { ...state.config.clausulas, [grupo]: datos } }), mensaje);
 
-        const COLECCIONES_COPIA = ['config', 'usuarios', 'eventos', 'horarios', 'proyectos', 'privados', 'preguntas', 'oraciones', 'reflexiones', 'aportes'];
+        const COLECCIONES_COPIA = ['config', 'usuarios', 'eventos', 'horarios', 'proyectos', 'privados', 'preguntas', 'oraciones', 'reflexiones', 'aportes', 'preguntasJunta', 'encargos'];
         const RECUPERABLES = ['eventos', 'horarios', 'proyectos', 'privados'];
         const aTexto = v => v?.toMillis ? { __fecha: v.toMillis() } : Array.isArray(v) ? v.map(aTexto) : v && typeof v === 'object' ? Object.fromEntries(Object.entries(v).map(([k, x]) => [k, aTexto(x)])) : v;
         const deTexto = v => v?.__fecha ? Timestamp.fromMillis(v.__fecha) : Array.isArray(v) ? v.map(deTexto) : v && typeof v === 'object' ? Object.fromEntries(Object.entries(v).map(([k, x]) => [k, deTexto(x)])) : v;
@@ -2941,7 +3093,8 @@
                     area('oraTexto', '¿Por qué quieres que oremos?', '', 'maxlength="1500"') + `
                     <fieldset class="field opciones">
                         <legend>¿Quién puede verla?</legend>
-                        <label class="tarea"><input type="radio" name="oraVisible" value="lideres" checked><span><strong>Solo el pastor y su equipo</strong></span></label>
+                        ${hayPastor() ? `<label class="tarea"><input type="radio" name="oraVisible" value="pastor" checked><span><strong>Solo el ${escapeHtml(getPastorTitle())}</strong></span></label>` : ''}
+                        <label class="tarea"><input type="radio" name="oraVisible" value="lideres" ${hayPastor() ? '' : 'checked'}><span><strong>El ${escapeHtml(getPastorTitle())} y su equipo</strong></span></label>
                         <label class="tarea"><input type="radio" name="oraVisible" value="todos"><span><strong>Toda la iglesia</strong></span></label>
                     </fieldset>
                     <label class="tarea"><input id="oraAnonima" type="checkbox"><span>No mostrar mi nombre a la iglesia (los líderes sí lo ven)</span></label>`,
@@ -2950,21 +3103,22 @@
             savePrayer() {
                 const texto = valor('oraTexto');
                 if (!texto) return showToast('Escribe tu petición');
-                guardar(addDoc(collection(db, 'oraciones'), {
+                const visible = document.querySelector('[name="oraVisible"]:checked').value;
+                guardar(addDoc(collection(db, coleccionOracion({ visible })), {
                     uid,
                     from: $('oraAnonima').checked ? 'Anónimo' : perfil.nombre,
                     texto,
-                    visible: document.querySelector('[name="oraVisible"]:checked').value,
+                    visible,
                     orando: [],
                     respondida: false,
                     creado: serverTimestamp()
-                }), 'Petición enviada', avisarNuevo('oracion'));
+                }), 'Petición enviada', ref => avisar('oracion', { id: ref.id, para: visible }));
             },
-            orar(id, si) {
-                guardar(updateDoc(doc(db, 'oraciones', id), { orando: si ? arrayUnion(uid) : arrayRemove(uid) }), si ? 'Gracias por orar' : 'Quitado de tu lista');
+            orar(col, id, si) {
+                guardar(updateDoc(doc(db, col, id), { orando: si ? arrayUnion(uid) : arrayRemove(uid) }), si ? 'Gracias por orar' : 'Quitado de tu lista');
             },
-            oracionRespondida(id) {
-                guardar(updateDoc(doc(db, 'oraciones', id), { respondida: true }), '¡Gloria a Dios!');
+            oracionRespondida(col, id) {
+                guardar(updateDoc(doc(db, col, id), { respondida: true }), '¡Gloria a Dios!');
             },
 
             /* --- Asistencia --- */
@@ -3020,7 +3174,7 @@
                 showToast('Preparando la copia…');
                 try {
                     const copia = { app: APP, fecha: new Date().toISOString(), datos: {} };
-                    const rutas = [...COLECCIONES_COPIA, CANAL_JUNTA, ...state.proyectos.map(p => canalProyecto(p.id))];
+                    const rutas = [...COLECCIONES_COPIA, ...(isPastor() ? ['preguntasPastor', 'oracionesPastor'] : []), CANAL_JUNTA, ...state.proyectos.map(p => canalProyecto(p.id))];
                     for (const ruta of rutas) {
                         const snap = await getDocs(collection(db, ruta));
                         copia.datos[ruta] = Object.fromEntries(snap.docs.map(d => [d.id, aTexto(d.data())]));
@@ -3121,6 +3275,7 @@
                 const opciones = [
                     ['eventos', 'Eventos y actividades nuevas'],
                     ['reflexion', 'Reflexiones nuevas'],
+                    ['encargos', isLeader() ? 'Respuestas a las asignaciones y mensajes' : 'Asignaciones y mensajes para mí, y sus recordatorios'],
                     ['respuestas', isLeader() ? 'Preguntas nuevas de los miembros' : 'Respuestas a mis preguntas'],
                     ...(isLeader() ? [['oracion', 'Peticiones de oración nuevas'], ['solicitudes', 'Solicitudes de cambio de teléfono']] : []),
                     ...(isLeader() || isCoordinator() ? [['proyectos', 'Proyectos: asignaciones y mensajes']] : []),
@@ -3161,8 +3316,8 @@
                     const aportes = await getDocs(query(collection(db, 'aportes'), where('uid', '==', uid)));
                     await runTransaction(db, async tx => {
                         aportes.docs.forEach(a => tx.delete(doc(db, 'aportes', a.id)));
-                        state.preguntas.filter(q => q.uid === uid).forEach(q => tx.delete(doc(db, 'preguntas', q.id)));
-                        state.oraciones.filter(o => o.uid === uid).forEach(o => tx.delete(doc(db, 'oraciones', o.id)));
+                        [...CAJAS_PREGUNTAS, 'oraciones', 'oracionesPastor', 'encargos'].forEach(col =>
+                            state[col].filter(x => x.uid === uid).forEach(x => tx.delete(doc(db, col, x.id))));
                         state.eventos.filter(ev => (ev.asisten || []).includes(uid)).forEach(ev => tx.update(doc(db, 'eventos', ev.id), { asisten: arrayRemove(uid) }));
                         state.proyectos.filter(p => p.coordinadores.includes(uid)).forEach(p => tx.update(doc(db, 'proyectos', p.id), { coordinadores: arrayRemove(uid), coordNombres: arrayRemove(perfil.nombre) }));
                         (perfil.claves || []).forEach(c => tx.delete(doc(db, 'unicos', c)));
@@ -3257,7 +3412,7 @@
                 const sol = buscar('solicitudes', id);
                 const vieja = cuentaDe(sol?.anterior);
                 if (!sol || !vieja) return;
-                confirmar('Aprobar cambio', `La cuenta de ${vieja.nombre} (${nombreRol(vieja.rol)}) pasará al teléfono de quien envió esta solicitud. El teléfono viejo dejará de tener acceso. ¿Ya confirmaste en persona o por llamada que es ${vieja.nombre}?`, 'Sí, aprobar', 'aprobarSolicitud', id);
+                confirmar('Aprobar cambio', `La cuenta de ${vieja.nombre} (${nombreRol(vieja.rol)}) pasará al teléfono de quien envió esta solicitud. El teléfono viejo dejará de tener acceso. ${hayPastor() && !isPastor() ? `Lo que envió "solo al ${getPastorTitle()}" pasará a su cuenta nueva solo si aprueba él. ` : ''}¿Ya confirmaste en persona o por llamada que es ${vieja.nombre}?`, 'Sí, aprobar', 'aprobarSolicitud', id);
             },
             async aprobarSolicitud(id) {
                 const sol = buscar('solicitudes', id);
@@ -3276,8 +3431,8 @@
                     // Sus proyectos, preguntas, oraciones y asistencias pasan a la cuenta del teléfono nuevo
                     state.proyectos.filter(p => p.coordinadores.includes(vieja.id)).forEach(p =>
                         tx.update(doc(db, 'proyectos', p.id), { coordinadores: p.coordinadores.map(x => x === vieja.id ? id : x) }));
-                    state.preguntas.filter(q => q.uid === vieja.id).forEach(q => tx.update(doc(db, 'preguntas', q.id), { uid: id }));
-                    state.oraciones.filter(o => o.uid === vieja.id).forEach(o => tx.update(doc(db, 'oraciones', o.id), { uid: id }));
+                    [...CAJAS_PREGUNTAS, 'oraciones', 'oracionesPastor', 'encargos'].forEach(col =>
+                        state[col].filter(x => x.uid === vieja.id).forEach(x => tx.update(doc(db, col, x.id), { uid: id })));
                     state.eventos.filter(ev => (ev.asisten || []).includes(vieja.id)).forEach(ev =>
                         tx.update(doc(db, 'eventos', ev.id), { asisten: ev.asisten.map(x => x === vieja.id ? id : x) }));
                     tx.delete(doc(db, 'solicitudes', id));
@@ -3298,29 +3453,148 @@
                 guardar(deleteDoc(doc(db, coleccion, id)), 'Eliminado');
             },
 
+            /* --- Asignaciones y mensajes a una persona --- */
+            openEncargoModal(id) {
+                const u = id && buscar('usuarios', id);
+                openModal(u ? `Para ${u.nombre}` : 'Nueva asignación o mensaje', `
+                    <fieldset class="field opciones">
+                        <legend>¿Qué quieres enviar?</legend>
+                        <label class="tarea"><input type="radio" name="encTipo" value="asignacion" checked data-cambio="verTipoEncargo"><span><strong>Asignación</strong>, con día y hora</span></label>
+                        <label class="tarea"><input type="radio" name="encTipo" value="mensaje" data-cambio="verTipoEncargo"><span><strong>Mensaje o pregunta</strong></span></label>
+                    </fieldset>
+                    ${u ? '' : `<div class="field"><label for="encBusca">¿Para quién? Puedes marcar a varios</label>${listaElegir('checkbox')}</div>`}
+                    ${area('encTexto', 'Escribe lo que quieras', '', 'maxlength="1000" placeholder="Ej. Te toca dar la apertura del servicio"')}
+                    <div id="encCuando">${camposCuando()}</div>
+                    <p id="encNota" class="role-desc" style="margin:0;"></p>`,
+                    boton('Enviar', 'btn-primary btn-sm', 'saveEncargo', id));
+                acciones.verTipoEncargo();
+            },
+            verTipoEncargo() {
+                const asignacion = document.querySelector('[name="encTipo"]:checked').value === 'asignacion';
+                $('encCuando').hidden = !asignacion;
+                $('encTexto').placeholder = asignacion ? 'Ej. Te toca dar la apertura del servicio' : 'Ej. ¿Cómo sigue tu mamá? Estamos orando por ella.';
+                $('encNota').textContent = `Cada persona lo verá en Inicio, de parte de "${equipo()}".${asignacion ? ' Si tiene los avisos activados, se le recuerda el día antes y 2 horas antes.' : ''}`;
+            },
+            saveEncargo(id) {
+                const tipo = document.querySelector('[name="encTipo"]:checked').value;
+                const texto = valor('encTexto');
+                const para = (id ? [id] : elegidos()).map(x => buscar('usuarios', x)).filter(Boolean);
+                if (!para.length) return showToast('Elige al menos a una persona');
+                if (!texto) return showToast('Escribe el mensaje primero');
+                const falta = tipo === 'asignacion' ? faltaCuando() : '';
+                if (falta) return showToast(falta);
+                const [fecha, hora] = tipo === 'asignacion' ? [$('encFecha').value, $('encHora').value] : ['', ''];
+                guardar(Promise.all(para.map(u => crearEncargo(u, tipo, texto, fecha, hora))), para.length > 1 ? `Enviado a ${para.length} personas` : `Enviado a ${para[0].nombre}`, avisarEncargos);
+            },
+            aceptarEncargo(id) {
+                guardar(updateDoc(doc(db, 'encargos', id), { estado: 'si', hilo: lineaNueva('p', 'Entendido') }), 'Gracias por confirmar', () => avisar('encargoresp', { id }));
+            },
+            // de: 'no' = no puede, 'p' = escribe la persona, 'e' = responde un líder
+            openEncargoLinea(id, de) {
+                const e = buscar('encargos', id);
+                if (!e) return;
+                openModal(de === 'no' ? 'No puedo' : de === 'e' ? `Responder a ${e.nombre}` : 'Escribir mensaje',
+                    `<p class="card-body" style="font-weight:700; margin-bottom:12px;">${escapeHtml([e.texto, cuandoEs(e)].filter(Boolean).join(' · '))}</p>` +
+                    area('encTexto', de === 'no' ? '¿Quieres explicar por qué? (opcional)' : 'Tu mensaje', '', `maxlength="1000" ${de === 'no' ? 'placeholder="Ej. Ese día no puedo, pero puedo cambiar para otro día"' : ''}`) +
+                    (de === 'no' ? '<p class="role-desc" style="margin:0;">Se cancela para ti y se avisa para buscar a otra persona o cambiar el día.</p>' : ''),
+                    boton('Enviar', 'btn-primary btn-sm', 'saveEncargoLinea', id, de));
+            },
+            saveEncargoLinea(id, de) {
+                const e = buscar('encargos', id);
+                const texto = valor('encTexto');
+                if (!e) return;
+                if (de !== 'no' && !texto) return showToast('Escribe el mensaje primero');
+                const cambio = de === 'no' ? { estado: 'no', hilo: lineaNueva('p', texto ? `No puedo. ${texto}` : 'No puedo') }
+                    : de === 'e' ? { visto: false, hilo: lineaNueva('e', texto) }
+                    : { ...(e.tipo === 'mensaje' ? { estado: 'resp' } : {}), hilo: lineaNueva('p', texto) };
+                guardar(updateDoc(doc(db, 'encargos', id), cambio), 'Enviado', () => avisar(de === 'e' ? 'encargo' : 'encargoresp', { id }));
+            },
+            quitarEncargo(id) {
+                guardar(updateDoc(doc(db, 'encargos', id), { visto: true }), 'Quitado de tu Inicio');
+            },
+            openEncargoFecha(id) {
+                const e = buscar('encargos', id);
+                if (!e) return;
+                openModal(`Cambiar el día de ${e.nombre}`, `<p class="card-body" style="font-weight:700; margin-bottom:12px;">${escapeHtml(e.texto)}</p>` +
+                    camposCuando(e.fecha, e.hora) + area('encTexto', 'Nota (opcional)', '', 'maxlength="800"'),
+                    boton('Guardar y avisar', 'btn-primary btn-sm', 'saveEncargoFecha', id));
+            },
+            saveEncargoFecha(id) {
+                const e = buscar('encargos', id);
+                const falta = faltaCuando();
+                if (!e) return;
+                if (falta) return showToast(falta);
+                const datos = { fecha: $('encFecha').value, hora: $('encHora').value };
+                if (datos.fecha === e.fecha && datos.hora === e.hora) return showToast('Es el mismo día y la misma hora');
+                const nota = valor('encTexto');
+                guardar(updateDoc(doc(db, 'encargos', id), { ...datos, estado: 'espera', visto: false, hilo: lineaNueva('e', `Nuevo día: ${cuandoEs(datos)}.${nota ? ' ' + nota : ''}`) }), 'Día cambiado', () => avisar('encargo', { id }));
+            },
+            openEncargoOtro(id) {
+                const e = buscar('encargos', id);
+                if (!e) return;
+                const cerrado = e.estado === 'cerrado';
+                openModal('Asignar a otra persona', `<p class="card-body" style="font-weight:700; margin-bottom:12px;">${escapeHtml([e.texto, cuandoEs(e)].join(' · '))}</p>
+                    <div class="field"><label for="encBusca">¿A quién se la asignas?</label>${listaElegir('radio', !cerrado)}</div>` +
+                    (cerrado ? '' : area('encTexto', `Nota para ${e.nombre} (puedes cambiarla)`, 'Muchas gracias por informarnos. Ya se asignó a otra persona. Te avisaremos cuando te toque de nuevo.', 'maxlength="1000"')),
+                    boton('Guardar y avisar', 'btn-primary btn-sm', 'saveEncargoOtro', id));
+                document.querySelector(`[name="encQuien"][value="${CSS.escape(e.uid)}"]`)?.closest('label').remove();
+            },
+            saveEncargoOtro(id) {
+                const e = buscar('encargos', id);
+                if (!e) return;
+                const cerrado = e.estado === 'cerrado';
+                const u = buscar('usuarios', elegidos()[0]);
+                if (cerrado && !u) return showToast('Elige a la persona');
+                const nota = cerrado ? '' : valor('encTexto');
+                const cambio = { estado: 'cerrado', nuevo: u?.nombre || elegidos()[0] || '', ...(cerrado ? {} : { visto: false }), ...(nota ? { hilo: lineaNueva('e', nota) } : {}) };
+                const nuevo = u ? crearEncargo(u, 'asignacion', e.texto, e.fecha, e.hora) : null;
+                guardar(Promise.all([updateDoc(doc(db, 'encargos', id), cambio), nuevo]), u ? `Asignado a ${u.nombre}` : `${e.nombre} ya no la tiene`, ([, ref]) => {
+                    if (!cerrado) avisar('encargo', { id });
+                    if (ref) avisar('encargo', { id: ref.id });
+                });
+            },
+
             /* --- Preguntas --- */
             openContactModal(motivo) {
-                openModal(`Escribe al ${getPastorTitle()} y su equipo`,
+                openModal(`Escribir al ${getPastorTitle()}`,
                     `<div class="field">
                         <label for="qTopicInput">¿Qué quieres enviar?</label>
-                        <select id="qTopicInput" class="select-input">
+                        <select id="qTopicInput" class="select-input" data-cambio="verQuienLee">
                             ${MOTIVOS.map(m => `<option ${m === motivo ? 'selected' : ''}>${m}</option>`).join('')}
                         </select>
-                    </div>` +
+                    </div>
+                    <fieldset id="qQuien" class="field opciones">
+                        <legend>¿Quién quieres que lo lea?</legend>
+                        <label class="tarea"><input type="radio" name="qPara" value="pastor" checked data-cambio="verQuienLee"><span><strong>Solo el ${escapeHtml(getPastorTitle())}</strong></span></label>
+                        <label class="tarea"><input type="radio" name="qPara" value="junta" data-cambio="verQuienLee"><span><strong>El ${escapeHtml(getPastorTitle())} y la Junta Directiva</strong></span></label>
+                    </fieldset>` +
                     area('qTextInput', 'Tu mensaje', '', 'maxlength="1800" placeholder="Escribe aquí. Si algo falla, cuenta qué pulsaste y qué pasó."') +
-                    `<p class="role-desc" style="margin:0;">Lo leen el ${escapeHtml(getPastorTitle())} y su equipo. Los demás miembros no lo ven. La respuesta te llega en Preguntas.</p>`,
+                    '<p id="qNota" class="role-desc" style="margin:0;" aria-live="polite"></p>',
                     boton('Enviar', 'btn-primary btn-sm', 'submitQuestion'));
+                acciones.verQuienLee();
+            },
+            verQuienLee() {
+                const fallo = $('qTopicInput').value === MOTIVO_FALLO;
+                $('qQuien').hidden = fallo || !hayPastor();
+                const titulo = getPastorTitle();
+                const quien = fallo ? `Lo ven el ${titulo} y quien da soporte a la app.`
+                    : !hayPastor() ? 'Lo lee el equipo que dirige la iglesia en la app.'
+                    : document.querySelector('[name="qPara"]:checked').value === 'junta' ? `Lo ven el ${titulo}, su equipo y la Junta Directiva.`
+                    : `En la app, este mensaje solo lo verá el ${titulo}.`;
+                $('qNota').textContent = `${quien} Los demás miembros no lo ven. La respuesta te llega en Preguntas.`;
             },
             openQuestionModal(topic) {
                 openModal(PREGUNTAR,
                     campo('qTopicInput', 'Evento o Tema', topic, 'readonly') +
-                    area('qTextInput', 'Tu pregunta o mensaje', '', 'maxlength="1800" placeholder="Escribe aquí tu pregunta..."'),
+                    area('qTextInput', 'Tu pregunta o mensaje', '', 'maxlength="1800" placeholder="Escribe aquí tu pregunta..."') +
+                    `<p class="role-desc" style="margin:0;">Lo leen el ${escapeHtml(getPastorTitle())} y su equipo. La respuesta te llega en Preguntas.</p>`,
                     boton('Enviar Pregunta', 'btn-primary btn-sm', 'submitQuestion'));
             },
             submitQuestion() {
                 const question = valor('qTextInput');
                 if (!question) return showToast('Escribe tu mensaje primero');
-                guardar(addDoc(collection(db, 'preguntas'), {
+                const para = $('qQuien') && !$('qQuien').hidden ? document.querySelector('[name="qPara"]:checked').value : '';
+                guardar(addDoc(collection(db, { pastor: 'preguntasPastor', junta: 'preguntasJunta' }[para] || 'preguntas'), {
                     uid,
                     from: perfil.nombre,
                     topic: valor('qTopicInput').slice(0, 300) || 'Consulta General',
@@ -3328,25 +3602,25 @@
                     resolved: false,
                     reply: '',
                     creado: serverTimestamp()
-                }), 'Enviado', avisarNuevo('pregunta'));
+                }), 'Enviado', ref => avisar('pregunta', { id: ref.id, para }));
             },
-            openReplyModal(id) {
-                const item = buscar('preguntas', id);
+            openReplyModal(caja, id) {
+                const item = buscar(caja, id);
                 if (!item) return;
                 openModal('Responder',
                     `<p class="card-body" style="font-weight:700; margin-bottom:12px;">"${escapeHtml(item.question)}"</p>` +
                     area('replyTextInput', `Respuesta (la verá ${item.from})`, item.reply),
-                    boton('Guardar', 'btn-primary btn-sm', 'saveReply', id));
+                    boton('Guardar', 'btn-primary btn-sm', 'saveReply', caja, id));
             },
-            saveReply(id) {
-                const item = buscar('preguntas', id);
+            saveReply(caja, id) {
+                const item = buscar(caja, id);
                 if (!item) return;
                 const reply = valor('replyTextInput');
-                guardar(updateDoc(doc(db, 'preguntas', id), { reply, resolved: reply ? true : item.resolved }), 'Respuesta guardada', () => { if (reply) avisar('respuesta', { id }); });
+                guardar(updateDoc(doc(db, caja, id), { reply, resolved: reply ? true : item.resolved }), 'Respuesta guardada', () => { if (reply) avisar('respuesta', { id, para: { preguntasPastor: 'pastor', preguntasJunta: 'junta' }[caja] || '' }); });
             },
-            toggleQuestionResolved(id) {
-                const item = buscar('preguntas', id);
-                if (item) guardar(updateDoc(doc(db, 'preguntas', id), { resolved: !item.resolved }), 'Pregunta actualizada');
+            toggleQuestionResolved(caja, id) {
+                const item = buscar(caja, id);
+                if (item) guardar(updateDoc(doc(db, caja, id), { resolved: !item.resolved }), 'Pregunta actualizada');
             },
 
             /* --- Eventos y horarios --- */
@@ -3667,8 +3941,8 @@
                 render(); // muestra el rol actual hasta que se confirme
                 if (!u || rol === u.rol) return;
                 const avisos = {
-                    pastor: 'Podrá ver y cambiar todo el contenido y los permisos, menos el diseño y al moderador.',
-                    moderador: 'Tendrá control total de la app, incluso para cambiar al pastor y a otros moderadores.',
+                    pastor: 'Podrá ver y cambiar todo el contenido y los permisos, menos el diseño y al moderador. Recibirá lo que los miembros envíen solo a él.',
+                    moderador: 'Tendrá control total de la app, incluso para cambiar al pastor y a otros moderadores. No ve lo que se envía solo al pastor.',
                     junta: 'Verá y podrá editar la sección de la Junta Directiva.',
                     coordinador: 'Verá solo los proyectos que le asignes en la sección Proyectos.',
                     miembro: 'Verá la comunidad y podrá enviar preguntas.',
@@ -4070,12 +4344,17 @@
                 oracion: renderOracion,
                 permisos: renderPermisos
             };
-            if (activeTab === 'oracion' && state.oraciones.length) {
-                marcarVisto('oraciones', Math.max(...state.oraciones.map(ms)));
+            if (activeTab === 'oracion' && todasOraciones().length) {
+                marcarVisto('oraciones', Math.max(...todasOraciones().map(ms)));
                 renderTabs();
             }
             const buscando = document.activeElement?.id === 'buscaPersona';
             pintar(vistas[activeTab]());
+            // Se marca después de pintar, para que lo nuevo salga arriba al entrar
+            if (isLeader() && activeTab === (oculta('preguntas') ? 'permisos' : 'preguntas')) {
+                const ultima = Math.max(0, ...state.encargos.map(e => e.hilo.at(-1)?.ms || 0));
+                if (ultima) marcarVisto('encargos', ultima);
+            }
             avisarRolNuevo();
             if ($('buscaPersona')) {
                 filtrarPersonas();
@@ -4214,7 +4493,7 @@
 
         const tarjetaAvisos = () => permisoAvisos === 'preguntar' && !avisosDescartados() ? `
             <div class="card tarjeta-avisos">
-                <p class="card-body"><strong>¿Quieres recibir avisos?</strong> Te llegarán las reflexiones, los eventos nuevos y las respuestas a tus preguntas.</p>
+                <p class="card-body"><strong>¿Quieres recibir avisos?</strong> Te llegarán tus asignaciones, las reflexiones, los eventos nuevos y las respuestas a tus preguntas.</p>
                 <div class="btn-row">${boton('Activar avisos', 'btn-primary btn-sm', 'activarAvisos')}${boton('Ahora no', 'btn-outline btn-sm', 'descartarAvisos')}</div>
             </div>` : '';
 
