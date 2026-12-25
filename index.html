@@ -11,6 +11,10 @@
     <link rel="apple-touch-icon" href="icono-180.png">
     <link rel="icon" href="icono-192.png">
     <link rel="manifest" href="manifest.webmanifest">
+    <script>
+        // Chrome ofrece instalar muy pronto: se guarda aquí hasta que la app esté lista
+        window.addEventListener('beforeinstallprompt', e => { e.preventDefault(); window.__instalar = e; window.dispatchEvent(new Event('sepuedeinstalar')); });
+    </script>
     <style>
         :root {
             --bg: #f3f5f8;
@@ -397,6 +401,7 @@
                 padding: 6px 4px calc(6px + var(--safe-area-inset-bottom, env(safe-area-inset-bottom, 0px)));
             }
             .nav-btn, .nav-btn:hover { flex-direction: column; justify-content: center; gap: 3px; min-height: 50px; padding: 5px 0; border: 0; background: none; font-size: 11.5px; border-radius: 10px; }
+            .nav-tabs.muchos .nav-btn { font-size: 10px; letter-spacing: -0.02em; }
             .nav-btn.active { background: var(--accent-soft); color: var(--accent); }
             .nav-btn .badge-count { position: absolute; top: 2px; left: calc(50% + 6px); }
             .toast { bottom: calc(82px + var(--safe-area-inset-bottom, env(safe-area-inset-bottom, 0px))); }
@@ -577,12 +582,27 @@
         .msg { justify-self: start; max-width: 86%; padding: 9px 12px; border-radius: 14px 14px 14px 4px; background: #eef1f6; font-size: 14px; white-space: pre-line; overflow-wrap: anywhere; }
         .msg.mio { justify-self: end; background: var(--navy); color: #ffffff; border-radius: 14px 14px 4px 14px; }
         .msg small { display: block; font-size: 12px; opacity: 0.8; }
-        .encargo { border-color: var(--accent); }
+        .encargo, .anotar { border-color: var(--accent); }
         .encargo + .encargo, .cuando + .chat { margin-top: 12px; }
         .cuando { margin: 4px 0 0; font-weight: 700; color: var(--accent); }
         .hilo { min-height: 0; margin: 12px 0; }
         .elegir { max-height: 240px; overflow-y: auto; border: 1px solid var(--border); border-radius: var(--radius-sm); padding: 0 10px; margin-top: 8px; }
         .elegir .tarea { display: flex; align-items: center; margin: 0; font-size: 14px; font-weight: 500; }
+        .grupo > summary { cursor: pointer; padding: 6px 0; }
+        .dos-modos { grid-template-columns: 1fr 1fr; gap: 8px; margin-bottom: 12px; }
+        .dos-modos button { padding: 12px 6px; font-size: 14px; }
+        .nota { margin: 0 0 8px; padding: 10px 12px; border-radius: 10px; background: var(--bg); }
+        .nota p { margin: 0 0 4px; font-size: 14px; white-space: pre-line; overflow-wrap: anywhere; }
+        .nota small { display: flex; justify-content: space-between; align-items: center; gap: 8px; color: var(--muted); font-size: 13px; }
+        .firmas { margin: -4px 0 14px; }
+        .cuenta { display: grid; gap: 10px; margin: 14px 0; }
+        .cuenta > div { display: flex; align-items: center; justify-content: space-between; gap: 10px; padding: 12px 14px; background: var(--bg); border-radius: var(--radius-md); }
+        .cuenta span { min-width: 0; }
+        .cuenta small { display: block; color: var(--muted); font-size: 12px; }
+        .cuenta b { overflow-wrap: anywhere; user-select: all; -webkit-user-select: all; }
+        .cuenta .btn { flex: none; }
+        .dias { display: flex; align-items: center; gap: 10px; margin: 0 0 6px 34px; }
+        .dias .input { width: 90px; }
         .dos-hora { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; }
         .dos-hora .input { padding-left: 10px; padding-right: 6px; }
         #chatForm { display: flex; gap: 8px; width: 100%; }
@@ -805,6 +825,20 @@
             flex: 1 1 200px;
         }
 
+        /* Mensaje para poner la app en la pantalla del teléfono */
+        .instalar { position: fixed; inset: 0; z-index: 60; background: rgba(15, 23, 42, 0.58); display: flex; align-items: flex-end; justify-content: center; }
+        .instalar[hidden] { display: none; }
+        .instalar-hoja { width: 100%; max-width: 520px; max-height: 92vh; overflow-y: auto; background: var(--surface); border-radius: var(--radius-lg) var(--radius-lg) 0 0; padding: 22px 20px calc(20px + env(safe-area-inset-bottom, 0px)); box-shadow: var(--shadow-lg); }
+        .instalar-cabeza { display: flex; align-items: center; gap: 14px; margin-bottom: 14px; }
+        .instalar-cabeza img { width: 56px; height: 56px; border-radius: 13px; flex: none; }
+        .instalar h2 { margin: 0; font-size: 20px; line-height: 1.25; }
+        .instalar p { margin: 0 0 14px; font-size: 15px; }
+        .instalar ol { list-style: none; margin: 0 0 14px; padding: 0; display: grid; gap: 10px; }
+        .instalar li { display: grid; grid-template-columns: 40px 1fr; gap: 12px; align-items: center; background: var(--bg); border-radius: var(--radius-sm); padding: 11px 12px; font-size: 15px; }
+        .instalar li small { display: block; color: var(--muted); font-size: 13px; margin-top: 2px; }
+        .instalar li svg { width: 40px; height: 40px; padding: 8px; background: var(--surface); border: 1px solid var(--border); border-radius: 10px; fill: none; stroke: var(--ink); stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
+        .instalar .btn { width: 100%; margin-top: 8px; }
+
         .modal-backdrop {
             position: fixed;
             inset: 0;
@@ -981,6 +1015,8 @@
         </div>
     </div>
 
+    <div id="instalar" class="instalar" role="dialog" aria-modal="true" aria-labelledby="instalarTitulo" hidden></div>
+
     <div id="toast" class="toast" role="status"></div>
 
     <script src="firebase-config.js"></script>
@@ -1005,6 +1041,9 @@
         const ES_ANDROID = /Android/i.test(navigator.userAgent);
         const ES_IPHONE = /iPhone|iPad|iPod/.test(navigator.userAgent) || (navigator.platform === 'MacIntel' && navigator.maxTouchPoints > 1);
         const INSTALADA = navigator.standalone === true || matchMedia('(display-mode: standalone)').matches;
+        // Navegador que abren Facebook, Instagram o TikTok por dentro: ahí no se puede instalar
+        const EN_OTRA_APP = /FBAN|FBAV|FB_IAB|Instagram|TikTok|musical_ly|BytedanceWebview/i.test(navigator.userAgent);
+        const SE_INSTALA = !ES_APK && !INSTALADA && (ES_ANDROID || ES_IPHONE);
         const $ = id => document.getElementById(id);
 
         function escapeHtml(value) {
@@ -1024,7 +1063,6 @@
         const valor = id => ($(id)?.value || '').trim();
         const PREGUNTAR = 'Preguntar / Pedir más información';
         const FORMAS = [['horizontal', 'Horizontal (16:9)'], ['vertical', 'Vertical, como un reel (9:16)'], ['cuadrado', 'Cuadrado (1:1)']];
-        const DURACIONES = [['1', '1 día'], ['3', '3 días'], ['7', '1 semana'], ['', 'Hasta que la quite']];
         const MOTIVO_FALLO = 'Problema con la app';
         const MOTIVOS = ['Pregunta', 'Mensaje', MOTIVO_FALLO];
 
@@ -1047,6 +1085,7 @@
             proyectos: [],
             privados: [],
             reflexion: null,
+            cuenta: null,
             preguntas: [],
             usuarios: [],
             solicitudes: [],
@@ -1055,6 +1094,8 @@
             preguntasPastor: [],
             preguntasJunta: [],
             encargos: [],
+            comunicados: [],
+            programados: [],
             ultimos: {}   // último mensaje de cada conversación
         });
 
@@ -1083,10 +1124,11 @@
             web: 'https://www.jesuschrististheway.co.uk',
             correo: ''
         };
+        const TAREAS_COMUNES = ['Presupuesto aprobado', 'Local solicitado', 'Local agendado', 'Comida comprada', 'Materiales comprados', 'Invitados confirmados'];
         const PROYECTO_VACIO = {
             fecha: '', hora: '', lugar: '', limite: '', presupuesto: '',
             tareas: [], hechas: [], coordinadores: [], coordNombres: [],
-            avance: '', estado: 'asignado', asignadoPor: '', asignadoEl: null
+            avance: '', notas: [], estado: 'asignado', asignadoPor: '', asignadoEl: null
         };
 
         const CONTENIDO_INICIAL = {
@@ -1203,6 +1245,7 @@
         function canAccessTab(tab) {
             if (oculta(tab)) return false;
             if (tab === 'comunidad' || tab === 'preguntas' || tab === 'oracion') return true;
+            if (tab === 'ofrendas') return isLeader() || aportesActivos();
             if (tab === 'proyectos') return isLeader() || isCoordinator();
             if (tab === 'privada') return isLeader() || perfil?.rol === 'junta' || (isCoordinator() && perfil.privada === true);
             if (tab === 'permisos') return isLeader();
@@ -1235,6 +1278,13 @@
         const diaTexto = d => [d.getFullYear(), String(d.getMonth() + 1).padStart(2, '0'), String(d.getDate()).padStart(2, '0')].join('-');
         const hoy = () => diaTexto(new Date());
 
+        // Lo que termina a una hora exacta desaparece aunque la app esté abierta
+        let vigentesPintados = 0;
+        const contarVigentes = () => [state.reflexion, ...state.comunicados, ...state.encargos].filter(x => x?.hasta && !yaTermino(x.hasta)).length;
+        setInterval(() => {
+            if (!document.hidden && perfil && contarVigentes() !== vigentesPintados) render();
+        }, 15000);
+
         // Si la app quedó abierta de un día para otro, cambia el versículo al volver
         let diaVisto = hoy();
         document.addEventListener('visibilitychange', () => {
@@ -1243,6 +1293,11 @@
             if (perfil) render();
         });
         const horaTexto = h => { const [H, M] = String(h).split(':').map(Number); return h ? `${H % 12 || 12}${M ? ':' + String(M).padStart(2, '0') : ''}${H < 12 ? 'am' : 'pm'}` : ''; };
+        const ahoraTexto = () => { const d = new Date(); return `${diaTexto(d)}T${String(d.getHours()).padStart(2, '0')}:${String(d.getMinutes()).padStart(2, '0')}`; };
+        // "hasta" puede ser un día entero (2026-12-28) o un momento exacto (2026-12-28T18:00). Vacío: no termina
+        const yaTermino = h => Boolean(h) && (h.length > 10 ? h <= ahoraTexto() : h < hoy());
+        const momentoTexto = c => `${fechaTexto(c.slice(0, 10), { weekday: 'long', day: 'numeric', month: 'long' })}, ${horaTexto(c.slice(11))}`;
+        const finTexto = h => h.length > 10 ? momentoTexto(h) : fechaTexto(h, { weekday: 'long', day: 'numeric', month: 'long' });
         const fechaLarga = f => f ? fechaTexto(f, { weekday: 'long', day: 'numeric', month: 'long', year: 'numeric' }) : '';
         const fechaDe = marca => marca?.toMillis ? new Date(marca.toMillis()).toLocaleDateString('es', { day: 'numeric', month: 'long', year: 'numeric' }) : '';
         const masNuevo = (a, b) => (b.creado?.toMillis?.() || 0) - (a.creado?.toMillis?.() || 0);
@@ -1337,6 +1392,7 @@
             revisarInicio();
             escucharColeccion('eventos', porFecha);
             escucharColeccion('horarios', porOrden);
+            escuchar(doc(db, 'cuentas', 'iglesia'), snap => { state.cuenta = snap.exists() ? snap.data() : null; });
             escuchar(doc(db, 'reflexiones', 'actual'), snap => { state.reflexion = snap.exists() ? snap.data() : null; });
 
             if (isLeader()) {
@@ -1370,6 +1426,8 @@
             escucharColeccion('oracionesPastor', masNuevo, (isPastor() ? recientes : mias)('oracionesPastor'));
             escucharColeccion('preguntasJunta', masNuevo, (enJunta() ? recientes : mias)('preguntasJunta'));
             escucharColeccion('encargos', masNuevo, (isLeader() ? recientes : mias)('encargos'));
+            escucharColeccion('comunicados', masNuevo, query(collection(db, 'comunicados'), orderBy('creado', 'desc'), limit(40)));
+            if (isLeader()) escucharColeccion('programados', (a, b) => a.cuando.localeCompare(b.cuando));
             if (canAccessTab('privada')) {
                 escucharColeccion('privados', porFechaProyecto);
                 seguirCanal(CANAL_JUNTA);
@@ -1429,8 +1487,35 @@
                 }
             }
             guardandoClave = false;
+            if (!fallo) marcarAnotar(uid);
             render();
+            window.scrollTo(0, 0);
             if (fallo && $('claveError')) $('claveError').textContent = fallo;
+        }
+
+        /* Aviso al crear la cuenta: sale arriba en Inicio hasta que la persona lo cierra */
+        let avisoDatos = '';
+        const porAnotar = () => { try { return localStorage.getItem('anotarDatos') || avisoDatos; } catch { return avisoDatos; } };
+        function marcarAnotar(quien) {
+            avisoDatos = quien;
+            try { quien ? localStorage.setItem('anotarDatos', quien) : localStorage.removeItem('anotarDatos'); } catch { /* solo en memoria */ }
+        }
+        function renderAnotarDatos() {
+            if (porAnotar() !== uid) return '';
+            const { iso, resto } = partirTelefono(perfil.telefono);
+            const pais = PAISES.find(p => p[0] === iso);
+            return `
+                <section class="card anotar">
+                    <span class="pill pill-gold">Importante</span>
+                    <h2 class="card-title">Guarda estos datos para poder entrar</h2>
+                    <div class="cuenta">
+                        <div><span><small>Tu usuario${pais ? ` (número de ${escapeHtml(pais[1])})` : ''}</small><b>${escapeHtml(resto)}</b></span></div>
+                        ${perfil.email ? `<div><span><small>También puedes entrar con tu correo</small><b>${escapeHtml(perfil.email)}</b></span></div>` : ''}
+                        <div><span><small>Tu contraseña</small><b>La que acabas de elegir</b></span></div>
+                    </div>
+                    <p class="role-desc" style="margin:0 0 12px;">Si cambias de número, actualízalo en <strong>Mi cuenta</strong> antes de dejar el viejo.${perfil.email ? '' : ' No pusiste correo: si olvidas la contraseña, un líder tendrá que ayudarte.'}</p>
+                    <div class="btn-row">${boton('Ya lo anoté', 'btn-primary btn-sm', 'datosAnotados')}${perfil.email ? '' : boton('Añadir correo', 'btn-outline btn-sm', 'openCorreoModal')}</div>
+                </section>`;
         }
 
         const errorClave = err => String(err?.code).includes('email-already-in-use') || String(err?.code).includes('permission-denied')
@@ -1446,7 +1531,7 @@
                     <h2 class="section-title">Crea tu contraseña</h2>
                     <p class="section-sub" style="margin-bottom:14px;">Hola, ${escapeHtml(perfil.nombre)}. Con tu número (o tu correo) y tu contraseña entrarás desde cualquier teléfono u ordenador.</p>
                     ${campo('claveEmail', 'Correo electrónico (opcional)', '', 'maxlength="120" inputmode="email" autocomplete="email" autocapitalize="none"')}
-                    ${campoClave('claveNueva', 'new-password')}
+                    ${campoClave('claveNueva', 'new-password') + CONSEJO_CLAVE}
                     <p id="claveError" class="auth-error" role="alert"></p>
                     <button id="claveSubmit" type="submit" class="btn btn-primary">Guardar y entrar</button>
                     <div class="auth-links">${boton('Salir', 'btn-outline', 'pedirSalir')}</div>
@@ -1456,7 +1541,7 @@
         async function guardarClave() {
             const email = valor('claveEmail');
             const pass = $('claveNueva').value;
-            const falta = (email && faltaCorreo(email)) || faltaClave(pass);
+            const falta = (email && faltaCorreo(email)) || faltaClave(pass, perfil?.telefono);
             $('claveError').textContent = falta;
             if (falta) return;
             $('claveSubmit').disabled = true;
@@ -1612,7 +1697,7 @@
             if (code.includes('invalid-credential') || code.includes('wrong-password') || code.includes('user-not-found')) return 'Los datos o la contraseña no son correctos.';
             if (code.includes('email-already-in-use')) return 'Ese correo ya tiene cuenta. Entra con tu contraseña.';
             if (code.includes('invalid-email')) return 'Escribe un correo válido.';
-            if (code.includes('weak-password') || code.includes('password-does-not-meet')) return 'La contraseña es muy débil. Usa al menos 8 caracteres.';
+            if (code.includes('weak-password') || code.includes('password-does-not-meet')) return 'La contraseña es muy débil. Usa al menos 6 caracteres.';
             if (code.includes('too-many-requests')) return 'Demasiados intentos. Espera unos minutos.';
             if (code.includes('operation-not-allowed') || code.includes('admin-restricted')) return 'Falta activar "Anónimo" y "Correo electrónico/contraseña" en Firebase Authentication.';
             if (code.includes('api-key')) return 'Los datos de firebase-config.js no son correctos.';
@@ -1706,11 +1791,14 @@
                 { id: 'proyectos', label: 'Proyectos', icono: '<rect x="4" y="5" width="16" height="15" rx="2"/><path d="M9 3h6v4H9zM8 13l3 3 5-5"/>', punto: nuevosEn(state.proyectos.map(p => canalProyecto(p.id))), count: isLeader() ? state.proyectos.filter(p => p.estado === 'revision').length : 0 },
                 { id: 'privada', label: 'Junta', icono: '<rect x="5" y="11" width="14" height="9" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/>', punto: nuevosEn([CANAL_JUNTA]) },
                 { id: 'preguntas', label: 'Preguntas', icono: '<path d="M5 5h14a1 1 0 0 1 1 1v10a1 1 0 0 1-1 1h-7l-5 4v-4H5a1 1 0 0 1-1-1V6a1 1 0 0 1 1-1z"/><path d="M8 10h8M8 13h5"/>', count: pendientes },
+                { id: 'ofrendas', label: 'Ofrendas', icono: '<path d="M12 8.500V20M4 12v7a1 1 0 0 0 1 1h14a1 1 0 0 0 1-1v-7M3 8.500h18V12H3zM12 8.500C10 8.500 7.500 7.500 7.500 5.500S10.500 3.500 12 8.500zM12 8.500c2 0 4.500-1 4.500-3S13.500 3.500 12 8.500z"/>' },
                 { id: 'permisos', label: 'Permisos', icono: '<circle cx="9" cy="8" r="4"/><path d="M2 20c0-4 3-6 7-6s7 2 7 6M17 5a3.5 3.5 0 0 1 0 6M19 14.500c2 .8 3 2.600 3 5.500"/>', count: isLeader() ? state.solicitudes.length : 0 }
             ];
             const nav = $('navTabs');
             const desplazado = nav.scrollLeft;
-            nav.innerHTML = tabs.filter(t => canAccessTab(t.id)).map(t => `
+            const visibles = tabs.filter(t => canAccessTab(t.id));
+            nav.classList.toggle('muchos', visibles.length > 6);
+            nav.innerHTML = visibles.map(t => `
                 <button type="button" class="nav-btn ${activeTab === t.id ? 'active' : ''}" data-accion="setTab" data-args="${escapeHtml(JSON.stringify([t.id]))}">
                     <svg viewBox="0 0 24 24" aria-hidden="true">${t.icono}</svg>
                     <span>${escapeHtml(t.label)}</span>
@@ -1825,7 +1913,7 @@
 
         const reflexionVigente = () => {
             const r = state.reflexion;
-            return r && (!r.hasta || r.hasta >= hoy()) ? r : null;
+            return r && !yaTermino(r.hasta) ? r : null;
         };
         const reflexionActiva = () => reflexionVigente()?.oculta ? null : reflexionVigente();
 
@@ -1843,13 +1931,13 @@
             return `
                 <div class="card reflexion" data-video="${escapeHtml(enlaceDe(r) + formaVideo(r))}">
                     <div class="sch-head">
-                        <h2 class="section-title">Reflexión del día</h2>
+                        <h2 class="section-title break">${escapeHtml(r.titulo ?? 'Reflexión')}</h2>
                         ${leader ? `<div class="btn-row">${boton('Ocultar', 'btn-outline btn-sm', 'ocultarReflexion')}${boton('Editar', 'btn-outline btn-sm', 'openReflexionModal')}</div>` : ''}
                     </div>
                     ${ver ? `<button type="button" class="video-cuadro ${formaVideo(r)}" data-accion="verReflexion" aria-label="Ver el video" ${video ? `style="background-image:url('https://i.ytimg.com/vi/${video}/hqdefault.jpg')"` : ''}><span aria-hidden="true"></span>${video ? '' : `<small>Toca para ver el video de ${ver.sitio}</small>`}</button>` : ''}
                     ${r.texto ? `<p class="card-body">${escapeHtml(r.texto)}</p>` : ''}
                     ${r.firma ? `<p class="reflexion-firma">${escapeHtml(r.firma)}</p>` : ''}
-                    ${leader ? `<p class="role-desc" style="margin:10px 0 0;">${r.hasta ? `Se ve hasta el ${escapeHtml(fechaTexto(r.hasta, { day: 'numeric', month: 'long' }))}.` : 'Se ve hasta que la quites.'}</p>` : ''}
+                    ${leader ? `<p class="role-desc" style="margin:10px 0 0;">${r.hasta ? `Se quita ${r.hasta.length > 10 ? '' : 'al terminar '}el ${escapeHtml(finTexto(r.hasta))}.` : 'Se ve hasta que la quites.'}</p>` : ''}
                 </div>`;
         }
 
@@ -1910,6 +1998,8 @@
             `).join('') || '<p class="role-desc">No hay horarios todavía.</p>';
 
             return `
+                ${renderAnotarDatos()}
+                ${renderComunicados()}
                 ${renderMisEncargos()}
                 ${renderMensaje()}
                 ${tarjetaAvisos()}
@@ -1949,7 +2039,6 @@
                     </div>
                 </div>`}
 
-                ${renderAportes()}
 
                 ${oculta('enlaces') ? '' : renderEnlaces()}
 
@@ -2039,8 +2128,8 @@
                             ${o.respondida ? '' : orando.includes(uid)
                                 ? boton('✓ Estoy orando', 'btn-success btn-sm', 'orar', col, o.id, false)
                                 : mia ? '' : boton('Voy a orar', 'btn-primary btn-sm', 'orar', col, o.id, true)}
-                            ${mia && !o.respondida ? boton('Dios respondió', 'btn-outline btn-sm', 'oracionRespondida', col, o.id) : ''}
-                            ${mia || leader ? boton('Eliminar', 'btn-danger btn-sm', 'pedirEliminar', col, o.id, 'esta petición') : ''}
+                            ${mia && !o.respondida ? boton('Dios respondió', 'btn-outline btn-sm', 'pedirRespondida', col, o.id) : ''}
+                            ${mia ? boton('Quitar', 'btn-danger btn-sm', 'pedirQuitarMio', col, o.id) : leader ? boton('Eliminar', 'btn-danger btn-sm', 'pedirEliminar', col, o.id, 'esta petición') : ''}
                         </div>
                         ${orando.length ? `<span class="role-desc">${orando.length} ${orando.length === 1 ? 'persona ora' : 'personas oran'}</span>` : ''}
                     </div>
@@ -2088,6 +2177,21 @@
 
         const pillAtraso = (fecha, estado) => fecha && fecha < hoy() && estado !== 'terminado' ? '<span class="pill rojo">Atrasado</span>' : '';
 
+        /* Notas de avance: cada una con su fecha y quién la escribió. La más nueva va primero.
+           `avance` es el texto único de versiones anteriores: se muestra como la nota más antigua */
+        const notasDe = p => [...(p.notas || [])].sort((a, b) => b.ms - a.ms).concat(p.avance ? [{ id: 'avance', texto: p.avance, nombre: '', uid: '', ms: 0 }] : []);
+        function renderNotas(p) {
+            const notas = notasDe(p);
+            if (!notas.length) return '';
+            const nota = n => `
+                <div class="nota">
+                    <p>${escapeHtml(n.texto)}</p>
+                    <small>${n.ms ? `${escapeHtml(n.nombre)} · ${new Date(n.ms).toLocaleString('es', { day: 'numeric', month: 'short', hour: 'numeric', minute: '2-digit' })}` : 'Nota anterior'}
+                    ${p.estado !== 'terminado' && (n.uid === uid || n.id === 'avance' || isLeader()) ? boton('Quitar', 'btn-link', 'pedirQuitarNota', p.id, n.id) : ''}</small>
+                </div>`;
+            return `<h4 class="sub">Notas de avance <span>${notas.length}</span></h4>${notas.slice(0, 3).map(nota).join('')}${plegado('Notas anteriores', notas.slice(3), nota)}`;
+        }
+
         function tarjetaProyecto(p) {
             const leader = isLeader();
             const cerrado = p.estado === 'terminado';
@@ -2123,10 +2227,10 @@
                                 <input type="checkbox" ${p.hechas.includes(t.id) ? 'checked' : ''} ${cerrado ? 'disabled' : ''} data-cambio="toggleTask" data-args="${escapeHtml(JSON.stringify([p.id, t.id]))}">
                                 <span>${escapeHtml(t.texto)}</span>
                             </label>`).join('')}` : ''}
-                    ${p.avance ? `<h4 class="sub">Avance del coordinador</h4><p class="card-body">${escapeHtml(p.avance)}</p>` : ''}
+                    ${renderNotas(p)}
                     <div class="card-footer" style="justify-content:flex-start;">
                         ${botonChat(canalProyecto(p.id), 'Mensajes: ' + p.name)}
-                        ${cerrado ? '' : boton('Escribir avance', 'btn-outline btn-sm', 'openProgressModal', p.id)}
+                        ${cerrado ? '' : boton('+ Nota de avance', 'btn-outline btn-sm', 'openProgressModal', p.id)}
                         ${leader ? boton('Editar', 'btn-outline btn-sm', 'openProjectModal', p.id) : ''}
                         ${pasos.join('')}
                     </div>
@@ -2349,6 +2453,7 @@
                             ${boton('Eliminar', 'btn-danger btn-sm', 'pedirEliminar', q.caja, q.id, q.question)}
                         </div>
                     </div>` : ''}
+                    ${ajena ? '' : `<div class="card-footer"><div class="btn-row">${boton('Quitar', 'btn-danger btn-sm', 'pedirQuitarMio', q.caja, q.id)}</div></div>`}
                 </div>`;
         }
 
@@ -2386,14 +2491,74 @@
             cerrado: ['Ya no le toca', 'gris']
         };
         const equipo = () => `${getPastorTitle()} y su equipo`;
+        // De parte de quién es: lo escribe el líder. Vacío: no se muestra
+        const firmaDe = m => m.firma === undefined ? equipo() : m.firma;
+        const lineaFirma = m => firmaDe(m) ? `<p class="role-desc" style="margin:8px 0 0;">De: ${escapeHtml(firmaDe(m))}</p>` : '';
+        const campoFirma = texto => campo('encFirma', '¿De parte de quién es?', texto, 'maxlength="80" placeholder="Escribe un nombre"') +
+            `<div class="btn-row firmas">${[getPastorTitle(), 'Junta Directiva', state.config.orgName].filter(Boolean).map(n => boton(n, 'btn-outline btn-sm', 'ponerFirma', n)).join('')}</div>`;
         const lineaNueva = (de, texto) => arrayUnion({ de, texto, ms: Date.now() });
-        const caducado = e => Boolean(e.fecha) && e.fecha < hoy();
+        const pasoElDia = e => Boolean(e.fecha) && e.fecha < hoy();
+        const caducado = e => pasoElDia(e) || yaTermino(e.hasta);
         const sinPersona = e => e.estado === 'cerrado' && !e.nuevo && !caducado(e);
         // Lo que un líder tiene que mirar: alguien no puede y nadie le contestó, falta elegir a otra persona o hay algo escrito sin ver
-        const porAtender = e => e.uid !== uid && !caducado(e) && (sinPersona(e) || (e.hilo.at(-1)?.de === 'p' && (e.estado === 'no' || e.hilo.at(-1).ms > vistoHasta('encargos'))));
+        const porAtender = e => e.uid !== uid && !pasoElDia(e) && (sinPersona(e) || (e.hilo.at(-1)?.de === 'p' && (e.estado === 'no' || e.hilo.at(-1).ms > vistoHasta('encargos'))));
 
         const pintarHilo = (e, yo) => e.hilo.length ? `<div class="chat hilo">${e.hilo.map(h => `
-            <div class="msg ${h.de === yo ? 'mio' : ''}"><small>${h.de === yo ? 'Tú' : escapeHtml(h.de === 'p' ? e.nombre : equipo())}</small>${escapeHtml(h.texto)}</div>`).join('')}</div>` : '';
+            <div class="msg ${h.de === yo ? 'mio' : ''}"><small>${h.de === yo ? 'Tú' : escapeHtml(h.de === 'p' ? e.nombre : firmaDe(e) || equipo())}</small>${escapeHtml(h.texto)}</div>`).join('')}</div>` : '';
+
+        const PARA_CERRAR = '<p class="role-desc" style="margin:12px 0 0;">Si ya lo leíste, pulsa Entendido para cerrarlo.</p>';
+        // Con título, el texto va debajo. Sin título, el texto es lo principal
+        const cuerpoMensaje = m => m.titulo ? `<h2 class="card-title break">${escapeHtml(m.titulo)}</h2><p class="card-body">${escapeHtml(m.texto)}</p>` : `<h2 class="card-title break">${escapeHtml(m.texto)}</h2>`;
+
+        /* Mensajes para toda la iglesia. Quién lo leyó se guarda en la ficha de cada persona:
+           así solo lo ven ella y los líderes */
+        const marcaLeido = id => `leido_${id}`;
+        const yaLeyo = (u, id) => (u.leidas || []).includes(marcaLeido(id));
+        const quienesLeen = () => state.usuarios.filter(u => !['bloqueado', 'pastor', 'moderador'].includes(u.rol));
+        const seVeHasta = m => m.hasta ? `hasta el ${finTexto(m.hasta)}` : 'hasta que lo quites';
+
+        function renderComunicados() {
+            return state.comunicados.filter(c => !caducado(c) && !yaLeyo(perfil, c.id)).map(c => `
+                <section class="card encargo comunicado">
+                    <span class="pill pill-gold">Para toda la iglesia</span>
+                    ${cuerpoMensaje(c)}
+                    ${lineaFirma(c)}
+                    ${PARA_CERRAR}
+                    <div class="btn-row" style="margin-top:8px;">${boton('Entendido', 'btn-primary btn-sm', 'cerrarComunicado', c.id)}</div>
+                </section>`).join('');
+        }
+
+        function tarjetaComunicado(c) {
+            const gente = quienesLeen();
+            const leyeron = gente.filter(u => yaLeyo(u, c.id)).length;
+            return `
+                <article class="card">
+                    <div class="btn-row" style="margin-bottom:8px;"><span class="pill pill-gold">Toda la iglesia</span></div>
+                    ${cuerpoMensaje(c)}
+                    ${lineaFirma(c)}
+                    <p class="role-desc" style="margin:4px 0 0;">${caducado(c) ? 'Ya no se ve.' : `Se ve ${escapeHtml(seVeHasta(c))}.`}</p>
+                    <p class="cuando">${leyeron} de ${gente.length} lo leyeron</p>
+                    <div class="btn-row" style="margin-top:12px;">
+                        ${boton('Ver quiénes', 'btn-outline btn-sm', 'verLectores', c.id)}
+                        ${boton('Editar', 'btn-outline btn-sm', 'openComunicadoModal', 'comunicados', c.id)}
+                        ${boton('Quitar a todos', 'btn-danger btn-sm', 'pedirEliminar', 'comunicados', c.id, c.titulo || c.texto)}
+                    </div>
+                </article>`;
+        }
+
+        const tarjetaProgramado = p => `
+            <article class="card">
+                <div class="btn-row" style="margin-bottom:8px;"><span class="pill gris">Programado</span><span class="pill pill-gold">${p.para.length ? `Para ${escapeHtml(p.nombres.join(', '))}` : 'Toda la iglesia'}</span></div>
+                ${cuerpoMensaje(p)}
+                ${lineaFirma(p)}
+                <p class="cuando">Sale el ${escapeHtml(momentoTexto(p.cuando))}</p>
+                <p class="role-desc" style="margin:4px 0 0;">Se verá ${escapeHtml(seVeHasta(p))}. Todavía no lo ve nadie más.</p>
+                <div class="btn-row" style="margin-top:12px;">
+                    ${boton('Enviar ahora', 'btn-primary btn-sm', 'enviarProgramado', p.id)}
+                    ${boton('Editar', 'btn-outline btn-sm', 'openComunicadoModal', 'programados', p.id)}
+                    ${boton('Eliminar', 'btn-danger btn-sm', 'pedirEliminar', 'programados', p.id, p.titulo || p.texto)}
+                </div>
+            </article>`;
 
         // En Inicio, solo para su dueño. Al pasar la fecha o quitarlo no queda nada
         function renderMisEncargos() {
@@ -2403,15 +2568,17 @@
                 return `
                 <section class="card encargo">
                     <span class="pill pill-gold">Para ti</span>
-                    <h2 class="card-title break">${escapeHtml(e.texto)}</h2>
+                    ${cuerpoMensaje(e)}
                     ${asignacion ? `<p class="cuando">${cerrado ? 'Ya no te toca esta vez' : escapeHtml(cuandoEs(e))}</p>` : ''}
-                    <p class="role-desc" style="margin:4px 0 0;">De: ${escapeHtml(equipo())}</p>
+                    ${lineaFirma(e)}
                     ${pintarHilo(e, 'p')}
+                    ${asignacion ? '' : PARA_CERRAR}
                     <div class="btn-row" style="margin-top:12px;">
+                        ${asignacion ? '' : boton('Entendido', 'btn-primary btn-sm', 'cerrarMensaje', e.id)}
                         ${asignacion && e.estado === 'espera' ? boton('Entendido', 'btn-primary btn-sm', 'aceptarEncargo', e.id) : ''}
                         ${asignacion && ['espera', 'si'].includes(e.estado) ? boton('No puedo', 'btn-outline btn-sm', 'openEncargoLinea', e.id, 'no') : ''}
-                        ${cerrado ? '' : boton(asignacion ? 'Escribir mensaje' : 'Responder', asignacion ? 'btn-outline btn-sm' : 'btn-primary btn-sm', 'openEncargoLinea', e.id, 'p')}
-                        ${cerrado || e.estado === 'no' || !asignacion ? boton('Quitar', 'btn-outline btn-sm', 'quitarEncargo', e.id) : ''}
+                        ${cerrado ? '' : boton(asignacion ? 'Escribir mensaje' : 'Responder', 'btn-outline btn-sm', 'openEncargoLinea', e.id, 'p')}
+                        ${cerrado || e.estado === 'no' ? boton('Quitar', 'btn-outline btn-sm', 'quitarEncargo', e.id) : ''}
                     </div>
                 </section>`;
             }).join('');
@@ -2419,7 +2586,8 @@
 
         function tarjetaEncargo(e) {
             const asignacion = e.tipo === 'asignacion';
-            const [estado, clase] = ESTADOS_ENCARGO[e.estado] || ESTADOS_ENCARGO.espera;
+            const entendido = e.estado === 'resp' && e.hilo.filter(h => h.de === 'p').at(-1)?.texto === 'Entendido';
+            const [estado, clase] = ESTADOS_ENCARGO[entendido ? 'si' : e.estado] || ESTADOS_ENCARGO.espera;
             const abierto = asignacion && e.estado !== 'cerrado' && !caducado(e);
             return `
                 <article class="card">
@@ -2428,8 +2596,9 @@
                         <span class="pill ${sinPersona(e) ? 'rojo' : clase}">${e.nuevo && e.nuevo !== '-' ? `Ahora le toca a ${escapeHtml(e.nuevo)}` : sinPersona(e) ? 'Falta elegir a otra persona' : estado}</span>
                     </div>
                     <h3 class="card-title break" style="margin-top:0;">${escapeHtml(e.nombre)}</h3>
-                    <p class="card-body">${escapeHtml(e.texto)}</p>
-                    ${asignacion ? `<p class="cuando">${escapeHtml(cuandoEs(e))}</p>` : ''}
+                    <p class="card-body">${e.titulo ? `<strong>${escapeHtml(e.titulo)}.</strong> ` : ''}${escapeHtml(e.texto)}</p>
+                    ${asignacion ? `<p class="cuando">${escapeHtml(cuandoEs(e))}</p>` : e.hasta ? `<p class="role-desc" style="margin:6px 0 0;">Se ve ${escapeHtml(seVeHasta(e))}.</p>` : ''}
+                    ${lineaFirma(e)}
                     ${pintarHilo(e, 'e')}
                     <div class="btn-row" style="margin-top:12px;">
                         ${e.uid === uid ? '' : boton('Responder', 'btn-primary btn-sm', 'openEncargoLinea', e.id, 'e')}
@@ -2442,17 +2611,20 @@
 
         function renderEncargos() {
             const viejo = e => !porAtender(e) && !sinPersona(e) && (caducado(e) || e.estado === 'cerrado' || (e.tipo === 'mensaje' && (e.visto || Date.now() - (e.hilo.at(-1)?.ms || ms(e)) > 7 * 864e5)));
+            const activos = state.comunicados.filter(c => !caducado(c));
             const nuevos = state.encargos.filter(e => !viejo(e)).sort((a, b) => porAtender(b) - porAtender(a) || masNuevo(a, b));
             return `
                 <div class="section-header">
                     <div>
                         <h2 class="section-title">Asignaciones y mensajes</h2>
-                        <p class="section-sub">Lo que tú y el equipo le envían a una persona. Solo lo ve ella.</p>
+                        <p class="section-sub">Lo que tú y el equipo envían a toda la iglesia o a personas elegidas.</p>
                     </div>
                     ${boton('+ Nuevo', 'btn-primary btn-sm', 'openEncargoModal', '')}
                 </div>
-                ${nuevos.map(tarjetaEncargo).join('') || '<div class="card"><p class="card-body">No hay nada pendiente.</p></div>'}
-                ${plegado('Anteriores', state.encargos.filter(viejo), tarjetaEncargo)}`;
+                ${state.programados.map(tarjetaProgramado).join('')}
+                ${activos.map(tarjetaComunicado).join('')}
+                ${nuevos.map(tarjetaEncargo).join('') || (activos.length || state.programados.length ? '' : '<div class="card"><p class="card-body">No hay nada pendiente.</p></div>')}
+                ${plegado('Anteriores', [...state.comunicados.filter(caducado), ...state.encargos.filter(viejo)].sort(masNuevo), x => x.tipo ? tarjetaEncargo(x) : tarjetaComunicado(x))}`;
         }
 
         // Casillas para elegir a quién. La lista se filtra al escribir
@@ -2461,7 +2633,8 @@
             <input id="encBusca" type="search" class="input" placeholder="Buscar por nombre" aria-label="Buscar por nombre" autocomplete="off">
             <div class="elegir">
                 ${nadie ? `<label class="tarea"><input type="radio" name="encQuien" value="" checked><span>Lo decido después</span></label><label class="tarea"><input type="radio" name="encQuien" value="-"><span>A nadie, solo quitársela</span></label>` : ''}
-                ${aQuienes().map(u => `<label class="tarea" data-buscar="${escapeHtml(sinTildes(u.nombre))}"><input type="${tipo}" name="encQuien" value="${escapeHtml(u.id)}"><span>${escapeHtml(u.nombre)}</span></label>`).join('') || '<p class="role-desc">Todavía no hay más personas registradas.</p>'}
+                ${aQuienes().map(u => `<label class="tarea" data-buscar="${escapeHtml(sinTildes(u.nombre))}" ${aQuienes().length > MUCHA_GENTE ? 'hidden' : ''}><input type="${tipo}" name="encQuien" value="${escapeHtml(u.id)}"><span>${escapeHtml(u.nombre)}</span></label>`).join('') || '<p class="role-desc">Todavía no hay más personas registradas.</p>'}
+                ${aQuienes().length > MUCHA_GENTE ? `<div id="encTodos"><p class="role-desc">Escribe un nombre arriba para buscarlo.</p>${boton(`Ver a todos (${aQuienes().length})`, 'btn-outline btn-sm', 'verTodosElegir')}</div>` : ''}
             </div>`;
         const elegidos = () => [...document.querySelectorAll('[name="encQuien"]:checked')].map(x => x.value).filter(Boolean);
         const camposCuando = (fecha = '', hora = '') => `<div class="dos-hora">${campoFecha('encFecha', 'Día', fecha)}${campoFecha('encHora', 'Hora', hora, 'time')}</div>`;
@@ -2469,7 +2642,29 @@
             if (!$('encFecha').value || !$('encHora').value) return 'Pon el día y la hora';
             return $('encFecha').value < hoy() ? 'Elige un día que no haya pasado' : '';
         }
-        const crearEncargo = (u, tipo, texto, fecha, hora) => addDoc(collection(db, 'encargos'), { uid: u.id, nombre: u.nombre, tipo, texto, fecha, hora, estado: 'espera', hilo: [], visto: false, creado: serverTimestamp() });
+        const datosEncargo = (u, tipo, texto, fecha, hora, extra = {}) => ({ uid: u.id, nombre: u.nombre, tipo, texto, fecha, hora, estado: 'espera', hilo: [], visto: false, creado: serverTimestamp(), ...extra });
+        const crearEncargo = (...datos) => addDoc(collection(db, 'encargos'), datosEncargo(...datos));
+        // Los días cuentan desde que empieza a verse: 1 día es solo ese día
+        function ultimoDia(desde, dias) {
+            const d = new Date(desde + 'T12:00');
+            d.setDate(d.getDate() + dias - 1);
+            return diaTexto(d);
+        }
+        const elegido = nombre => document.querySelector(`[name="${nombre}"]:checked`)?.value;
+        // Cuándo sale y hasta cuándo se ve. Devuelve un texto si falta algo
+        function tiempoMensaje() {
+            const programar = elegido('msgCuando') === 'despues';
+            const dia = programar ? $('progFecha').value : hoy();
+            if (programar && (!dia || !$('progHora').value)) return 'Pon el día y la hora en que sale';
+            const cuando = programar ? `${dia}T${$('progHora').value}` : '';
+            if (programar && new Date(cuando) <= new Date()) return 'Elige un momento que no haya pasado';
+            const dias = Number($('msgDias').value);
+            if (elegido('msgDura') === 'dias' && !(Number.isInteger(dias) && dias >= 1 && dias <= 365)) return 'Escribe los días, de 1 a 365';
+            if (elegido('msgDura') !== 'fecha') return { cuando, hasta: elegido('msgDura') === 'dias' ? ultimoDia(dia, dias) : '' };
+            if (!$('finFecha').value || !$('finHora').value) return 'Pon el día y la hora en que se quita';
+            const hasta = `${$('finFecha').value}T${$('finHora').value}`;
+            return hasta <= (cuando || ahoraTexto()) ? 'Tiene que quitarse después de salir' : { cuando, hasta };
+        }
         async function avisarEncargos(refs) {
             for (const ref of refs) await avisar('encargo', { id: ref.id });
         }
@@ -2483,11 +2678,31 @@
         function filtrarPersonas() {
             const t = sinTildes(textoBusqueda.trim());
             document.querySelectorAll('.persona').forEach(c => { c.hidden = !c.dataset.buscar.includes(t); });
-            document.querySelectorAll('#listaPersonas .role-group').forEach(h => {
-                const lista = h.nextElementSibling;
-                const vacio = t && !lista.querySelector('.persona:not([hidden])');
-                h.hidden = lista.hidden = Boolean(vacio);
+            // Al buscar se abren los grupos que tienen resultados; al borrar, vuelven a como estaban
+            document.querySelectorAll('#listaPersonas .grupo').forEach(g => {
+                const hay = g.querySelector('.persona:not([hidden])');
+                g.hidden = Boolean(t) && !hay;
+                g.open = t ? Boolean(hay) : grupoAbierto(g.dataset.grupo, g.querySelectorAll('.persona').length);
             });
+        }
+        // Los grupos grandes empiezan cerrados. Se recuerda lo que cada líder abre o cierra
+        const gruposTocados = new Map();
+        const grupoAbierto = (nombre, cuantos) => gruposTocados.get(nombre) ?? cuantos <= 5;
+        document.addEventListener('click', e => {
+            const g = e.target.closest?.('.grupo > summary')?.parentElement;
+            if (g && !textoBusqueda.trim()) gruposTocados.set(g.dataset.grupo, !g.open);
+        });
+
+        // Con mucha gente, la lista para elegir sale vacía hasta que se escribe un nombre
+        const MUCHA_GENTE = 8;
+        function filtrarElegir() {
+            const caja = document.querySelector('.elegir');
+            if (!caja) return;
+            const t = sinTildes($('encBusca').value.trim());
+            const filas = [...caja.querySelectorAll('[data-buscar]')];
+            const todos = filas.length <= MUCHA_GENTE || caja.dataset.todos === 'si';
+            filas.forEach(x => { x.hidden = !(t ? x.dataset.buscar.includes(t) : todos) && !x.querySelector('input').checked; });
+            if ($('encTodos')) $('encTodos').hidden = Boolean(t) || todos;
         }
 
         document.addEventListener('input', e => {
@@ -2499,7 +2714,8 @@
                 $('refFormaCaja').hidden = !ver;
                 if (ver) $('refForma').value = ver.forma;
             }
-            if (e.target.id === 'encBusca') document.querySelectorAll('.elegir [data-buscar]').forEach(x => { x.hidden = !x.dataset.buscar.includes(sinTildes(e.target.value.trim())); });
+            if (['msgDias', 'encFirma', 'progFecha', 'progHora', 'finFecha', 'finHora'].includes(e.target.id) && $('encTiempo')) acciones.verTipoEncargo();
+            if (e.target.id === 'encBusca') filtrarElegir();
             if (e.target.id !== 'buscaPersona') return;
             textoBusqueda = e.target.value;
             filtrarPersonas();
@@ -2576,8 +2792,10 @@
                 : '';
 
             const listas = grupos.map(([titulo, gente]) => gente.length || titulo !== 'Sin acceso' ? `
-                <h3 class="role-group">${titulo} <span>(${gente.length})</span></h3>
-                ${gente.length ? `<div class="grid-2">${gente.map(tarjeta).join('')}</div>` : '<p class="role-desc" style="margin:0;">Nadie todavía. Elige a una persona de Miembros y cambia su rol.</p>'}
+                <details class="grupo" data-grupo="${escapeHtml(titulo)}" ${grupoAbierto(titulo, gente.length) ? 'open' : ''}>
+                    <summary class="role-group">${titulo} <span>(${gente.length})</span></summary>
+                    ${gente.length ? `<div class="grid-2">${gente.map(tarjeta).join('')}</div>` : '<p class="role-desc" style="margin:0;">Nadie todavía. Elige a una persona de Miembros y cambia su rol.</p>'}
+                </details>
             ` : '').join('');
 
             return `
@@ -2630,7 +2848,7 @@
         // Busca la cuenta que usa un número, escrito de cualquier forma
         const cuentaDe = telefono => telefono && state.usuarios.find(u => claveTelefono(u.telefono) === claveTelefono(telefono));
 
-        const NOMBRES = { encargos: 'envío', preguntasPastor: 'pregunta', preguntasJunta: 'pregunta', oracionesPastor: 'petición', eventos: 'evento', horarios: 'horario', proyectos: 'proyecto', privados: 'asunto', preguntas: 'pregunta', usuarios: 'persona', oraciones: 'petición' };
+        const NOMBRES = { encargos: 'envío', comunicados: 'mensaje', programados: 'mensaje', preguntasPastor: 'pregunta', preguntasJunta: 'pregunta', oracionesPastor: 'petición', eventos: 'evento', horarios: 'horario', proyectos: 'proyecto', privados: 'asunto', preguntas: 'pregunta', usuarios: 'persona', oraciones: 'petición' };
 
         let logoNuevo = null; // logo elegido, antes de guardar
         let portadaNueva = null;
@@ -2643,12 +2861,27 @@
         const TIPOS_APORTE = [['diezmo', 'Diezmo'], ['ofrenda', 'Ofrenda'], ['donacion', 'Donación'], ['otro', 'Otros']];
         const MODOS_INFORME = [['semana', 'Semana'], ['mes', 'Mes'], ['ano', 'Año'], ['total', 'Total'], ['fechas', 'Fechas']];
         const aportesActivos = () => state.config.aportes === true && perfil?.sinAportes !== true;
-        const libras = peniques => new Intl.NumberFormat('en-GB', { style: 'currency', currency: 'GBP' }).format(peniques / 100);
+        // Cada registro guarda su moneda. Los antiguos son en libras. Monedas distintas nunca se suman juntas
+        const DIVISAS = ['GBP', 'EUR', 'USD', 'HNL', 'GTQ', 'NIO', 'CRC', 'PAB', 'MXN', 'DOP', 'COP', 'VES', 'PEN', 'BOB', 'CLP', 'ARS', 'PYG', 'UYU', 'BRL', 'CAD', 'CHF', 'AUD'];
+        const divisaValida = d => /^[A-Z]{3}$/.test(d || '') ? d : 'GBP';
+        const divisaDe = a => divisaValida(a.divisa);
+        const miDivisa = () => divisaValida(perfil?.divisa);
+        const dinero = (cantidad, divisa) => new Intl.NumberFormat('en-GB', { style: 'currency', currency: divisa }).format(cantidad / 100);
+        const nombreDivisa = d => { try { const n = new Intl.DisplayNames(['es'], { type: 'currency' }).of(d); return n[0].toUpperCase() + n.slice(1); } catch { return d; } };
+        const simboloDivisa = d => new Intl.NumberFormat('en-GB', { style: 'currency', currency: d, currencyDisplay: 'narrowSymbol' }).formatToParts(0).find(x => x.type === 'currency').value;
+        function selectDivisa(id, actual) {
+            const otras = (Intl.supportedValuesOf?.('currency') || []).filter(d => !DIVISAS.includes(d) && nombreDivisa(d) !== d);
+            const opcion = d => `<option value="${d}" ${d === actual ? 'selected' : ''}>${escapeHtml(`${nombreDivisa(d)} (${simboloDivisa(d) === d ? d : `${simboloDivisa(d)} ${d}`})`)}</option>`;
+            const grupo = (n, l) => l.length ? `<optgroup label="${n}">${l.map(opcion).join('')}</optgroup>` : '';
+            return `<div class="field"><label for="${id}">Moneda</label><select id="${id}" class="select-input">${grupo('Más usadas', DIVISAS.includes(actual) ? DIVISAS : [actual, ...DIVISAS])}${grupo('Otras', otras.filter(d => d !== actual).sort((a, b) => nombreDivisa(a).localeCompare(nombreDivisa(b), 'es')))}</select></div>`;
+        }
+        // "£20.00 + US$10.00"
+        const sumaPorDivisa = lista => [...lista.reduce((m, a) => m.set(divisaDe(a), (m.get(divisaDe(a)) || 0) + a.cantidad), new Map())].map(([d, c]) => dinero(c, d)).join(' + ') || dinero(0, miDivisa());
         const sumar = lista => lista.reduce((t, a) => t + a.cantidad, 0);
 
         // "12,50", "12.5" o "1,200.00" en peniques. Devuelve 0 si no se entiende
         function aPeniques(texto) {
-            let t = String(texto).replace(/[£\s]/g, '');
+            let t = String(texto).replace(/[\p{Sc}\s]/gu, '');
             if (/^\d{1,3}([.,]\d{3})+([.,]\d{1,2})?$/.test(t)) t = t.replace(/[.,](?=\d{3})/g, '');
             t = t.replace(',', '.');
             return /^\d{1,7}(\.\d{1,2})?$/.test(t) ? Math.round(Number(t) * 100) : 0;
@@ -2677,19 +2910,84 @@
                 </div>`;
         }
 
-        function renderAportes() {
+        // Cuenta de la iglesia para transferencias. Solo la escribe el moderador
+        const CUENTA_UK = [['titular', 'Nombre de la cuenta'], ['banco', 'Banco'], ['sort', 'Sort code'], ['numero', 'Número de cuenta'], ['referencia', 'Referencia']];
+        const CUENTA_FUERA = [['titular', 'Nombre de la cuenta'], ['banco', 'Banco'], ['iban', 'IBAN'], ['bic', 'BIC / SWIFT'], ['direccion', 'Dirección del banco'], ['referencia', 'Referencia']];
+        const soloLetras = t => String(t).toUpperCase().replace(/[^A-Z0-9]/g, '');
+        const verDato = (k, v) => k === 'sort' ? v.replace(/(\d\d)(?=\d)/g, '$1-') : k === 'iban' ? v.replace(/(.{4})(?=.)/g, '$1 ') : v;
+        // El IBAN lleva dos números de control: así se descubre si hay uno mal escrito
+        function ibanValido(iban) {
+            if (!/^[A-Z]{2}\d{2}[A-Z0-9]{11,30}$/.test(iban)) return false;
+            let resto = 0;
+            for (const c of iban.slice(4) + iban.slice(0, 4)) for (const n of String(parseInt(c, 36))) resto = (resto * 10 + Number(n)) % 97;
+            return resto === 1;
+        }
+        async function copiarTexto(texto) {
+            try {
+                await navigator.clipboard.writeText(texto);
+                return true;
+            } catch {
+                const x = document.createElement('textarea');
+                x.value = texto;
+                x.style.position = 'fixed';
+                x.style.opacity = '0';
+                document.body.append(x);
+                x.select();
+                const bien = document.execCommand('copy');
+                x.remove();
+                return bien;
+            }
+        }
+        let cuentaVista = 'uk';
+        function renderCuenta() {
+            const moderador = isModerator();
+            const c = state.cuenta;
+            if (!c) return moderador ? `<div class="btn-row" style="margin-bottom:16px;">${boton('+ Poner la cuenta de la iglesia', 'btn-outline btn-sm', 'openCuentaIglesia')}</div>` : '';
+            const bloque = (titulo, campos) => `
+                <div class="card">
+                    <h2 class="section-title">${titulo}</h2>
+                    ${c.nota ? `<p style="margin:8px 0 0;"><span class="pill pill-gold">${escapeHtml(c.nota)}</span></p>` : ''}
+                    <div class="cuenta">${campos.filter(([k]) => c[k]).map(([k, n]) => `
+                        <div><span><small>${n}</small><b>${escapeHtml(verDato(k, c[k]))}</b></span>${boton('Copiar', 'btn-dark btn-sm', 'copiarCuenta', k)}</div>`).join('')}</div>
+                    <p class="role-desc" style="margin:0;">Antes de enviar, comprueba que tu banco muestre el nombre <strong>${escapeHtml(c.titular)}</strong>.</p>
+                </div>`;
+            // Dos botones: se ve una sola cuenta a la vez
+            const dos = c.numero && c.iban;
+            const fuera = dos ? cuentaVista === 'fuera' : !c.numero;
+            return (dos ? `<div class="modos dos-modos" role="group" aria-label="Desde dónde envías">${[['uk', 'Desde UK'], ['fuera', 'Desde el exterior']].map(([k, n]) => `<button type="button" aria-pressed="${(k === 'fuera') === fuera}" data-accion="elegirCuenta" data-args='["${k}"]'>${n}</button>`).join('')}</div>` : '') +
+                (fuera ? bloque('Desde el exterior', CUENTA_FUERA) : bloque('Desde Reino Unido', CUENTA_UK)) +
+                (moderador ? `<div class="btn-row" style="margin-bottom:16px;">${boton('Editar la cuenta de la iglesia', 'btn-outline btn-sm', 'openCuentaIglesia')}</div>` : '');
+        }
+
+        // Cada persona decide si lleva su registro. Al dejarlo no se borra nada
+        const MARCA_REGISTRO = 'registro_si';
+        const llevaRegistro = () => (perfil?.leidas || []).includes(MARCA_REGISTRO);
+
+        function renderOfrendas() {
             const leader = isLeader();
-            if (!aportesActivos()) return leader ? `<div class="btn-row reflexion-botones">${state.config.aportes === true
-                ? boton('Registro de ofrendas: quién puede usarlo', 'btn-outline btn-sm', 'openAjusteAportes')
-                : boton('Mostrar el registro de ofrendas', 'btn-outline btn-sm', 'verAportes', true)}</div>` : '';
-            return `
-            <div class="card">
-                <h2 class="section-title">¿Quieres llevar un registro de tus ofrendas, diezmos y donaciones?</h2>
-                ${renderMensajeDar()}
-                <p class="role-desc" style="margin:12px 0;">${AVISO_APORTES}</p>
-                <div class="btn-row">${boton('+ Agregar registro', 'btn-primary btn-sm', 'openAporteModal')}${boton('Ver mi informe', 'btn-outline btn-sm', 'openInforme', 'yo')}${leader ? boton('Informe de la iglesia', 'btn-soft btn-sm', 'openInforme', 'iglesia') : ''}</div>
-                ${leader ? `<div class="card-footer"><div class="btn-row">${boton('Ocultar a todos', 'btn-outline btn-sm', 'verAportes', false)}${boton('Quién puede usarlo', 'btn-outline btn-sm', 'openAjusteAportes')}${boton('Editar mensaje', 'btn-outline btn-sm', 'openMensajeDar')}</div></div>` : ''}
-            </div>`;
+            const cabecera = `
+                <div class="section-header"><div>
+                    <h2 class="section-title">Ofrendas y donaciones</h2>
+                    <p class="section-sub">${leader && !aportesActivos() ? 'Esta sección no la ve ningún miembro todavía.' : 'Cómo enviar tu ofrenda y, si quieres, llevar tu registro.'}</p>
+                </div></div>`;
+            if (!aportesActivos()) return cabecera + `<div class="btn-row">${state.config.aportes === true
+                ? boton('Quién puede usarlo', 'btn-outline btn-sm', 'openAjusteAportes')
+                : boton('Mostrar esta sección a todos', 'btn-primary btn-sm', 'verAportes', true)}</div>`;
+            const mensaje = renderMensajeDar();
+            return `${cabecera}
+                ${mensaje ? `<div class="card">${mensaje}</div>` : ''}
+                ${renderCuenta()}
+                <div class="card">
+                    <h2 class="section-title">${llevaRegistro() ? 'Mi registro' : '¿Quieres llevar un registro de tus ofrendas, diezmos y donaciones?'}</h2>
+                    <p class="role-desc" style="margin:8px 0 12px;">${AVISO_APORTES}</p>
+                    ${llevaRegistro() ? `<div class="btn-row">${boton('+ Agregar registro', 'btn-primary btn-sm', 'openAporteModal')}${boton('Ver mi informe', 'btn-outline btn-sm', 'openInforme', 'yo')}</div>
+                    <p class="role-desc" style="margin:12px 0 0;">Tu moneda: <strong>${escapeHtml(nombreDivisa(miDivisa()))} (${escapeHtml(simboloDivisa(miDivisa()))})</strong></p>
+                    <div class="btn-row" style="margin-top:8px;">${boton('Cambiar moneda', 'btn-outline btn-sm', 'openDivisa')}${boton('Dejar de llevar mi registro', 'btn-link', 'dejarRegistro')}</div>` : boton('Sí, activar mi registro', 'btn-primary btn-sm', 'openDivisa')}
+                </div>
+                ${leader ? `<div class="card">
+                    <h3 class="card-title" style="margin-top:0;">Solo líderes</h3>
+                    <div class="btn-row">${boton('Informe de la iglesia', 'btn-soft btn-sm', 'openInforme', 'iglesia')}${boton('Ocultar a todos', 'btn-outline btn-sm', 'verAportes', false)}${boton('Quién puede usarlo', 'btn-outline btn-sm', 'openAjusteAportes')}${boton('Editar mensaje', 'btn-outline btn-sm', 'openMensajeDar')}</div>
+                </div>` : ''}`;
         }
 
         /* --- Informe --- */
@@ -2754,8 +3052,19 @@
             const lista = iglesia && i.personas.length ? i.datos.filter(a => i.personas.includes(a.uid)) : i.datos;
             const conFlechas = ['semana', 'mes', 'ano'].includes(i.modo);
             const [, fin] = limitesInforme(i);
-            const porForma = forma => libras(sumar(lista.filter(a => a.forma === forma)));
-            const porPersona = [...lista.reduce((m, a) => m.set(a.uid, (m.get(a.uid) || 0) + a.cantidad), new Map())].sort((a, b) => b[1] - a[1]);
+            const divisas = [...new Set(lista.map(divisaDe))].sort((a, b) => DIVISAS.indexOf(a) - DIVISAS.indexOf(b));
+            const tablaDe = d => {
+                const suyos = lista.filter(a => divisaDe(a) === d);
+                const total = filtro => dinero(sumar(suyos.filter(filtro)), d);
+                return `
+                    ${divisas.length > 1 ? `<h3 class="sub">${escapeHtml(nombreDivisa(d))}</h3>` : ''}
+                    <table class="sumas">
+                        <tbody>${TIPOS_APORTE.map(([k, n]) => `<tr><th scope="row">${n}</th><td>${total(a => a.tipo === k)}</td></tr>`).join('')}</tbody>
+                        <tfoot><tr><th scope="row">Total</th><td>${total(() => true)}</td></tr></tfoot>
+                    </table>
+                    <p class="role-desc" style="margin:0 0 12px;">Efectivo ${total(a => a.forma === 'efectivo')} · Transferencia ${total(a => a.forma === 'transferencia')}</p>`;
+            };
+            const porPersona = [...new Set(lista.map(a => a.uid))].map(id => [id, lista.filter(a => a.uid === id)]).sort((a, b) => sumar(b[1]) - sumar(a[1]));
             caja.innerHTML = `
                 <div class="modos" role="group" aria-label="Periodo">${MODOS_INFORME.map(([k, n]) => `<button type="button" aria-pressed="${k === i.modo}" data-accion="modoInforme" data-args='["${k}"]'>${n}</button>`).join('')}</div>
                 ${conFlechas ? `
@@ -2771,13 +3080,9 @@
                     </div>` : ''}
                 ${i.modo === 'total' ? '<p class="card-body" style="text-align:center; margin:0 0 10px;">Todo lo registrado hasta hoy</p>' : ''}
                 ${i.cargando ? '<p class="role-desc">Sumando…</p>' : i.fallo ? `<p class="auth-error">${escapeHtml(i.fallo)}</p>` : `
-                    <table class="sumas">
-                        <tbody>${TIPOS_APORTE.map(([k, n]) => `<tr><th scope="row">${n}</th><td>${libras(sumar(lista.filter(a => a.tipo === k)))}</td></tr>`).join('')}</tbody>
-                        <tfoot><tr><th scope="row">Total</th><td>${libras(sumar(lista))}</td></tr></tfoot>
-                    </table>
-                    <p class="role-desc" style="margin:0 0 12px;">Efectivo ${porForma('efectivo')} · Transferencia ${porForma('transferencia')}</p>
+                    ${(divisas.length ? divisas : [miDivisa()]).map(tablaDe).join('')}
                     ${iglesia ? `
-                        ${porPersona.length ? `<h3 class="sub">Por persona</h3><table class="sumas chica"><tbody>${porPersona.map(([id, t]) => `<tr><th scope="row">${escapeHtml(nombrePersona(id))}</th><td>${libras(t)}</td></tr>`).join('')}</tbody></table>` : ''}
+                        ${porPersona.length ? `<h3 class="sub">Por persona</h3><table class="sumas chica"><tbody>${porPersona.map(([id, t]) => `<tr><th scope="row">${escapeHtml(nombrePersona(id))}</th><td>${sumaPorDivisa(t)}</td></tr>`).join('')}</tbody></table>` : ''}
                         <details class="plegado" data-plegado="informePersonas" ${plegadosAbiertos.has('informePersonas') ? 'open' : ''}><summary>Elegir personas${i.personas.length ? ` (${i.personas.length})` : ' (todas)'}</summary>
                             ${i.personas.length ? boton('Ver a todas', 'btn-outline btn-sm', 'todasInforme') : ''}
                             ${state.usuarios.map(u => `<label class="tarea"><input type="checkbox" value="${escapeHtml(u.id)}" ${i.personas.includes(u.id) ? 'checked' : ''} data-cambio="personaInforme"><span>${escapeHtml(u.nombre)}</span></label>`).join('')}
@@ -2787,7 +3092,7 @@
                             ${lista.slice(0, 300).map(a => `
                                 <div class="aporte">
                                     <div><strong>${escapeHtml(nombreAporte(a))}</strong><small>${escapeHtml([iglesia ? nombrePersona(a.uid) : '', fechaTexto(a.fecha, { day: 'numeric', month: 'short', year: 'numeric' }), a.forma === 'efectivo' ? 'Efectivo' : 'Transferencia'].filter(Boolean).join(' · '))}</small></div>
-                                    <b>${libras(a.cantidad)}</b>
+                                    <b>${dinero(a.cantidad, divisaDe(a))}</b>
                                     ${iglesia ? '' : `<div class="aporte-botones">${boton('Editar', 'btn-link', 'openAporteModal', a.id)}${boton('Borrar', 'btn-link', 'pedirBorrarAporte', a.id)}</div>`}
                                 </div>`).join('')}
                             ${lista.length > 300 ? '<p class="role-desc">Se ven los 300 más recientes. Elige un periodo más corto para ver el resto.</p>' : ''}
@@ -2800,7 +3105,7 @@
             const contacto = correo ? `Escribe a <strong>${escapeHtml(correo)}</strong> o habla con un líder.` : 'Habla con un líder de la iglesia.';
             return `<div class="privacidad">
                 <h3>Qué guardamos</h3>
-                <p>Tu nombre, tu teléfono, tu correo si lo escribes, tu rol y lo que envías: preguntas, peticiones de oración, mensajes, respuestas a tus asignaciones y asistencia a eventos.${aportes ? ' También los diezmos, ofrendas y donaciones que tú anotes.' : ''}</p>
+                <p>Tu nombre, tu teléfono, tu correo si lo escribes, tu rol y lo que envías: preguntas, peticiones de oración, mensajes, respuestas a tus asignaciones, qué mensajes marcas como leídos y asistencia a eventos.${aportes ? ' También los diezmos, ofrendas y donaciones que tú anotes.' : ''}</p>
                 <h3>Para qué</h3>
                 <p>Para avisarte de actividades, responderte y coordinar proyectos.</p>
                 <h3>Quién los ve</h3>
@@ -2817,7 +3122,7 @@
         const guardarClausulas = (grupo, datos, mensaje) =>
             guardar(updateDoc(doc(db, 'config', 'general'), { clausulas: { ...state.config.clausulas, [grupo]: datos } }), mensaje);
 
-        const COLECCIONES_COPIA = ['config', 'usuarios', 'eventos', 'horarios', 'proyectos', 'privados', 'preguntas', 'oraciones', 'reflexiones', 'aportes', 'preguntasJunta', 'encargos'];
+        const COLECCIONES_COPIA = ['config', 'usuarios', 'eventos', 'horarios', 'proyectos', 'privados', 'preguntas', 'oraciones', 'reflexiones', 'aportes', 'preguntasJunta', 'encargos', 'comunicados', 'programados'];
         const RECUPERABLES = ['eventos', 'horarios', 'proyectos', 'privados'];
         const aTexto = v => v?.toMillis ? { __fecha: v.toMillis() } : Array.isArray(v) ? v.map(aTexto) : v && typeof v === 'object' ? Object.fromEntries(Object.entries(v).map(([k, x]) => [k, aTexto(x)])) : v;
         const deTexto = v => v?.__fecha ? Timestamp.fromMillis(v.__fecha) : Array.isArray(v) ? v.map(deTexto) : v && typeof v === 'object' ? Object.fromEntries(Object.entries(v).map(([k, x]) => [k, deTexto(x)])) : v;
@@ -2832,11 +3137,15 @@
                     <div class="field">
                         <label for="apTipo">¿Qué es?</label>
                         <select id="apTipo" class="select-input" data-cambio="verTipoAporte">
-                            ${TIPOS_APORTE.map(([k, n]) => `<option value="${k}" ${k === tipo ? 'selected' : ''}>${k === 'otro' ? 'Otro (matrimonios, jóvenes, siembra…)' : n}</option>`).join('')}
+                            ${TIPOS_APORTE.map(([k, n]) => `<option value="${k}" ${k === tipo ? 'selected' : ''}>${k === 'otro' ? 'Otro' : n}</option>`).join('')}
                         </select>
                     </div>
-                    ${campo('apNombre', '¿Para qué fue? (opcional)', a?.nombre, 'maxlength="60" placeholder="Ej. Ofrenda para el pastor"')}
-                    ${campo('apCantidad', 'Cantidad en libras (£)', a ? (a.cantidad / 100).toFixed(2) : '', 'inputmode="decimal" maxlength="12" autocomplete="off" placeholder="Ej. 20 o 12.50"')}
+                    <div id="apOtro" hidden>
+                        ${campo('apNombre', 'Especifique', a?.nombre, 'maxlength="60" placeholder="Ej. Ofrenda para actividades"')}
+                        <p class="role-desc" style="margin:-6px 0 12px;">También puede ser: ofrenda para actividades de matrimonios, jóvenes o fin de año, u ofrenda especial para el pastor.</p>
+                    </div>
+                    ${selectDivisa('apDivisa', a ? divisaDe(a) : miDivisa())}
+                    ${campo('apCantidad', 'Cantidad', a ? (a.cantidad / 100).toFixed(2) : '', 'inputmode="decimal" maxlength="12" autocomplete="off" placeholder="Ej. 20 o 12.50"')}
                     ${campoFecha('apFecha', 'Fecha', a?.fecha || hoy())}
                     <fieldset class="field opciones">
                         <legend>¿Cómo lo diste?</legend>
@@ -2847,26 +3156,27 @@
                 acciones.verTipoAporte();
             },
             verTipoAporte() {
-                const otro = $('apTipo').value === 'otro';
-                document.querySelector('label[for="apNombre"]').textContent = otro ? '¿Para qué fue?' : '¿Para qué fue? (opcional)';
+                $('apOtro').hidden = $('apTipo').value !== 'otro';
             },
             saveAporte(id) {
                 const cantidad = aPeniques(valor('apCantidad'));
                 const tipo = $('apTipo').value;
-                const nombre = valor('apNombre');
+                // Solo "Otro" se especifica. Un registro antiguo del mismo tipo conserva su nota
+                const antes = id ? informe?.datos.find(x => x.id === id) : null;
+                const nombre = tipo === 'otro' ? valor('apNombre') : antes?.tipo === tipo ? antes.nombre || '' : '';
                 const fecha = $('apFecha').value;
                 const forma = document.querySelector('[name="apForma"]:checked')?.value;
-                if (tipo === 'otro' && !nombre) return showToast('Escribe para qué fue');
+                if (tipo === 'otro' && !nombre) return showToast('Especifica para qué fue');
                 if (!cantidad) return showToast('Escribe una cantidad válida, por ejemplo 12.50');
                 if (!fecha || fecha > hoy()) return showToast('Elige una fecha que no sea futura');
                 if (!forma) return showToast('Elige si fue efectivo o transferencia');
-                const datos = { uid, tipo, nombre, cantidad, fecha, forma };
+                const datos = { uid, tipo, nombre, cantidad, fecha, forma, divisa: $('apDivisa').value };
                 const volver = id ? informe : null;
                 guardar(id ? updateDoc(doc(db, 'aportes', id), datos) : addDoc(collection(db, 'aportes'), { ...datos, creado: serverTimestamp() }), 'Registro guardado', () => { if (volver && !$('modalBackdrop').classList.contains('open')) acciones.abrirInforme(volver); });
             },
             pedirBorrarAporte(id) {
                 const a = informe?.datos.find(x => x.id === id);
-                if (a) confirmar('Borrar registro', `Se borrará ${nombreAporte(a)} de ${libras(a.cantidad)}.`, 'Borrar', 'borrarAporte', id);
+                if (a) confirmar('Borrar registro', `Se borrará ${nombreAporte(a)} de ${dinero(a.cantidad, divisaDe(a))}.`, 'Borrar', 'borrarAporte', id);
             },
             borrarAporte(id) {
                 const volver = informe;
@@ -3014,10 +3324,69 @@
             mostrarVersiculo(cita) {
                 guardar(updateDoc(doc(db, 'config', 'general'), { versiculosOcultos: arrayRemove(cita) }), 'Versículo recuperado');
             },
+            datosAnotados() {
+                marcarAnotar('');
+                render();
+            },
+            /* --- Cuenta de la iglesia --- */
+            elegirCuenta(cual) {
+                cuentaVista = cual;
+                render();
+            },
+            openDivisa() {
+                const activo = llevaRegistro();
+                openModal(activo ? 'Cambiar moneda' : 'Activar mi registro', selectDivisa('miDivisaInput', miDivisa()) +
+                    `<p class="role-desc" style="margin:0;">${activo ? 'Lo que ya anotaste se queda en la moneda que tenía.' : 'Es la moneda en que llevarás tu registro. La puedes cambiar después.'}</p>`,
+                    boton(activo ? 'Guardar' : 'Activar', 'btn-primary btn-sm', 'saveDivisa'));
+            },
+            saveDivisa() {
+                guardar(updateDoc(doc(db, 'usuarios', uid), { divisa: $('miDivisaInput').value, leidas: arrayUnion(MARCA_REGISTRO) }), llevaRegistro() ? 'Moneda guardada' : 'Tu registro está activo');
+            },
+            dejarRegistro() {
+                guardar(updateDoc(doc(db, 'usuarios', uid), { leidas: arrayRemove(MARCA_REGISTRO) }), 'Registro oculto. Lo que anotaste no se borró');
+            },
+            async copiarCuenta(k) {
+                const nombre = [...CUENTA_UK, ...CUENTA_FUERA].find(([x]) => x === k)[1];
+                showToast(await copiarTexto(state.cuenta?.[k] || '') ? `${nombre}: copiado` : 'No se pudo copiar. Mantén pulsado el dato para copiarlo.');
+            },
+            openCuentaIglesia() {
+                const c = state.cuenta || {};
+                openModal('Cuenta de la iglesia',
+                    campo('cuTitular', 'Nombre de la cuenta', c.titular, 'maxlength="100" placeholder="Como sale en el banco"') +
+                    campo('cuNota', 'Nota que sale arriba (opcional)', c.nota ?? 'Cuenta de empresa (no personal)', 'maxlength="60"') +
+                    campo('cuBanco', 'Banco (opcional)', c.banco, 'maxlength="80"') +
+                    '<h3 class="role-group">Desde Reino Unido</h3>' +
+                    campo('cuSort', 'Sort code (6 números)', c.sort && verDato('sort', c.sort), 'inputmode="numeric" maxlength="12"') +
+                    campo('cuNumero', 'Número de cuenta (8 números)', c.numero, 'inputmode="numeric" maxlength="12"') +
+                    '<h3 class="role-group">Desde el exterior (opcional)</h3>' +
+                    campo('cuIban', 'IBAN', c.iban && verDato('iban', c.iban), 'autocapitalize="characters" maxlength="45"') +
+                    campo('cuBic', 'BIC / SWIFT', c.bic, 'autocapitalize="characters" maxlength="14"') +
+                    campo('cuDireccion', 'Dirección del banco (opcional)', c.direccion, 'maxlength="160"') +
+                    campo('cuReferencia', 'Referencia que deben poner (opcional)', c.referencia, 'maxlength="60" placeholder="Ej. Ofrenda"') +
+                    '<p class="role-desc" style="margin:0;">La ven los miembros en Ofrendas. Solo el moderador la puede cambiar.</p>',
+                    (state.cuenta ? boton('Quitar', 'btn-danger btn-sm', 'pedirQuitarCuenta') : '') + boton('Guardar', 'btn-primary btn-sm', 'saveCuentaIglesia'));
+            },
+            saveCuentaIglesia() {
+                const c = { titular: valor('cuTitular'), nota: valor('cuNota'), banco: valor('cuBanco'), sort: soloLetras(valor('cuSort')), numero: soloLetras(valor('cuNumero')), iban: soloLetras(valor('cuIban')), bic: soloLetras(valor('cuBic')), direccion: valor('cuDireccion'), referencia: valor('cuReferencia') };
+                if (!c.titular) return showToast('Escribe el nombre de la cuenta');
+                if (!c.sort && !c.numero && !c.iban) return showToast('Escribe el número de cuenta o el IBAN');
+                if ((c.sort || c.numero) && !/^\d{6}$/.test(c.sort)) return showToast('El sort code tiene 6 números');
+                if (c.sort && !/^\d{8}$/.test(c.numero)) return showToast('El número de cuenta tiene 8 números');
+                if (c.iban && !ibanValido(c.iban)) return showToast('El IBAN no es correcto. Revisa que no falte ni sobre nada.');
+                if (c.bic && !/^[A-Z]{6}[A-Z0-9]{2}([A-Z0-9]{3})?$/.test(c.bic)) return showToast('El BIC tiene 8 u 11 letras y números');
+                guardar(setDoc(doc(db, 'cuentas', 'iglesia'), c), 'Cuenta guardada');
+            },
+            pedirQuitarCuenta() {
+                confirmar('Quitar la cuenta de la iglesia', 'Dejará de verse en todos los teléfonos.', 'Quitar', 'quitarCuenta');
+            },
+            quitarCuenta() {
+                guardar(deleteDoc(doc(db, 'cuentas', 'iglesia')), 'Cuenta quitada');
+            },
             /* --- Reflexión --- */
             openReflexionModal() {
                 const r = reflexionActiva();
                 openModal(r ? 'Editar reflexión' : 'Dejar una reflexión',
+                    campo('refTitulo', 'Título (opcional)', r?.titulo, 'maxlength="80" placeholder="Escribe el título que quieras"') +
                     area('refTexto', 'Mensaje (opcional si pones video)', r?.texto, 'maxlength="3000"') +
                     campo('refVideo', 'Enlace del video (opcional)', enlaceDe(r), 'inputmode="url" autocapitalize="none" maxlength="300" placeholder="Pega aquí el enlace"') +
                     `<div id="refFormaCaja" class="field" ${incrustar(enlaceDe(r)) ? '' : 'hidden'}>
@@ -3028,18 +3397,24 @@
                     </div>
                     <p class="role-desc" style="margin:-4px 0 12px;">Sirven videos públicos de YouTube, TikTok, Facebook, Instagram y Vimeo.</p>` +
                     campo('refFirma', '¿De quién es? (opcional)', r?.firma, 'maxlength="60" placeholder="Nombre de quien la escribió"') +
-                    `<div class="field">
-                        <label for="refDura">¿Cuánto tiempo se ve?</label>
-                        <select id="refDura" class="select-input">
-                            ${r ? '<option value="igual">Como está ahora</option>' : ''}
-                            ${DURACIONES.map(([v, n]) => `<option value="${v}">${n}</option>`).join('')}
-                        </select>
-                    </div>`,
+                    `<fieldset class="field opciones">
+                        <legend>¿Cuándo se quita?</legend>
+                        <label class="tarea"><input type="radio" name="refFin" value="siempre" ${r?.hasta ? '' : 'checked'} data-cambio="verFinReflexion"><span>Cuando yo la quite</span></label>
+                        <label class="tarea"><input type="radio" name="refFin" value="fecha" ${r?.hasta ? 'checked' : ''} data-cambio="verFinReflexion"><span>Elegir el día y la hora</span></label>
+                        <div id="refFinCaja" class="dos-hora" ${r?.hasta ? '' : 'hidden'}>${campoFecha('refDia', 'Día', r?.hasta?.slice(0, 10))}${campoFecha('refHora', 'Hora', r?.hasta ? r.hasta.slice(11) || '23:59' : '', 'time')}</div>
+                    </fieldset>`,
                     (r ? boton('Quitar', 'btn-danger btn-sm', 'pedirQuitarReflexion') : '') + boton(r ? 'Guardar' : 'Publicar', 'btn-primary btn-sm', 'saveReflexion'));
+            },
+            verFinReflexion() {
+                $('refFinCaja').hidden = elegido('refFin') !== 'fecha';
             },
             async saveReflexion(btn) {
                 const r = reflexionActiva();
                 const texto = valor('refTexto');
+                const conFin = elegido('refFin') === 'fecha';
+                if (conFin && (!$('refDia').value || !$('refHora').value)) return showToast('Pon el día y la hora en que se quita');
+                const hasta = conFin ? `${$('refDia').value}T${$('refHora').value}` : '';
+                if (yaTermino(hasta)) return showToast('Elige un momento que no haya pasado');
                 const video = valor('refVideo');
                 if (!texto && !video) return showToast('Escribe un mensaje o pega un enlace');
                 let enlace = enlaceSeguro(video);
@@ -3056,11 +3431,7 @@
                 }
                 if (video && !incrustar(enlace)) return showToast('Ese enlace no es de un video de YouTube, TikTok, Facebook, Instagram o Vimeo');
                 const youtube = videoYoutube(enlace);
-                const dias = $('refDura').value;
-                const fin = new Date();
-                fin.setDate(fin.getDate() + Number(dias) - 1);
-                const hasta = dias === 'igual' ? r?.hasta || '' : dias ? diaTexto(fin) : '';
-                const datos = { texto, video: youtube, enlace: youtube ? '' : enlace, forma, firma: valor('refFirma'), hasta };
+                const datos = { titulo: valor('refTitulo'), texto, video: youtube, enlace: youtube ? '' : enlace, forma, firma: valor('refFirma'), hasta };
                 const ref = doc(db, 'reflexiones', 'actual');
                 // Al corregir no se vuelve a avisar a todos
                 if (r) guardar(updateDoc(ref, datos), 'Reflexión guardada');
@@ -3116,6 +3487,10 @@
             },
             orar(col, id, si) {
                 guardar(updateDoc(doc(db, col, id), { orando: si ? arrayUnion(uid) : arrayRemove(uid) }), si ? 'Gracias por orar' : 'Quitado de tu lista');
+            },
+            pedirRespondida(col, id) {
+                openModal('Dios respondió', '<p class="card-body">Tu petición pasará a "Peticiones respondidas", al final de esta página. No se borra.</p>',
+                    boton('Sí, Dios respondió', 'btn-primary btn-sm', 'oracionRespondida', col, id));
             },
             oracionRespondida(col, id) {
                 guardar(updateDoc(doc(db, col, id), { respondida: true }), '¡Gloria a Dios!');
@@ -3246,11 +3621,34 @@
             mostrarClave(check) {
                 $(check.dataset.campo).type = check.checked ? 'text' : 'password';
             },
+            /* --- Poner la app en la pantalla del teléfono --- */
+            verInstalar(tipo) {
+                closeModal();
+                pintarInstalar(PASOS_INSTALAR[tipo] || tipo === 'boton' ? tipo : tipoInstalar());
+            },
+            async instalarAhora() {
+                const oferta = window.__instalar;
+                if (!oferta) return pintarInstalar('android');
+                window.__instalar = null; // Chrome solo deja usarla una vez
+                $('instalar').hidden = true;
+                oferta.prompt();
+                if ((await oferta.userChoice).outcome === 'accepted') anotarInstalar({ ...leerInstalar(), hecho: true });
+            },
+            instalarHecho() {
+                anotarInstalar({ ...leerInstalar(), hecho: true });
+                $('instalar').hidden = true;
+                showToast('Ahora ábrela desde el icono nuevo');
+            },
+            cerrarInstalar() {
+                $('instalar').hidden = true;
+                showToast('Cuando quieras, está en Mi cuenta');
+            },
             openAccountModal() {
                 openModal('Mi cuenta',
                     camposPersona(perfil) + `
                     <p class="role-desc" style="margin:-4px 0 12px;">Correo: <strong class="break">${escapeHtml(perfil.email || 'no has puesto ninguno')}</strong></p>
                     <div class="opciones-cuenta">
+                        ${SE_INSTALA ? boton('Poner la app en mi pantalla', 'btn-outline', 'verInstalar') : ''}
                         ${boton('Notificaciones', 'btn-outline', 'openNotifyModal')}
                         ${boton(perfil.email ? 'Cambiar correo' : 'Añadir correo', 'btn-outline', 'openCorreoModal')}
                         ${boton('Cambiar contraseña', 'btn-outline', 'openClaveModal')}
@@ -3275,6 +3673,7 @@
                 const opciones = [
                     ['eventos', 'Eventos y actividades nuevas'],
                     ['reflexion', 'Reflexiones nuevas'],
+                    ['comunicados', 'Mensajes para toda la iglesia'],
                     ['encargos', isLeader() ? 'Respuestas a las asignaciones y mensajes' : 'Asignaciones y mensajes para mí, y sus recordatorios'],
                     ['respuestas', isLeader() ? 'Preguntas nuevas de los miembros' : 'Respuestas a mis preguntas'],
                     ...(isLeader() ? [['oracion', 'Peticiones de oración nuevas'], ['solicitudes', 'Solicitudes de cambio de teléfono']] : []),
@@ -3365,13 +3764,13 @@
             },
             openClaveModal() {
                 openModal('Cambiar contraseña',
-                    campoClave('claveActual', 'current-password', 'Contraseña actual') + campoClave('claveOtra', 'new-password', 'Contraseña nueva (mínimo 8 caracteres)') +
+                    campoClave('claveActual', 'current-password', 'Contraseña actual') + campoClave('claveOtra', 'new-password', 'Contraseña nueva (mínimo 6 caracteres)') +
                     '<p id="cuentaError" class="auth-error" role="alert"></p>',
                     boton('Guardar', 'btn-primary btn-sm', 'saveClave'));
             },
             async saveClave(btn) {
                 const [actual, nueva] = [$('claveActual').value, $('claveOtra').value];
-                const falta = !actual ? 'Escribe tu contraseña actual.' : faltaClave(nueva);
+                const falta = !actual ? 'Escribe tu contraseña actual.' : faltaClave(nueva, perfil?.telefono);
                 $('cuentaError').textContent = falta;
                 if (falta) return;
                 btn.disabled = true;
@@ -3401,6 +3800,16 @@
             },
 
             /* --- Eliminar --- */
+            // Cada persona puede quitar lo que envió, siempre con confirmación
+            pedirQuitarMio(coleccion, id) {
+                const oracion = coleccion.startsWith('oraciones');
+                const x = (oracion ? todasOraciones() : todasPreguntas()).find(d => d.id === id);
+                if (!x) return;
+                const texto = oracion ? x.texto : x.question;
+                confirmar(oracion ? '¿Quitar tu petición?' : '¿Quitar lo que enviaste?',
+                    `"${texto.length > 90 ? texto.slice(0, 90).trim() + '…' : texto}" se borrará para ti y para quienes pueden leerlo${x.reply ? ', junto con la respuesta' : ''}. No se puede recuperar. ¿Seguro que deseas quitarlo?`,
+                    'Sí, quitar', 'eliminar', coleccion, id);
+            },
             pedirEliminar(coleccion, id, titulo) {
                 confirmar('Eliminar ' + NOMBRES[coleccion], `Se eliminará "${titulo}" en todos los dispositivos. No se puede deshacer.`, 'Eliminar', 'eliminar', coleccion, id);
             },
@@ -3456,35 +3865,146 @@
             /* --- Asignaciones y mensajes a una persona --- */
             openEncargoModal(id) {
                 const u = id && buscar('usuarios', id);
-                openModal(u ? `Para ${u.nombre}` : 'Nueva asignación o mensaje', `
+                const opcion = (v, texto, marcada) => `<label class="tarea"><input type="radio" name="encTipo" value="${v}" ${marcada ? 'checked' : ''} data-cambio="verTipoEncargo"><span>${texto}</span></label>`;
+                const radio = (nombre, v, texto, marcada) => `<label class="tarea"><input type="radio" name="${nombre}" value="${v}" ${marcada ? 'checked' : ''} data-cambio="verTipoEncargo"><span>${texto}</span></label>`;
+                openModal(u ? `Para ${u.nombre}` : 'Nuevo mensaje o asignación', `
                     <fieldset class="field opciones">
                         <legend>¿Qué quieres enviar?</legend>
-                        <label class="tarea"><input type="radio" name="encTipo" value="asignacion" checked data-cambio="verTipoEncargo"><span><strong>Asignación</strong>, con día y hora</span></label>
-                        <label class="tarea"><input type="radio" name="encTipo" value="mensaje" data-cambio="verTipoEncargo"><span><strong>Mensaje o pregunta</strong></span></label>
+                        ${u ? '' : opcion('todos', '<strong>Mensaje para toda la iglesia</strong>', true)}
+                        ${opcion('mensaje', u ? '<strong>Mensaje o pregunta</strong>' : '<strong>Mensaje a personas</strong> que elijas', false)}
+                        ${opcion('asignacion', `<strong>Asignación</strong>${u ? '' : ' a personas'}, con día y hora`, Boolean(u))}
                     </fieldset>
-                    ${u ? '' : `<div class="field"><label for="encBusca">¿Para quién? Puedes marcar a varios</label>${listaElegir('checkbox')}</div>`}
-                    ${area('encTexto', 'Escribe lo que quieras', '', 'maxlength="1000" placeholder="Ej. Te toca dar la apertura del servicio"')}
+                    ${u ? '' : `<div id="encPersonas" class="field"><label for="encBusca">¿Para quién? Puedes marcar a varios</label>${listaElegir('checkbox')}</div>`}
+                    <div id="encTituloCaja">${campo('encTitulo', 'Título (opcional)', '', 'maxlength="80" placeholder="Ej. Nota importante"')}</div>
+                    ${area('encTexto', 'Escribe lo que quieras', '', 'maxlength="1000"')}
+                    ${campoFirma(equipo())}
                     <div id="encCuando">${camposCuando()}</div>
-                    <p id="encNota" class="role-desc" style="margin:0;"></p>`,
+                    <div id="encTiempo">
+                        <fieldset class="field opciones">
+                            <legend>¿Cuándo sale?</legend>
+                            ${radio('msgCuando', 'ahora', 'Ahora', true)}${radio('msgCuando', 'despues', 'Programar día y hora', false)}
+                            <div id="progCaja" class="dos-hora">${campoFecha('progFecha', 'Día', '')}${campoFecha('progHora', 'Hora', '', 'time')}</div>
+                        </fieldset>
+                        <fieldset class="field opciones">
+                            <legend>¿Cuánto tiempo se ve?</legend>
+                            ${radio('msgDura', 'dias', 'Los días que yo ponga', true)}
+                            <div id="diasCaja" class="dias"><input id="msgDias" class="input" type="number" inputmode="numeric" min="1" max="365" step="1" value="3" aria-label="Número de días"><span>días</span></div>
+                            ${radio('msgDura', 'fecha', 'Elegir el día y la hora en que se quita', false)}
+                            <div id="finCaja" class="dos-hora">${campoFecha('finFecha', 'Día', '')}${campoFecha('finHora', 'Hora', '', 'time')}</div>
+                            ${radio('msgDura', 'siempre', 'Hasta que lo quite', false)}
+                        </fieldset>
+                    </div>
+                    <p id="encNota" class="role-desc" style="margin:0;" aria-live="polite"></p>`,
                     boton('Enviar', 'btn-primary btn-sm', 'saveEncargo', id));
                 acciones.verTipoEncargo();
             },
             verTipoEncargo() {
-                const asignacion = document.querySelector('[name="encTipo"]:checked').value === 'asignacion';
+                const tipo = elegido('encTipo');
+                const asignacion = tipo === 'asignacion';
                 $('encCuando').hidden = !asignacion;
-                $('encTexto').placeholder = asignacion ? 'Ej. Te toca dar la apertura del servicio' : 'Ej. ¿Cómo sigue tu mamá? Estamos orando por ella.';
-                $('encNota').textContent = `Cada persona lo verá en Inicio, de parte de "${equipo()}".${asignacion ? ' Si tiene los avisos activados, se le recuerda el día antes y 2 horas antes.' : ''}`;
+                $('encTituloCaja').hidden = $('encTiempo').hidden = asignacion;
+                if ($('encPersonas')) $('encPersonas').hidden = tipo === 'todos';
+                $('progCaja').hidden = elegido('msgCuando') !== 'despues';
+                $('diasCaja').hidden = elegido('msgDura') !== 'dias';
+                $('finCaja').hidden = elegido('msgDura') !== 'fecha';
+                $('encTexto').placeholder = asignacion ? 'Ej. Te toca dar la apertura del servicio' : tipo === 'todos' ? 'Ej. Este domingo el servicio empieza a las 10' : 'Ej. ¿Cómo sigue tu mamá? Estamos orando por ella.';
+                const quien = tipo === 'todos' ? 'Lo verá toda la iglesia' : 'Cada persona lo verá';
+                const cuando = asignacion ? null : tiempoMensaje();
+                const firma = valor('encFirma');
+                const parte = firma ? `, de parte de "${firma}"` : '';
+                $('encNota').textContent = asignacion
+                    ? `Cada persona lo verá en Inicio${parte}. Si tiene los avisos activados, se le recuerda el día antes y 2 horas antes.`
+                    : typeof cuando === 'string' ? cuando + '.'
+                    : `${quien} en Inicio${parte}, desde ${cuando.cuando ? `el ${momentoTexto(cuando.cuando)}` : 'ahora'} ${cuando.hasta ? `hasta ${cuando.hasta.length > 10 ? 'el' : 'el final del'} ${finTexto(cuando.hasta)}` : 'hasta que lo quites'}.`;
+                document.querySelector('.modal-footer [data-accion="saveEncargo"]').textContent = !asignacion && elegido('msgCuando') === 'despues' ? 'Programar' : tipo === 'todos' ? 'Enviar a todos' : 'Enviar';
+            },
+            verTodosElegir() {
+                document.querySelector('.elegir').dataset.todos = 'si';
+                filtrarElegir();
+            },
+            ponerFirma(nombre) {
+                $('encFirma').value = nombre;
+                if ($('encTiempo')) acciones.verTipoEncargo();
             },
             saveEncargo(id) {
-                const tipo = document.querySelector('[name="encTipo"]:checked').value;
+                const tipo = elegido('encTipo');
+                const todos = tipo === 'todos';
                 const texto = valor('encTexto');
-                const para = (id ? [id] : elegidos()).map(x => buscar('usuarios', x)).filter(Boolean);
-                if (!para.length) return showToast('Elige al menos a una persona');
+                const para = todos ? [] : (id ? [id] : elegidos()).map(x => buscar('usuarios', x)).filter(Boolean);
+                if (!todos && !para.length) return showToast('Elige al menos a una persona');
                 if (!texto) return showToast('Escribe el mensaje primero');
-                const falta = tipo === 'asignacion' ? faltaCuando() : '';
-                if (falta) return showToast(falta);
-                const [fecha, hora] = tipo === 'asignacion' ? [$('encFecha').value, $('encHora').value] : ['', ''];
-                guardar(Promise.all(para.map(u => crearEncargo(u, tipo, texto, fecha, hora))), para.length > 1 ? `Enviado a ${para.length} personas` : `Enviado a ${para[0].nombre}`, avisarEncargos);
+                const listo = para.length > 1 ? `Enviado a ${para.length} personas` : `Enviado a ${para[0]?.nombre}`;
+                if (tipo === 'asignacion') {
+                    const falta = faltaCuando();
+                    if (falta) return showToast(falta);
+                    const [fecha, hora] = [$('encFecha').value, $('encHora').value];
+                    guardar(Promise.all(para.map(u => crearEncargo(u, tipo, texto, fecha, hora, { firma: valor('encFirma') }))), listo, avisarEncargos);
+                    return;
+                }
+                const tiempo = tiempoMensaje();
+                if (typeof tiempo === 'string') return showToast(tiempo);
+                const datos = { titulo: valor('encTitulo'), texto, firma: valor('encFirma'), hasta: tiempo.hasta };
+                if (tiempo.cuando) guardar(addDoc(collection(db, 'programados'), { ...datos, cuando: tiempo.cuando, para: para.map(u => u.id), nombres: para.map(u => u.nombre), creado: serverTimestamp() }), `Programado para el ${momentoTexto(tiempo.cuando)}`);
+                else if (todos) guardar(addDoc(collection(db, 'comunicados'), { ...datos, creado: serverTimestamp() }), 'Enviado a toda la iglesia', ref => avisar('comunicado', { id: ref.id }));
+                else guardar(Promise.all(para.map(u => crearEncargo(u, tipo, texto, '', '', { titulo: datos.titulo, firma: datos.firma, hasta: datos.hasta }))), listo, avisarEncargos);
+            },
+            cerrarComunicado(id) {
+                guardar(updateDoc(doc(db, 'usuarios', uid), { leidas: arrayUnion(marcaLeido(id)) }), 'Cerrado');
+            },
+            // La primera vez queda como respuesta; después solo se cierra
+            cerrarMensaje(id) {
+                const e = buscar('encargos', id);
+                if (!e) return;
+                const primera = e.estado === 'espera';
+                guardar(updateDoc(doc(db, 'encargos', id), primera ? { estado: 'resp', visto: true, hilo: lineaNueva('p', 'Entendido') } : { visto: true }), 'Cerrado', () => primera && avisar('encargoresp', { id }));
+            },
+            verLectores(id) {
+                const c = buscar('comunicados', id);
+                if (!c) return;
+                const lista = (titulo, gente) => `<h3 class="role-group" style="margin-top:0;">${titulo} <span>(${gente.length})</span></h3>${gente.length ? `<ul class="lista-nombres">${gente.map(u => `<li>${escapeHtml(u.nombre)}</li>`).join('')}</ul>` : '<p class="role-desc">Nadie.</p>'}`;
+                const gente = quienesLeen();
+                openModal(c.titulo || 'Mensaje para toda la iglesia', lista('Ya lo leyeron', gente.filter(u => yaLeyo(u, id))) + '<div style="height:16px;"></div>' + lista('Todavía no', gente.filter(u => !yaLeyo(u, id))));
+            },
+            openComunicadoModal(col, id) {
+                const m = buscar(col, id);
+                if (!m) return;
+                openModal('Editar mensaje', campo('encTitulo', 'Título (opcional)', m.titulo, 'maxlength="80"') +
+                    area('encTexto', 'Mensaje', m.texto, 'maxlength="1000"') +
+                    campoFirma(firmaDe(m)) +
+                    (col === 'programados' ? `<div class="dos-hora">${campoFecha('progFecha', 'Sale el día', m.cuando.slice(0, 10))}${campoFecha('progHora', 'Hora', m.cuando.slice(11), 'time')}</div>` : '') +
+                    `<div class="dos-hora">${campoFecha('msgHasta', 'Se quita el día', m.hasta.slice(0, 10))}${campoFecha('msgHastaHora', 'Hora', m.hasta.slice(11), 'time')}</div><p class="role-desc" style="margin:-4px 0 12px;">Sin día: hasta que lo quites. Sin hora: al terminar ese día.</p>` +
+                    (col === 'comunicados' ? '<p class="role-desc" style="margin:0;">Quien ya lo cerró no lo verá otra vez, y no se envía otra notificación.</p>' : ''),
+                    boton('Guardar', 'btn-primary btn-sm', 'saveComunicado', col, id));
+            },
+            saveComunicado(col, id) {
+                const datos = { titulo: valor('encTitulo'), texto: valor('encTexto'), firma: valor('encFirma'), hasta: $('msgHasta').value + ($('msgHasta').value && $('msgHastaHora').value ? 'T' + $('msgHastaHora').value : '') };
+                if (!datos.texto) return showToast('Escribe el mensaje primero');
+                if (col === 'programados') {
+                    if (!$('progFecha').value || !$('progHora').value) return showToast('Pon el día y la hora en que sale');
+                    datos.cuando = `${$('progFecha').value}T${$('progHora').value}`;
+                    if (new Date(datos.cuando) <= new Date()) return showToast('Elige un momento que no haya pasado');
+                }
+                if (yaTermino(datos.hasta) || (datos.hasta && datos.cuando && datos.hasta <= datos.cuando.slice(0, datos.hasta.length) && datos.hasta.length > 10) || (datos.hasta && datos.cuando && datos.hasta < datos.cuando.slice(0, 10))) return showToast('Tiene que quitarse después de salir');
+                guardar(updateDoc(doc(db, col, id), datos), 'Mensaje guardado');
+            },
+            enviarProgramado(id) {
+                const p = buscar('programados', id);
+                if (!p) return;
+                const hechos = [];
+                guardar(runTransaction(db, async tx => {
+                    // Si el servidor ya lo envió, no se envía dos veces
+                    if (!(await tx.get(doc(db, 'programados', id))).exists()) return;
+                    hechos.length = 0;
+                    tx.delete(doc(db, 'programados', id));
+                    if (!p.para.length) {
+                        tx.set(doc(db, 'comunicados', id), { titulo: p.titulo, texto: p.texto, firma: p.firma, hasta: p.hasta, creado: serverTimestamp() });
+                        hechos.push(['comunicado', id]);
+                    }
+                    p.para.forEach((x, i) => {
+                        tx.set(doc(db, 'encargos', `${id}_${i}`), datosEncargo({ id: x, nombre: p.nombres[i] }, 'mensaje', p.texto, '', '', { titulo: p.titulo, firma: p.firma, hasta: p.hasta }));
+                        hechos.push(['encargo', `${id}_${i}`]);
+                    });
+                }), 'Enviado', async () => { for (const [tipo, x] of hechos) await avisar(tipo, { id: x }); });
             },
             aceptarEncargo(id) {
                 guardar(updateDoc(doc(db, 'encargos', id), { estado: 'si', hilo: lineaNueva('p', 'Entendido') }), 'Gracias por confirmar', () => avisar('encargoresp', { id }));
@@ -3496,7 +4016,9 @@
                 openModal(de === 'no' ? 'No puedo' : de === 'e' ? `Responder a ${e.nombre}` : 'Escribir mensaje',
                     `<p class="card-body" style="font-weight:700; margin-bottom:12px;">${escapeHtml([e.texto, cuandoEs(e)].filter(Boolean).join(' · '))}</p>` +
                     area('encTexto', de === 'no' ? '¿Quieres explicar por qué? (opcional)' : 'Tu mensaje', '', `maxlength="1000" ${de === 'no' ? 'placeholder="Ej. Ese día no puedo, pero puedo cambiar para otro día"' : ''}`) +
-                    (de === 'no' ? '<p class="role-desc" style="margin:0;">Se cancela para ti y se avisa para buscar a otra persona o cambiar el día.</p>' : ''),
+                    (de === 'no' ? '<p class="role-desc" style="margin:0;">Se cancela para ti y se avisa para buscar a otra persona o cambiar el día.</p>' : '') +
+                    // La firma es libre: aquí se dice de verdad quién lee la respuesta
+                    (de === 'e' ? '' : `<p class="role-desc" style="margin:8px 0 0;">Tu respuesta la leen el ${escapeHtml(equipo())}.</p>`),
                     boton('Enviar', 'btn-primary btn-sm', 'saveEncargoLinea', id, de));
             },
             saveEncargoLinea(id, de) {
@@ -3506,7 +4028,7 @@
                 if (de !== 'no' && !texto) return showToast('Escribe el mensaje primero');
                 const cambio = de === 'no' ? { estado: 'no', hilo: lineaNueva('p', texto ? `No puedo. ${texto}` : 'No puedo') }
                     : de === 'e' ? { visto: false, hilo: lineaNueva('e', texto) }
-                    : { ...(e.tipo === 'mensaje' ? { estado: 'resp' } : {}), hilo: lineaNueva('p', texto) };
+                    : { ...(e.tipo === 'mensaje' ? { estado: 'resp', visto: true } : {}), hilo: lineaNueva('p', texto) };
                 guardar(updateDoc(doc(db, 'encargos', id), cambio), 'Enviado', () => avisar(de === 'e' ? 'encargo' : 'encargoresp', { id }));
             },
             quitarEncargo(id) {
@@ -3547,7 +4069,7 @@
                 if (cerrado && !u) return showToast('Elige a la persona');
                 const nota = cerrado ? '' : valor('encTexto');
                 const cambio = { estado: 'cerrado', nuevo: u?.nombre || elegidos()[0] || '', ...(cerrado ? {} : { visto: false }), ...(nota ? { hilo: lineaNueva('e', nota) } : {}) };
-                const nuevo = u ? crearEncargo(u, 'asignacion', e.texto, e.fecha, e.hora) : null;
+                const nuevo = u ? crearEncargo(u, 'asignacion', e.texto, e.fecha, e.hora, { firma: firmaDe(e) }) : null;
                 guardar(Promise.all([updateDoc(doc(db, 'encargos', id), cambio), nuevo]), u ? `Asignado a ${u.nombre}` : `${e.nombre} ya no la tiene`, ([, ref]) => {
                     if (!cerrado) avisar('encargo', { id });
                     if (ref) avisar('encargo', { id: ref.id });
@@ -3704,7 +4226,9 @@
                     </div>` +
                     campoFecha('projLimite', 'Fecha límite para tener todo listo', p?.limite) +
                     campo('projLugar', 'Lugar', p?.lugar, 'maxlength="150"') +
-                    area('projTareas', 'Tareas (escribe una en cada línea)', p?.tareas.map(t => t.texto).join('\n'), 'placeholder="Reservar el salón&#10;Invitar al predicador"') +
+                    area('projTareas', 'Tareas para marcar (una en cada línea)', p?.tareas.map(t => t.texto).join('\n'), 'rows="5" placeholder="Reservar el salón&#10;Invitar al predicador"') +
+                    `<div class="btn-row firmas">${TAREAS_COMUNES.map(x => boton('+ ' + x, 'btn-outline btn-sm', 'ponerTarea', x)).join('')}</div>
+                    <p class="role-desc" style="margin:-6px 0 12px;">El coordinador puede marcarlas y desmarcarlas, pero no cambiarlas.</p>` +
                     area('projPresupuesto', 'Presupuesto o materiales', p?.presupuesto, 'maxlength="1000"'),
                     (p ? boton('Eliminar', 'btn-danger btn-sm', 'pedirEliminar', 'proyectos', id, p.name) : '') +
                     boton('Guardar', 'btn-primary btn-sm', 'saveProject', id));
@@ -3754,15 +4278,34 @@
             openProgressModal(id) {
                 const proj = buscar('proyectos', id);
                 if (!proj) return;
-                openModal(`Avance del Coordinador — ${proj.name}`,
-                    area('progressInput', 'Avance y desarrollo del coordinador', proj.avance, 'maxlength="2800"'),
+                openModal(`Nota de avance: ${proj.name}`,
+                    area('progressInput', '¿Cómo va el proyecto?', '', 'maxlength="1000" placeholder="Ej. Ya pedí el salón, me confirman el martes"') +
+                    '<p class="role-desc" style="margin:0;">La ven el pastor y su equipo, y los coordinadores de este proyecto. Se guarda con tu nombre y la fecha.</p>',
                     boton('Guardar', 'btn-primary btn-sm', 'saveProgress', id));
             },
             saveProgress(id) {
                 const p = buscar('proyectos', id);
-                const datos = { avance: valor('progressInput') };
-                if (p?.estado === 'asignado') datos.estado = 'desarrollo';
-                guardar(updateDoc(doc(db, 'proyectos', id), datos), 'Avance guardado');
+                const texto = valor('progressInput');
+                if (!p || !texto) return showToast('Escribe la nota');
+                if ((p.notas || []).length >= 100) return showToast('Este proyecto ya tiene 100 notas. Quita alguna antigua');
+                const datos = { notas: arrayUnion({ id: String(Date.now()), texto, uid, nombre: perfil.nombre, ms: Date.now() }) };
+                if (p.estado === 'asignado') datos.estado = 'desarrollo';
+                guardar(updateDoc(doc(db, 'proyectos', id), datos), 'Nota guardada');
+            },
+            pedirQuitarNota(id, nota) {
+                confirmar('¿Quitar esta nota?', 'Se borrará para todos los que ven el proyecto. No se puede recuperar. ¿Seguro que deseas quitarla?', 'Sí, quitar', 'quitarNota', id, nota);
+            },
+            quitarNota(id, nota) {
+                const p = buscar('proyectos', id);
+                if (!p) return;
+                guardar(updateDoc(doc(db, 'proyectos', id), nota === 'avance' ? { avance: '' } : { notas: (p.notas || []).filter(n => n.id !== nota) }), 'Nota quitada');
+            },
+            // Botones que agregan una línea lista a las tareas del proyecto
+            ponerTarea(texto) {
+                const caja = $('projTareas');
+                const lineas = caja.value.split('\n').map(x => x.trim()).filter(Boolean);
+                if (!lineas.includes(texto)) lineas.push(texto);
+                caja.value = lineas.join('\n');
             },
             /* --- Junta Directiva --- */
             openBoardModal(id) {
@@ -4141,12 +4684,14 @@
         const camposPersona = p =>
             campo('perNombre', 'Nombre y apellido', p?.nombre, 'maxlength="80" autocomplete="name"') +
             campoTelefono('perTelefono', { sujeto: 'tu número', texto: 'Número de teléfono' }, p?.telefono) +
-            (p ? '' : campo('perEmail', 'Correo electrónico (opcional)', '', 'maxlength="120" inputmode="email" autocomplete="email" autocapitalize="none"') +
-                '<p class="role-desc" style="margin:-6px 0 12px;">Con correo podrás recuperar tu contraseña tú mismo si la olvidas.</p>');
+            (p ? '<p class="role-desc" style="margin:-6px 0 12px;">Es tu usuario: si lo cambias, desde ahora entrarás con el nuevo.</p>'
+                : '<p class="role-desc" style="margin:-6px 0 12px;">Este número será tu usuario para entrar. Pon uno que uses siempre.</p>' + campo('perEmail', 'Correo electrónico (opcional)', '', 'maxlength="120" inputmode="email" autocomplete="email" autocapitalize="none"') +
+                '<p class="role-desc" style="margin:-6px 0 12px;">Es opcional, pero te sirve para recuperar la contraseña si la olvidas.</p>');
 
+        const CONSEJO_CLAVE = '<p class="role-desc" style="margin:-6px 0 12px;">Anótala en un lugar seguro. La necesitarás si cambias de teléfono o cierras sesión.</p>';
         const conCuenta = () => Boolean(auth.currentUser) && !sinClave();
 
-        const campoClave = (id, uso, etiqueta = 'Contraseña (mínimo 8 caracteres)') => `
+        const campoClave = (id, uso, etiqueta = 'Contraseña (mínimo 6 caracteres)') => `
             <div class="field">
                 <label for="${id}">${etiqueta}</label>
                 <input id="${id}" type="password" class="input" autocomplete="${uso}">
@@ -4154,7 +4699,15 @@
             <label class="tarea" style="padding:0 0 12px; margin-top:-4px;"><input type="checkbox" data-cambio="mostrarClave" data-campo="${id}"><span>Mostrar contraseña</span></label>`;
 
         const faltaCorreo = email => /^[^\s@\/]+@[^\s@\/]+\.[^\s@\/]+$/.test(email) ? '' : 'Escribe un correo válido.';
-        const faltaClave = clave => clave.length < 8 ? 'La contraseña debe tener al menos 8 caracteres.' : '';
+        // Vale cualquier carácter. Solo se rechazan las que cualquiera probaría primero:
+        // todo igual (111111), números seguidos (123456) o el propio teléfono
+        function faltaClave(clave, telefono = '') {
+            if (clave.length < 6) return 'La contraseña debe tener al menos 6 caracteres.';
+            const numero = String(telefono).replace(/\D/g, '').replace(/^0+/, '');
+            const facil = /^(.)\1+$/.test(clave) || '01234567890'.includes(clave) || '09876543210'.includes(clave)
+                || (/^\d+$/.test(clave) && numero.length > 5 && (numero.endsWith(clave.replace(/^0+/, '')) || clave.endsWith(numero)));
+            return facil ? 'Esa contraseña es muy fácil de adivinar. Elige otra.' : '';
+        }
 
         const leerPersona = () => ({ nombre: valor('perNombre'), telefono: valorTelefono('perTelefono'), email: $('perEmail') ? valor('perEmail') : perfil?.email || '' });
 
@@ -4199,7 +4752,7 @@
                         <input id="authPass" type="password" class="input" autocomplete="current-password">
                     </div>` : ''}
  ${registro ? `
-                    ${conCuenta() ? '' : campoClave('regPass', 'new-password')}` : ''}
+                    ${conCuenta() ? '' : campoClave('regPass', 'new-password') + CONSEJO_CLAVE}` : ''}
  ${registro ? `
                     <div class="acepta">
                         <input id="aceptaDatos" type="checkbox" aria-label="Acepto cómo se usan mis datos">
@@ -4214,7 +4767,6 @@
                             olvido: boton('Volver', 'btn-outline', 'verAcceso', 'entrar') + boton('No tengo correo o ya no lo uso', 'btn-outline', 'verAcceso', 'cambio'),
                             cambio: boton('Volver', 'btn-outline', 'verAcceso', 'entrar')
                         }[vistaAcceso]}
-                        ${registro && ES_ANDROID && !ES_APK ? '<a class="btn btn-outline" href="descargar.html">Descargar la app para Android</a>' : ''}
                     </div>
                     ${registro ? registroEn('entrada') : ''}
                 </form>`;
@@ -4248,7 +4800,7 @@
                 if (!$('aceptaDatos').checked) return error('Marca la casilla para aceptar cómo se usan tus datos.');
                 if (!conCuenta()) {
                     datos.clave = $('regPass').value;
-                    const mal = faltaClave(datos.clave);
+                    const mal = faltaClave(datos.clave, datos.telefono);
                     if (mal) return error(mal);
                 }
                 datosRegistro = datos;
@@ -4323,6 +4875,7 @@
 
         function render() {
             if (!perfil) return;
+            vigentesPintados = contarVigentes();
             if (perfil.rol === 'bloqueado') {
                 pantallaMensaje('Cuenta sin acceso', 'Un líder retiró el acceso de esta cuenta. Habla con tu organización si crees que es un error.', true);
                 return;
@@ -4342,6 +4895,7 @@
                 privada: renderPrivada,
                 preguntas: renderPreguntas,
                 oracion: renderOracion,
+                ofrendas: renderOfrendas,
                 permisos: renderPermisos
             };
             if (activeTab === 'oracion' && todasOraciones().length) {
@@ -4539,6 +5093,78 @@
             } catch (err) {
                 console.warn('No se pudo revisar la versión', err);
             }
+        }
+
+        /* ============================================================
+           PONER LA APP EN LA PANTALLA DEL TELÉFONO (solo en la web)
+           Sale al abrir el enlace. Si la persona no lo hace, vuelve a los 3 días y a los 7 más, y ya no sale sola.
+           Siempre queda en Mi cuenta
+           ============================================================ */
+        const DIAS_INSTALAR = [0, 3, 7];
+        const leerInstalar = () => { try { return JSON.parse(localStorage.getItem('instalar')) || { veces: 0, ultima: 0 }; } catch { return { veces: 0, ultima: 0 }; } };
+        const anotarInstalar = dato => { try { localStorage.setItem('instalar', JSON.stringify(dato)); } catch { /* sin copia local */ } };
+        const tocaInstalar = ({ veces, ultima, hecho }) => !hecho && veces < DIAS_INSTALAR.length && Date.now() - ultima >= DIAS_INSTALAR[veces] * 86400000;
+
+        const DIBUJOS = {
+            compartir: '<path d="M12 15V3M8 7l4-4 4 4M7 11H5v10h14V11h-2"/>',
+            mas: '<rect x="4" y="4" width="16" height="16" rx="4"/><path d="M12 8v8M8 12h8"/>',
+            listo: '<path d="M5 13l4 4L19 7"/>',
+            menu: '<path d="M12 5v.01M12 12v.01M12 19v.01"/>'
+        };
+        const PASOS_INSTALAR = {
+            iphone: [
+                ['compartir', 'Toca <strong>Compartir</strong>', 'En inglés: Share. Si no lo ves, toca antes los tres puntos.'],
+                ['mas', 'Baja y toca <strong>Agregar a pantalla de inicio</strong>', 'En inglés: Add to Home Screen'],
+                ['listo', 'Toca <strong>Agregar</strong>', 'En inglés: Add']
+            ],
+            android: [
+                ['menu', 'Toca el <strong>menú del navegador</strong>', 'Son tres puntos o tres rayas, arriba o abajo.'],
+                ['mas', 'Toca <strong>Agregar a la pantalla principal</strong> o <strong>Instalar app</strong>', 'En inglés: Add to Home screen o Install app'],
+                ['listo', 'Toca <strong>Instalar</strong> o <strong>Agregar</strong>', 'En inglés: Install o Add']
+            ],
+            otra: [
+                ['menu', 'Toca los <strong>tres puntos</strong>', 'Suelen estar arriba a la derecha.'],
+                ['compartir', 'Elige <strong>Abrir en el navegador</strong>', 'En inglés: Open in browser. En iPhone puede decir Safari.'],
+                ['listo', 'Ahí te diremos cómo ponerla en tu pantalla', '']
+            ]
+        };
+        const tipoInstalar = () => EN_OTRA_APP ? 'otra' : ES_IPHONE ? 'iphone' : window.__instalar ? 'boton' : 'android';
+
+        function pintarInstalar(tipo) {
+            const pasos = PASOS_INSTALAR[tipo];
+            $('instalar').innerHTML = `
+                <div class="instalar-hoja">
+                    <div class="instalar-cabeza"><img src="icono-180.png" alt=""><h2 id="instalarTitulo">Pon la app en la pantalla de tu teléfono</h2></div>
+                    <p>${tipo === 'otra' ? 'Desde aquí no se puede. Abre primero este enlace en tu navegador:' : 'Así la abres con un toque, como cualquier otra app. No ocupa casi espacio y se actualiza sola.'}</p>
+                    ${pasos ? `<ol>${pasos.map(([dibujo, texto, nota]) => `<li><svg viewBox="0 0 24 24" aria-hidden="true">${DIBUJOS[dibujo]}</svg><span>${texto}${nota ? `<small>${nota}</small>` : ''}</span></li>`).join('')}</ol>` : ''}
+                    ${pasos && tipo !== 'otra' ? '<p>Después, abre la app desde el <strong>icono nuevo</strong> y entra o crea tu cuenta ahí.</p>' : ''}
+                    ${pasos ? (tipo === 'otra' ? '' : boton('Ya lo hice', 'btn-primary', 'instalarHecho')) : boton('Instalar', 'btn-primary', 'instalarAhora')}
+                    ${boton('Ahora no', 'btn-outline', 'cerrarInstalar')}
+                </div>`;
+            $('instalar').dataset.tipo = tipo;
+            $('instalar').hidden = false;
+        }
+
+        function ofrecerInstalar() {
+            const dato = leerInstalar();
+            if (!SE_INSTALA || !tocaInstalar(dato) || !$('instalar').hidden) return;
+            // Si está haciendo algo en otra ventana, espera a que termine
+            if ($('modalBackdrop').classList.contains('open')) return void setTimeout(ofrecerInstalar, 3000);
+            anotarInstalar({ veces: dato.veces + 1, ultima: Date.now() });
+            pintarInstalar(tipoInstalar());
+        }
+        // En Android espera un momento, por si Chrome permite instalar con un botón
+        if (SE_INSTALA) {
+            window.addEventListener('sepuedeinstalar', () => {
+                if (!$('instalar').hidden && $('instalar').dataset.tipo === 'android') pintarInstalar('boton');
+                else ofrecerInstalar();
+            });
+            window.addEventListener('appinstalled', () => {
+                anotarInstalar({ ...leerInstalar(), hecho: true });
+                $('instalar').hidden = true;
+                showToast('Lista. Busca el icono en tu pantalla');
+            });
+            setTimeout(ofrecerInstalar, ES_IPHONE || window.__instalar ? 700 : 3000);
         }
 
         /* ============================================================

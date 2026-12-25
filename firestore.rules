@@ -118,11 +118,12 @@ service cloud.firestore {
     match /reflexiones/{id} {
       allow read: if activo();
       allow create, update: if esLider()
-        && request.resource.data.keys().hasOnly(['texto', 'video', 'firma', 'hasta', 'creado', 'oculta', 'forma', 'enlace'])
+        && request.resource.data.keys().hasOnly(['titulo', 'texto', 'video', 'firma', 'hasta', 'creado', 'oculta', 'forma', 'enlace'])
+        && request.resource.data.get('titulo', '').size() <= 80
         && request.resource.data.texto.size() <= 3000
         && request.resource.data.video.matches('([A-Za-z0-9_-]{11})?')
         && request.resource.data.firma.size() <= 60
-        && request.resource.data.hasta.size() <= 10
+        && request.resource.data.hasta.size() <= 16
         && request.resource.data.oculta is bool
         && request.resource.data.forma in ['horizontal', 'vertical', 'cuadrado']
         && request.resource.data.enlace.size() <= 300
@@ -140,8 +141,23 @@ service cloud.firestore {
       function esMio() {
         return esCoordinador() && request.auth.uid in resource.data.coordinadores;
       }
+      // Notas de avance: cada coordinador agrega las suyas y solo quita las suyas, de una en una
+      function notaMia(nota) {
+        return nota.keys().hasOnly(['id', 'texto', 'uid', 'nombre', 'ms'])
+          && nota.uid == request.auth.uid
+          && nota.nombre == perfil().nombre
+          && textoValido(nota.texto, 1000);
+      }
+      function notasValidas(antes, ahora) {
+        return ahora.size() <= 100
+          && (ahora.removeAll(antes).size() == 0
+            || (ahora.removeAll(antes).size() == 1 && notaMia(ahora.removeAll(antes)[0])))
+          && (antes.removeAll(ahora).size() == 0
+            || (antes.removeAll(ahora).size() == 1 && antes.removeAll(ahora)[0].uid == request.auth.uid));
+      }
       function avanceValido() {
-        return cambios().hasOnly(['hechas', 'avance', 'estado'])
+        return cambios().hasOnly(['hechas', 'avance', 'estado', 'notas'])
+          && notasValidas(resource.data.get('notas', []), request.resource.data.get('notas', []))
           && resource.data.estado != 'terminado'
           && request.resource.data.estado in ['asignado', 'desarrollo', 'revision']
           && request.resource.data.hechas is list
@@ -206,6 +222,44 @@ service cloud.firestore {
       allow delete: if esLider() || (conectado() && resource.data.uid == request.auth.uid);
     }
 
+    // Mensajes para toda la iglesia: los envía un líder y los ven todos los miembros
+    match /comunicados/{id} {
+      function valido() {
+        return request.resource.data.keys().hasOnly(['titulo', 'texto', 'firma', 'hasta', 'creado'])
+          && request.resource.data.titulo is string
+          && request.resource.data.titulo.size() <= 80
+          && request.resource.data.firma is string
+          && request.resource.data.firma.size() <= 80
+          && textoValido(request.resource.data.texto, 1000)
+          && request.resource.data.hasta is string
+          && request.resource.data.hasta.size() <= 16;
+      }
+      allow read: if activo();
+      allow create: if esLider() && valido() && request.resource.data.creado == request.time;
+      allow update: if esLider() && valido() && !cambios().hasAny(['creado']);
+      allow delete: if esLider();
+    }
+    // Mensajes que todavía no salen: solo los ven los líderes. Los envía el servidor a su hora
+    match /programados/{id} {
+      function valido() {
+        return request.resource.data.keys().hasOnly(['titulo', 'texto', 'firma', 'hasta', 'cuando', 'para', 'nombres', 'creado'])
+          && request.resource.data.titulo is string
+          && request.resource.data.titulo.size() <= 80
+          && request.resource.data.firma is string
+          && request.resource.data.firma.size() <= 80
+          && textoValido(request.resource.data.texto, 1000)
+          && request.resource.data.hasta is string
+          && request.resource.data.hasta.size() <= 16
+          && request.resource.data.cuando.matches('[0-9]{4}-[0-9]{2}-[0-9]{2}T[0-9]{2}:[0-9]{2}')
+          && request.resource.data.para is list
+          && request.resource.data.para.size() <= 300
+          && request.resource.data.nombres.size() == request.resource.data.para.size();
+      }
+      allow read, delete: if esLider();
+      allow create: if esLider() && valido() && request.resource.data.creado == request.time;
+      allow update: if esLider() && valido() && !cambios().hasAny(['creado', 'para', 'nombres']);
+    }
+
     // Asignaciones y mensajes de los líderes a una persona. Solo los ven ella y los líderes
     match /encargos/{id} {
       function mio() {
@@ -240,18 +294,22 @@ service cloud.firestore {
       }
       allow read: if esLider() || mio();
       allow create: if esLider()
-        && request.resource.data.keys().hasOnly(['uid', 'nombre', 'tipo', 'texto', 'fecha', 'hora', 'estado', 'hilo', 'visto', 'creado'])
+        && request.resource.data.keys().hasOnly(['uid', 'nombre', 'tipo', 'texto', 'fecha', 'hora', 'estado', 'hilo', 'visto', 'creado', 'titulo', 'firma', 'hasta'])
+        && request.resource.data.get('firma', '').size() <= 80
         && request.resource.data.uid is string
+        && request.resource.data.get('titulo', '').size() <= 80
+        && request.resource.data.get('hasta', '').size() <= 16
         && textoValido(request.resource.data.texto, 1000)
         && request.resource.data.estado == 'espera'
         && request.resource.data.hilo == []
         && request.resource.data.visto == false
         && request.resource.data.creado == request.time
         && (conFecha() || sinFecha());
-      allow update: if esLider() && !cambios().hasAny(['tipo', 'texto', 'nombre', 'creado']);
+      allow update: if esLider() && !cambios().hasAny(['tipo', 'texto', 'titulo', 'nombre', 'creado']);
       allow update: if mio()
         && resource.data.estado != 'cerrado'
-        && cambios().hasOnly(['estado', 'hilo'])
+        && cambios().hasOnly(['estado', 'hilo', 'visto'])
+        && (request.resource.data.visto == resource.data.visto || request.resource.data.visto == true)
         && escriboYo()
         && (request.resource.data.estado == resource.data.estado || acepta() || responde());
       allow update: if mio() && cambios().hasOnly(['visto']) && request.resource.data.visto == true;
@@ -287,6 +345,20 @@ service cloud.firestore {
       allow delete: if esPastor() || (conectado() && resource.data.uid == request.auth.uid);
     }
 
+    // Cuenta de la iglesia para transferencias. La ven los miembros; solo la cambia el moderador
+    match /cuentas/{id} {
+      function vale(dato, maximo) {
+        return dato is string && dato.size() <= maximo;
+      }
+      allow read: if activo();
+      allow create, update: if esLider() && perfil().rol == 'moderador'
+        && id == 'iglesia'
+        && request.resource.data.keys().hasOnly(['titular', 'nota', 'banco', 'sort', 'numero', 'iban', 'bic', 'direccion', 'referencia'])
+        && vale(request.resource.data.titular, 100) && vale(request.resource.data.nota, 60) && vale(request.resource.data.banco, 80) && vale(request.resource.data.sort, 6) && vale(request.resource.data.numero, 8)
+        && vale(request.resource.data.iban, 34) && vale(request.resource.data.bic, 11) && vale(request.resource.data.direccion, 160) && vale(request.resource.data.referencia, 60);
+      allow delete: if esLider() && perfil().rol == 'moderador';
+    }
+
     // Registro personal de diezmos y ofrendas. Lo ven su dueño y los líderes; solo su dueño lo cambia
     match /aportes/{id} {
       function permitido() {
@@ -295,7 +367,8 @@ service cloud.firestore {
           && perfil().get('sinAportes', false) == false;
       }
       function aporteValido() {
-        return request.resource.data.keys().hasOnly(['uid', 'tipo', 'nombre', 'cantidad', 'fecha', 'forma', 'creado'])
+        return request.resource.data.keys().hasOnly(['uid', 'tipo', 'nombre', 'cantidad', 'fecha', 'forma', 'creado', 'divisa'])
+          && request.resource.data.get('divisa', 'GBP').matches('[A-Z]{3}')
           && request.resource.data.uid == request.auth.uid
           && request.resource.data.tipo in ['diezmo', 'ofrenda', 'donacion', 'otro']
           && request.resource.data.nombre is string
@@ -394,12 +467,13 @@ service cloud.firestore {
         && cambios().hasOnly(['avisos'])
         && request.resource.data.avisos is map
         && request.resource.data.avisos.size() <= 10;
-      // ...marca las cláusulas que ya leyó...
+      // ...marca lo que ya leyó y elige la moneda de su registro...
       allow update: if activo()
         && request.auth.uid == uid
-        && cambios().hasOnly(['leidas'])
+        && cambios().hasOnly(['leidas', 'divisa'])
+        && request.resource.data.get('divisa', 'GBP').matches('[A-Z]{3}')
         && request.resource.data.leidas is list
-        && request.resource.data.leidas.size() <= 200;
+        && request.resource.data.leidas.size() <= 1000;
       // ...y puede borrar su cuenta
       allow delete: if conectado() && request.auth.uid == uid;
       allow delete: if esLider()
